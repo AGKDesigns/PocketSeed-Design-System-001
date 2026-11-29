@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Languages · PocketSeed Design System</title>
-<link rel="stylesheet" href="../css/pocketseed.css" />
+<title>Languages · Claimlayer Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/claimlayer-favicon.svg" />
+<link rel="stylesheet" href="../css/claimlayer.css" />
 <link rel="stylesheet" href="_specimen.css" />
 <style>
   /* Side-by-side row showing one component rendered in multiple scripts */
@@ -26,14 +27,17 @@
     line-height: 1.6;
   }
   .lang-headline {
-    font-size: 28px;
-    font-weight: 600;
+    font-family: var(--ps-font-heading);
+    font-size: 32px;
+    font-weight: var(--ps-w-semibold);
     color: var(--ps-ink);
-    letter-spacing: -0.015em;
-    line-height: 1.3;
+    letter-spacing: var(--ps-tracking-heading);
+    line-height: 1.2;
     text-wrap: balance;
   }
-  .lang-headline .ps-serif { color: var(--ps-accent); }
+  /* Same reset type.css gives the ramp classes: tight tracking cramps CJK */
+  .lang-headline:lang(ja), .lang-headline:lang(zh), .lang-headline:lang(ko) { letter-spacing: 0; }
+  .lang-claim { font-size: 21px; line-height: 1.4; }
   .lang-body {
     font-size: 15px;
     color: var(--ps-ink-soft);
@@ -50,7 +54,7 @@
   .strategy {
     background: var(--ps-card);
     border: 1px solid var(--ps-line);
-    border-radius: var(--ps-radius-xl);
+    border-radius: var(--ps-radius-md);
     padding: 24px 28px;
     margin-top: 24px;
     display: flex;
@@ -58,11 +62,11 @@
     gap: 14px;
   }
   .strategy h3 {
+    font-family: var(--ps-font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: var(--ps-w-medium);
     color: var(--ps-ink);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -93,191 +97,197 @@
     white-space: pre;
   }
   pre.snippet .c { color: var(--ps-muted); }
+  @media (max-width: 560px) {
+    .lang-row { grid-template-columns: 1fr; gap: 8px; }
+    .lang-headline { font-size: 26px; }
+  }
 </style>
 </head>
 <body>
 <main class="spec-shell">
-  <a class="spec-back" href="../index.html">← Back to system</a>
+  <header class="spec-top">
+    <a class="ps-lockup" href="../index.html"><img src="../assets/claimlayer-fullmark.svg" alt="Claimlayer" /><span class="ps-lockup-by">by PocketSeed</span></a>
+    <a class="spec-back" href="../index.html">← Back to system</a>
+  </header>
   <div class="spec-title">
-    <span class="ps-eyebrow" style="font-size: 12px;">Seed 05 · Primitive</span>
+    <span class="ps-eyebrow">Seed 05 · Primitive</span>
     <h1 class="ps-web-title">Languages</h1>
-    <p class="ps-web-lead" style="max-width: 720px;">PocketSeed ships in English by default, but credentials live on products that travel. The font stack is layered so the same component reads cleanly in Japanese, Chinese, and Korean without redesigning anything, and the editorial italic accent gracefully steps aside in scripts where it doesn't apply.</p>
+    <p class="ps-web-lead" style="max-width: 720px;">Claimlayer ships in English by default, but claims live on products that travel. The font stacks are layered so the same component reads cleanly in Japanese, Chinese and Korean without a redesign. Funnel Display and Newsreader have no CJK glyphs, so in those scripts they step aside for Noto.</p>
   </div>
 
   <!-- ─────────── Strategy ─────────── -->
   <section class="spec-section">
     <span class="spec-section-title">Strategy</span>
     <h2>Switch by language, not per glyph</h2>
-    <p class="spec-desc">Inter is the default for Latin, Cyrillic, and Greek &mdash; everything else the brand normally encounters. When a page is intentionally localised, the product sets <code class="ps-mono">lang="ja"</code> (or <code class="ps-mono">zh</code>, <code class="ps-mono">ko</code>) and a <code class="ps-mono">:lang()</code> rule promotes the matching Noto Sans family. The whole localised context renders in one harmonised family, no mixing of Inter Latin with Noto CJK.</p>
+    <p class="spec-desc">When a page is localised, set <code class="ps-mono">lang="ja"</code> (or <code class="ps-mono">zh-CN</code>, <code class="ps-mono">zh-TW</code>, <code class="ps-mono">ko</code>) on the document or the section. A <code class="ps-mono">:lang()</code> rule puts the matching Noto Sans family at the front of <code class="ps-mono">--ps-font-sans</code>, so the whole passage reads in one family instead of mixing Inter Latin with Noto CJK.</p>
 
     <div class="strategy">
-      <h3><i class="ps-icon" data-lucide="languages"></i><code>--ps-font-sans</code></h3>
-      <p>Default = Inter + system fallbacks (incl. system CJK as a quiet hedge for stray characters in unmarked content). When <code>:lang(ja|zh|ko)</code> matches, the token is redefined to <code>'Noto Sans JP'</code> (or SC / TC / KR) at the front. Set the <code>lang</code> attribute when switching language and every component picks it up.</p>
+      <h3><i class="ps-icon" data-lucide="languages"></i>--ps-font-sans · Inter</h3>
+      <p>Default: Inter plus system fallbacks (including system CJK, as a hedge for stray characters in unmarked content). Under <code>:lang(ja|zh|ko)</code> the token is redefined with <code>'Noto Sans JP'</code> (or SC / TC / KR) first, and every component picks it up.</p>
     </div>
 
     <div class="strategy">
-      <h3><i class="ps-icon" data-lucide="quote"></i><code>--ps-font-serif</code> (Playfair Display)</h3>
-      <p>Covers Latin + Latin Extended + Cyrillic + Vietnamese, with proper italic at every weight up to 900. For Greek (and any glyph Playfair lacks) the cascade falls through Inter italic so the accent stays visually consistent. Italic isn't a CJK convention, so <code>.ps-serif</code> drops the italic + serif inside <code>:lang(ja|zh|ko)</code> passages and keeps the accent colour as the emphasis cue. The flourish exits gracefully; the meaning stays.</p>
+      <h3><i class="ps-icon" data-lucide="heading"></i>--ps-font-heading · Funnel Display</h3>
+      <p>Latin and Latin Extended only. Russian and Greek headings fall through to Inter; CJK continues to Hiragino Sans, Yu Gothic UI and Noto Sans JP, so a Japanese heading sets in a Gothic face. Funnel Display's tight tracking cramps CJK, so inside <code>:lang(ja|zh|ko)</code> the heading classes reset <code>letter-spacing</code> to 0.</p>
     </div>
 
     <div class="strategy">
-      <h3><i class="ps-icon" data-lucide="braces"></i><code>--ps-font-mono</code></h3>
-      <p>JetBrains Mono for codes, IDs, timestamps &mdash; all Latin/numeric. Stays the same regardless of locale. If user-supplied content forces CJK into a mono context (rare), system mono fallbacks (Hiragino Kaku Gothic ProN, etc.) take over.</p>
+      <h3><i class="ps-icon" data-lucide="quote"></i>--ps-font-claim · Newsreader</h3>
+      <p>A claim's own wording. Newsreader covers Latin and Latin Extended (Vietnamese included). Russian and Greek claims fall through to Georgia, which keeps them in a serif. Japanese claims fall through to Noto Serif JP (<code>.ps-claim:lang(ja)</code> puts it first). Chinese and Korean claims fall through to the system serif. v1's Playfair Display is retired; <code>.ps-serif</code> now maps to Newsreader italic and, as before, drops the italic inside CJK passages.</p>
+    </div>
+
+    <div class="strategy">
+      <h3><i class="ps-icon" data-lucide="braces"></i>--ps-font-mono · JetBrains Mono</h3>
+      <p>Labels, dates and IDs. Latin and numerals read the same in every locale. When a translated label puts CJK into a mono context (an outcome tag in Japanese), system fallbacks such as Hiragino Kaku Gothic ProN take over.</p>
     </div>
   </section>
 
-  <!-- ─────────── Headlines · the .ps-serif accent across scripts ─────────── -->
+  <!-- ─────────── Headings ─────────── -->
   <section class="spec-section">
-    <span class="spec-section-title">Headlines</span>
-    <h2>The italic accent, every script</h2>
-    <p class="spec-desc">Same component (<code class="ps-mono">h2</code> + <code class="ps-mono">.ps-serif</code> on one word). The italic + serif treatment shows in Latin; in Japanese, Chinese, and Korean it falls back to bold weight in the accent colour, since italics don't carry the same emphasis cue in those scripts.</p>
-
+    <span class="spec-section-title">Headings</span>
+    <h2>One heading, every script</h2>
+    <p class="spec-desc">Funnel Display with one <code class="ps-mono">.ps-hl</code> word. The highlighter works in every script because it is a background band, not a font feature. In Russian and Greek the face falls through to Inter; in Japanese, Chinese and Korean to a Gothic sans, with the tracking reset.</p>
     <div class="spec-frame" style="margin-top: 24px;">
-
       <div class="lang-row" lang="en">
         <span class="lang-tag">EN</span>
-        <h3 class="lang-headline">We make every claim <span class="ps-serif">verifiable.</span></h3>
+        <h3 class="lang-headline">Every <span class="ps-hl">claim</span>, with its evidence.</h3>
       </div>
-
       <div class="lang-row" lang="ja">
         <span class="lang-tag">JA</span>
-        <h3 class="lang-headline">すべての主張を<span class="ps-serif">検証可能に</span>。</h3>
+        <h3 class="lang-headline">すべての<span class="ps-hl">主張</span>を、根拠とともに。</h3>
       </div>
-
       <div class="lang-row" lang="zh-CN">
         <span class="lang-tag">ZH-CN</span>
-        <h3 class="lang-headline">让每一项声明都<span class="ps-serif">可验证</span>。</h3>
+        <h3 class="lang-headline">每一项<span class="ps-hl">声明</span>，都有据可依。</h3>
       </div>
-
       <div class="lang-row" lang="zh-TW">
         <span class="lang-tag">ZH-TW</span>
-        <h3 class="lang-headline">讓每一項聲明都<span class="ps-serif">可驗證</span>。</h3>
+        <h3 class="lang-headline">每一項<span class="ps-hl">聲明</span>，都有據可依。</h3>
       </div>
-
       <div class="lang-row" lang="ko">
         <span class="lang-tag">KO</span>
-        <h3 class="lang-headline">모든 주장을 <span class="ps-serif">검증 가능하게</span>.</h3>
+        <h3 class="lang-headline">모든 <span class="ps-hl">주장</span>에 근거를.</h3>
       </div>
-
       <div class="lang-row" lang="ru">
         <span class="lang-tag">RU</span>
-        <h3 class="lang-headline">Мы делаем каждое утверждение <span class="ps-serif">проверяемым.</span></h3>
+        <h3 class="lang-headline">Каждое <span class="ps-hl">заявление</span> — вместе с его обоснованием.</h3>
       </div>
-
       <div class="lang-row" lang="el">
         <span class="lang-tag">EL</span>
-        <h3 class="lang-headline">Κάνουμε κάθε ισχυρισμό <span class="ps-serif">επαληθεύσιμο.</span></h3>
+        <h3 class="lang-headline">Κάθε <span class="ps-hl">ισχυρισμός</span>, μαζί με τα στοιχεία του.</h3>
       </div>
-
     </div>
-    <p class="spec-desc" style="margin-top: 16px;">Cyrillic and Greek work because <code class="ps-mono">--ps-font-serif</code> cascades through Inter before falling to Times New Roman, so the italic accent stays in the same family as the rest of the headline.</p>
   </section>
 
-  <!-- ─────────── Body & lead ─────────── -->
+  <!-- ─────────── Claims ─────────── -->
   <section class="spec-section">
-    <span class="spec-section-title">Body & lead</span>
-    <h2>Inter and Noto, harmonised</h2>
-    <p class="spec-desc">Body copy uses <code class="ps-mono">--ps-font-sans</code>. Noto Sans is designed to share Latin-style metrics, so Japanese sits at roughly the same x-height and rhythm as Inter without manual tuning.</p>
-
+    <span class="spec-section-title">Claim wording</span>
+    <h2>The brand's words, in their language</h2>
+    <p class="spec-desc"><code class="ps-mono">.ps-claim</code> keeps the claim in a serif: Newsreader for Latin, Georgia for Cyrillic and Greek, Noto Serif JP for Japanese.</p>
     <div class="spec-frame" style="margin-top: 24px;">
-
       <div class="lang-row" lang="en">
         <span class="lang-tag">EN</span>
-        <p class="lang-body">A PocketSeed credential carries the proof with the claim — issuer, evidence, and signatures travelling alongside the data so any reader can verify it themselves.</p>
+        <p class="ps-claim lang-claim">Our bottle is made from 100% recycled glass.</p>
       </div>
-
       <div class="lang-row" lang="ja">
         <span class="lang-tag">JA</span>
-        <p class="lang-body">PocketSeedのクレデンシャルは主張とその証拠を一体で運びます。発行者、証跡、署名がデータと一緒に届くので、誰でも自分で検証できます。</p>
+        <p class="ps-claim lang-claim">ボトルは100%リサイクルガラスでできています。</p>
       </div>
+      <div class="lang-row" lang="ru">
+        <span class="lang-tag">RU</span>
+        <p class="ps-claim lang-claim">Наша бутылка сделана из 100% переработанного стекла.</p>
+      </div>
+    </div>
+  </section>
 
+  <!-- ─────────── Body ─────────── -->
+  <section class="spec-section">
+    <span class="spec-section-title">Body</span>
+    <h2>Inter and Noto, side by side</h2>
+    <p class="spec-desc">Body copy uses <code class="ps-mono">--ps-font-sans</code>. Noto Sans shares Latin-style metrics, so Japanese sits at roughly the same size and rhythm as Inter without tuning.</p>
+    <div class="spec-frame" style="margin-top: 24px;">
+      <div class="lang-row" lang="en">
+        <span class="lang-tag">EN</span>
+        <p class="lang-body">Claimlayer links every claim to the products, evidence and people behind it, so anyone who asks gets the same answer.</p>
+      </div>
+      <div class="lang-row" lang="ja">
+        <span class="lang-tag">JA</span>
+        <p class="lang-body">Claimlayerは、すべての主張を、その背後にある製品・根拠・人と結びつけます。誰に聞かれても、同じ答えを返せます。</p>
+      </div>
       <div class="lang-row" lang="zh-CN">
         <span class="lang-tag">ZH-CN</span>
-        <p class="lang-body">PocketSeed 凭证将主张与证据一起承载——发行方、证据和签名随数据同行,任何读者都可以自行验证。</p>
+        <p class="lang-body">Claimlayer 将每一项声明与其背后的产品、证据和人员关联起来，无论谁来询问，都能得到同样的答案。</p>
       </div>
-
       <div class="lang-row" lang="ko">
         <span class="lang-tag">KO</span>
-        <p class="lang-body">PocketSeed 자격 증명은 주장과 함께 그 증거를 전달합니다. 발급자, 근거, 서명이 데이터와 함께 이동하므로 누구나 직접 검증할 수 있습니다.</p>
+        <p class="lang-body">Claimlayer는 모든 주장을 그 뒤에 있는 제품, 근거, 사람과 연결합니다. 누가 묻더라도 같은 답을 받습니다.</p>
       </div>
-
     </div>
   </section>
 
   <!-- ─────────── Mono ─────────── -->
   <section class="spec-section">
     <span class="spec-section-title">Monospace</span>
-    <h2>Mono is for IDs, not prose</h2>
-    <p class="spec-desc">JetBrains Mono only covers Latin, Cyrillic, and Greek. Codes, IDs, hashes, and timestamps stay readable everywhere because they're already Latin/numeric. Prose should never be set in mono.</p>
-
+    <h2>Mono is for labels, not prose</h2>
+    <p class="spec-desc">IDs, dates and references are already Latin and numerals, so they read the same everywhere. Never set a sentence in mono.</p>
     <div class="spec-frame" style="margin-top: 24px;">
-      <div class="lang-row">
-        <span class="lang-tag">ID</span>
-        <span class="lang-mono">f6659d85-7e15-412b-a302-657362a48fd3</span>
-      </div>
-      <div class="lang-row">
-        <span class="lang-tag">TIME</span>
-        <span class="lang-mono">2026-04-15T09:32:18+09:00</span>
-      </div>
-      <div class="lang-row">
-        <span class="lang-tag">TOKEN</span>
-        <span class="lang-mono">0.0.7233037</span>
-      </div>
-      <div class="lang-row">
-        <span class="lang-tag">DID</span>
-        <span class="lang-mono">did:web:app.pocketseed.io</span>
-      </div>
+      <div class="lang-row"><span class="lang-tag">ID</span><span class="lang-mono">f6659d85-7e15-412b-a302-657362a48fd3</span></div>
+      <div class="lang-row"><span class="lang-tag">Time</span><span class="lang-mono">2026-04-15T09:32:18+09:00</span></div>
+      <div class="lang-row"><span class="lang-tag">Ref</span><span class="lang-mono">Directive (EU) 2024/825</span></div>
+      <div class="lang-row"><span class="lang-tag">URL</span><span class="lang-mono">claimlayer.io</span></div>
     </div>
   </section>
 
   <!-- ─────────── Components ─────────── -->
   <section class="spec-section">
     <span class="spec-section-title">Components in context</span>
-    <h2>Pills, buttons, cards</h2>
-    <p class="spec-desc">No CSS changes per locale — the same components render natively in any script. The cascade does the work.</p>
-
+    <h2>Outcome tags, risk flags, buttons</h2>
+    <p class="spec-desc">No CSS changes per locale. The translations here show the type working; they are illustrations, not approved strings.</p>
     <div class="spec-frame" style="margin-top: 24px;">
-
       <div class="lang-row">
         <span class="lang-tag">EN</span>
         <div class="comp-strip">
-          <span class="ps-pill ps-pill-accent ps-pill-sm"><i class="ps-icon" data-lucide="check"></i>Issued</span>
-          <span class="ps-pill ps-pill-sm"><i class="ps-icon" data-lucide="link-2"></i>Anchored</span>
-          <span class="ps-pill ps-pill-sm"><i class="ps-icon" data-lucide="file-check"></i>Evidenced</span>
-          <button class="ps-btn ps-btn-primary ps-btn-sm"><i class="ps-icon" data-lucide="shield-check"></i>Validate</button>
+          <span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span>
+          <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span>
+          <span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>Needs evidence</span>
+          <span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>Inconclusive</span>
+          <span class="ps-risk">Misleading</span>
+          <button class="ps-btn ps-btn-primary ps-btn-sm"><i class="ps-icon" data-lucide="send"></i>Send response pack</button>
         </div>
       </div>
-
       <div class="lang-row" lang="ja">
         <span class="lang-tag">JA</span>
         <div class="comp-strip">
-          <span class="ps-pill ps-pill-accent ps-pill-sm"><i class="ps-icon" data-lucide="check"></i>発行済み</span>
-          <span class="ps-pill ps-pill-sm"><i class="ps-icon" data-lucide="link-2"></i>アンカー済み</span>
-          <span class="ps-pill ps-pill-sm"><i class="ps-icon" data-lucide="file-check"></i>証跡あり</span>
-          <button class="ps-btn ps-btn-primary ps-btn-sm"><i class="ps-icon" data-lucide="shield-check"></i>検証する</button>
+          <span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>裏付けあり</span>
+          <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>過大な主張</span>
+          <span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>根拠が必要</span>
+          <span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>判断保留</span>
+          <span class="ps-risk">誤認のおそれ</span>
+          <button class="ps-btn ps-btn-primary ps-btn-sm"><i class="ps-icon" data-lucide="send"></i>回答パックを送る</button>
         </div>
       </div>
-
       <div class="lang-row" lang="zh-CN">
         <span class="lang-tag">ZH-CN</span>
         <div class="comp-strip">
-          <span class="ps-pill ps-pill-accent ps-pill-sm"><i class="ps-icon" data-lucide="check"></i>已签发</span>
-          <span class="ps-pill ps-pill-sm"><i class="ps-icon" data-lucide="link-2"></i>已锚定</span>
-          <span class="ps-pill ps-pill-sm"><i class="ps-icon" data-lucide="file-check"></i>有证据</span>
-          <button class="ps-btn ps-btn-primary ps-btn-sm"><i class="ps-icon" data-lucide="shield-check"></i>验证</button>
+          <span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>有依据</span>
+          <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>夸大声明</span>
+          <span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>需要证据</span>
+          <span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>无法判定</span>
+          <span class="ps-risk">误导</span>
+          <button class="ps-btn ps-btn-primary ps-btn-sm"><i class="ps-icon" data-lucide="send"></i>发送回应包</button>
         </div>
       </div>
-
       <div class="lang-row" lang="ko">
         <span class="lang-tag">KO</span>
         <div class="comp-strip">
-          <span class="ps-pill ps-pill-accent ps-pill-sm"><i class="ps-icon" data-lucide="check"></i>발급됨</span>
-          <span class="ps-pill ps-pill-sm"><i class="ps-icon" data-lucide="link-2"></i>앵커됨</span>
-          <span class="ps-pill ps-pill-sm"><i class="ps-icon" data-lucide="file-check"></i>증거 있음</span>
-          <button class="ps-btn ps-btn-primary ps-btn-sm"><i class="ps-icon" data-lucide="shield-check"></i>검증</button>
+          <span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>근거 있음</span>
+          <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>과장된 주장</span>
+          <span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>근거 필요</span>
+          <span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>판단 보류</span>
+          <span class="ps-risk">오해 소지</span>
+          <button class="ps-btn ps-btn-primary ps-btn-sm"><i class="ps-icon" data-lucide="send"></i>응답 팩 보내기</button>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -285,54 +295,40 @@
   <section class="spec-section">
     <span class="spec-section-title">Implementation</span>
     <h2>How to use</h2>
-    <p class="spec-desc">Set the <code class="ps-mono">lang</code> attribute on the document or on the localised section. The font stack and the <code class="ps-mono">.ps-serif</code> graceful-degrade rule do the rest.</p>
-
+    <p class="spec-desc">Set the <code class="ps-mono">lang</code> attribute on the document or on the localised section. The font stacks and the CJK rules in <code class="ps-mono">type.css</code> do the rest.</p>
     <div class="spec-frame" style="margin-top: 24px;">
       <pre class="snippet"><span class="c">&lt;!-- Whole document is Japanese --&gt;</span>
 &lt;html lang="ja"&gt;
 
-<span class="c">&lt;!-- Mixed: English page with a Japanese product name --&gt;</span>
-&lt;p&gt;Made in &lt;span lang="ja"&gt;水滴&lt;/span&gt;, Tokyo&lt;/p&gt;
-
-<span class="c">&lt;!-- The italic accent gracefully degrades inside lang(ja|zh|ko) --&gt;</span>
-&lt;h2&gt;すべての主張を&lt;span class="ps-serif"&gt;検証可能に&lt;/span&gt;。&lt;/h2&gt;</pre>
+<span class="c">&lt;!-- English page quoting a Japanese claim --&gt;</span>
+&lt;p class="ps-claim" lang="ja"&gt;ボトルは100%リサイクルガラスでできています。&lt;/p&gt;</pre>
     </div>
 
-    <p class="spec-desc" style="margin-top: 24px;">Tokens you don't need to think about &mdash; they're already wired:</p>
-
+    <p class="spec-desc" style="margin-top: 24px;">Already wired, in <code class="ps-mono">type.css</code>:</p>
     <div class="spec-frame">
-      <pre class="snippet"><span class="c">/* tokens.css — default stack: Inter + system fallbacks */</span>
---ps-font-sans:
-    'Inter',
-    -apple-system, 'Hiragino Sans', 'Yu Gothic UI', 'PingFang SC',
-    'Apple SD Gothic Neo', sans-serif;
+      <pre class="snippet"><span class="c">/* set lang and the sans token redefines */</span>
+:lang(ja) { --ps-font-sans: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif; }
+:lang(zh-CN) { --ps-font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+:lang(zh-TW) { --ps-font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
+:lang(ko) { --ps-font-sans: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
 
-<span class="c">/* type.css — set lang and the token redefines */</span>
-:lang(ja) { --ps-font-sans: 'Noto Sans JP', 'Hiragino Sans', sans-serif; }
-:lang(zh-CN) { --ps-font-sans: 'Noto Sans SC', 'PingFang SC', sans-serif; }
-:lang(zh-TW) { --ps-font-sans: 'Noto Sans TC', 'PingFang TC', sans-serif; }
-:lang(ko) { --ps-font-sans: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; }
+<span class="c">/* Funnel Display's tight tracking cramps CJK */</span>
+:lang(ja) :is(.ps-h-title, .ps-web-title, …) { letter-spacing: 0; }
 
-<span class="c">/* The italic accent gracefully degrades inside CJK */</span>
-.ps-serif:lang(ja),
-.ps-serif:lang(zh),
-.ps-serif:lang(ko) {
-  font-family: var(--ps-font-sans);
-  font-style: normal;
-  font-weight: var(--ps-w-bold);
-}</pre>
+<span class="c">/* a Japanese claim sets in Noto Serif JP */</span>
+.ps-claim:lang(ja) { font-family: 'Noto Serif JP', var(--ps-font-claim); }</pre>
     </div>
   </section>
 
   <!-- ─────────── Out of scope ─────────── -->
   <section class="spec-section">
     <span class="spec-section-title">Out of scope (for now)</span>
-    <h2>What this seed does <em>not</em> cover</h2>
-    <p class="spec-desc">Right-to-left scripts (Arabic, Hebrew) need more than a font swap &mdash; layout direction, mirroring of icons, padding flips. Thai and Indic scripts (Devanagari, Tamil) need their own Noto stack additions. Both are deliberate next steps; for now the system is robust for English, Latin Extended (Vietnamese, Polish, Turkish, &c.), Cyrillic, Greek, and East Asian locales — which covers the planned credential surfaces.</p>
+    <h2>What this seed does not cover</h2>
+    <p class="spec-desc">Right-to-left scripts (Arabic, Hebrew) need more than a font swap: layout direction, mirrored icons, flipped padding. Thai and Indic scripts need their own Noto additions. Both are deliberate next steps. For now the system covers English, Latin Extended (Vietnamese, Polish, Turkish and so on), Cyrillic, Greek and East Asian locales, which is where the public profile and Product Passports are planned.</p>
   </section>
 
 </main>
-<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script>lucide.createIcons();</script>
 </body>
 </html>

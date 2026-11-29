@@ -3,129 +3,254 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Typography · PocketSeed Design System</title>
-<link rel="stylesheet" href="../css/pocketseed.css" />
+<title>Typography · Claimlayer Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/claimlayer-favicon.svg" />
+<link rel="stylesheet" href="../css/claimlayer.css" />
 <link rel="stylesheet" href="_specimen.css" />
 <style>
-  .type-row { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 24px 0; border-top: 1px solid var(--ps-line); align-items: baseline; }
+  .faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 24px; }
+  .face { background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-md); padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .face .sample { font-size: 44px; line-height: 1; color: var(--ps-ink); min-height: 52px; }
+  .face .fname { font-size: 15px; font-weight: var(--ps-w-semibold); color: var(--ps-ink); }
+  .face .job { font-size: 14px; line-height: 1.5; color: var(--ps-ink-soft); }
+  .face .tok { font-family: var(--ps-font-mono); font-size: 11.5px; color: var(--ps-muted); margin-top: auto; padding-top: 10px; border-top: 1px solid var(--ps-line-soft); }
+
+  .type-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding: 24px 0; border-top: 1px solid var(--ps-line); align-items: baseline; }
   .type-row:first-of-type { border-top: 0; }
   .type-meta { font-family: var(--ps-font-mono); font-size: 12px; color: var(--ps-muted); display: flex; flex-direction: column; gap: 4px; }
-  .type-meta .name { font-weight: 500; color: var(--ps-ink); font-family: var(--ps-font-sans); font-size: 14px; }
-  .specimen-line { line-height: 1.05; color: var(--ps-ink); }
-  .scale-banner { padding: 12px 16px; background: var(--ps-paper-warm); border: 1px solid var(--ps-line); border-radius: 8px; font-size: 13px; color: var(--ps-ink-soft); margin-bottom: 16px; }
+  .type-meta .name { font-weight: 500; color: var(--ps-ink); font-size: 13px; }
+  .specimen-line { color: var(--ps-ink); overflow-wrap: anywhere; }
+  .scale-banner { padding: 12px 16px; background: var(--ps-paper-warm); border-radius: var(--ps-radius-sm); font-size: 13px; color: var(--ps-ink-soft); margin: 20px 0 8px; }
+  .slide-zoom { zoom: 0.5; }
+  .slide-zoom .type-row { grid-template-columns: 440px minmax(0, 1fr); gap: 64px; }
+  .slide-zoom .type-meta { font-size: 22px; }
+  .slide-zoom .type-meta .name { font-size: 24px; }
+
+  .demo-label { font-family: var(--ps-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ps-muted); margin-bottom: 10px; }
+  .stack { display: flex; flex-direction: column; gap: 28px; }
+  .retired { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; }
+
+  @media (max-width: 720px) {
+    .type-row { grid-template-columns: 1fr; gap: 10px; }
+    .slide-zoom { zoom: 0.25; }
+    .slide-zoom .type-row { grid-template-columns: 1fr; gap: 20px; }
+    .slide-zoom .type-meta { font-size: 44px; }
+    .slide-zoom .type-meta .name { font-size: 48px; }
+  }
 </style>
 </head>
 <body>
 <main class="spec-shell">
-  <a class="spec-back" href="../index.html">← Back to system</a>
+  <header class="spec-top">
+    <a class="ps-lockup" href="../index.html"><img src="../assets/claimlayer-fullmark.svg" alt="Claimlayer" /><span class="ps-lockup-by">by PocketSeed</span></a>
+    <a class="spec-back" href="../index.html">← Back to system</a>
+  </header>
   <div class="spec-title">
-    <span class="ps-eyebrow" style="font-size: 12px;">Seed 02 · Primitive</span>
+    <span class="ps-eyebrow">Seed 02 · Primitive</span>
     <h1 class="ps-web-title">Typography</h1>
-    <p class="ps-web-lead" style="max-width: 720px;"><strong>Inter</strong> for body and UI, <strong>Playfair Display</strong> italic for editorial accents inside headlines, <strong>JetBrains Mono</strong> for micro-type and tabular data.</p>
+    <p class="ps-web-lead" style="max-width: 720px;">Four faces, each with one job. Headings are <strong>Funnel Display</strong>, a claim's own wording is <strong>Newsreader</strong>, the interface is <strong>Inter</strong>, and labels are <strong>JetBrains Mono</strong>.</p>
   </div>
 
+  <!-- Faces -->
+  <section class="spec-section">
+    <span class="spec-section-title">Faces</span>
+    <h2>One job each</h2>
+    <p class="spec-desc">If a face is doing something other than its job, it is the wrong face. Our own headings are never Newsreader; a brand's claim is never Funnel Display.</p>
+    <div class="faces">
+      <div class="face">
+        <div class="sample" style="font-family: var(--ps-font-heading); font-weight: 600; letter-spacing: var(--ps-tracking-display);">Aa 57%</div>
+        <span class="fname">Funnel Display · 600</span>
+        <p class="job">Page and section headings, headline numbers. Tracked tight.</p>
+        <span class="tok">--ps-font-heading</span>
+      </div>
+      <div class="face">
+        <div class="sample ps-claim">Aa 100%</div>
+        <span class="fname">Newsreader · 400</span>
+        <p class="job">A claim's own wording, wherever it's quoted. Upright, ink. Nothing else.</p>
+        <span class="tok">--ps-font-claim · .ps-claim</span>
+      </div>
+      <div class="face">
+        <div class="sample" style="font-family: var(--ps-font-sans); font-weight: 500; letter-spacing: -0.02em;">Aa 48h</div>
+        <span class="fname">Inter · 400–700</span>
+        <p class="job">Everything else in the interface: body, buttons, forms, tables.</p>
+        <span class="tok">--ps-font-sans</span>
+      </div>
+      <div class="face">
+        <div class="sample" style="font-family: var(--ps-font-mono); font-size: 36px;">AA 15</div>
+        <span class="fname">JetBrains Mono · 400–500</span>
+        <p class="job">Labels: eyebrows, outcome tags, dates, IDs. Uppercase and tracked when it's a label.</p>
+        <span class="tok">--ps-font-mono</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Web ramp -->
+  <section class="spec-section">
+    <span class="spec-section-title">Web ramp · 16px base</span>
+    <h2>For the app and claimlayer.io</h2>
+    <p class="spec-desc">The two big sizes are fluid, so the claimlayer.io hero fits a phone without a second rule.</p>
+    <div style="margin-top: 16px;">
+      <div class="type-row">
+        <div class="type-meta"><span class="name">.ps-web-display</span><span>clamp(46px, 7.2vw, 104px)</span><span>0.98 · 600 · -0.042em</span></div>
+        <div class="ps-web-display specimen-line">Stay on top of every <span class="ps-hl">claim</span> your brand makes.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><span class="name">.ps-web-title</span><span>clamp(34px, 4.1vw, 54px)</span><span>1.04 · 600 · -0.032em</span></div>
+        <div class="ps-web-title specimen-line">Four outcomes, always with the reason.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><span class="name">.ps-web-section</span><span>36 / 1.15 / 600</span><span>-0.03em</span></div>
+        <div class="ps-web-section specimen-line">When someone asks, the answer is ready.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><span class="name">.ps-web-subtitle</span><span>28 / 1.25 / 500 · Inter</span></div>
+        <div class="ps-web-subtitle specimen-line">Every claim linked to the products, evidence and people behind it.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><span class="name">.ps-web-lead</span><span>19 / 1.55 / 400</span><span>max-width 560px</span></div>
+        <div class="ps-web-lead specimen-line">A regulator, a retailer or a reporter asks you to back up a claim. The evidence, the reasoning and who signed off are already on the record.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><span class="name">.ps-web-body</span><span>16 / 1.55 / 400</span></div>
+        <div class="ps-web-body specimen-line" style="max-width: 640px;">The Field Jacket page now says "100% recycled polyester". The GRS certificate covers 64%, so the claim goes further than the evidence.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><span class="name">.ps-web-small</span><span>14 / 1.5 / 400 · muted</span></div>
+        <div class="ps-web-small specimen-line">4 sources for one claim</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><span class="name">.ps-eyebrow</span><span>12px mono · 400 · 0.1em</span><span>uppercase · ink soft</span></div>
+        <div><span class="ps-eyebrow">Infrastructure for claims compliance</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><span class="name">.ps-label-mono</span><span>11px mono · 500 · 0.08em</span><span>uppercase · muted</span></div>
+        <div><span class="ps-label-mono">12 Feb · Agency</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide ramp -->
   <section class="spec-section">
     <span class="spec-section-title">Slide ramp · 1920×1080</span>
     <h2>Built for the deck stage</h2>
-    <p class="spec-desc">Used on slides where we need real presence. These sizes assume the slide is rendered at native 1920×1080 and scaled to fit.</p>
-    <div class="scale-banner">Sizes shown at 50% so they fit the page. Multiply by 2 for the real value.</div>
-    <div style="zoom: 0.5;">
+    <p class="spec-desc">For slides rendered at native 1920×1080 and scaled to fit. Same faces, same jobs.</p>
+    <div class="scale-banner">Shown at 50% (25% on a phone) so they fit the page. The labels give the real value.</div>
+    <div class="slide-zoom">
       <div class="type-row">
-        <div class="type-meta"><span class="name">.ps-h-mega</span><span>200 / 0.9 / 700</span><span>letter-spacing -0.045em</span></div>
-        <div class="ps-h-mega specimen-line">347</div>
+        <div class="type-meta"><span class="name">.ps-h-mega</span><span>200 / 0.9 / 600</span><span>-0.045em · tabular</span></div>
+        <div class="ps-h-mega specimen-line">64%</div>
       </div>
       <div class="type-row">
-        <div class="type-meta"><span class="name">.ps-h-display</span><span>128 / 0.95 / 700</span><span>letter-spacing -0.035em</span></div>
-        <div class="ps-h-display specimen-line">The trust layer.</div>
+        <div class="type-meta"><span class="name">.ps-h-display</span><span>128 / 0.95 / 600</span><span>-0.042em</span></div>
+        <div class="ps-h-display specimen-line">Every claim, on the record.</div>
       </div>
       <div class="type-row">
-        <div class="type-meta"><span class="name">.ps-h-title</span><span>76 / 1.02 / 700</span><span>letter-spacing -0.025em</span></div>
-        <div class="ps-h-title specimen-line">Replace the PDF report with a <span class="ps-serif" style="color: var(--ps-accent);">living credential.</span></div>
+        <div class="type-meta"><span class="name">.ps-h-title</span><span>76 / 1.02 / 600</span><span>-0.042em</span></div>
+        <div class="ps-h-title specimen-line">One layer across the whole organisation.</div>
       </div>
       <div class="type-row">
-        <div class="type-meta"><span class="name">.ps-h-section</span><span>56 / 1.05 / 600</span><span>letter-spacing -0.018em</span></div>
-        <div class="ps-h-section specimen-line">Three features, one story.</div>
+        <div class="type-meta"><span class="name">.ps-h-section</span><span>56 / 1.05 / 600</span><span>-0.03em</span></div>
+        <div class="ps-h-section specimen-line">See the whole claim landscape.</div>
       </div>
       <div class="type-row">
-        <div class="type-meta"><span class="name">.ps-h-subtitle</span><span>44 / 1.2 / 500</span><span>color ink-soft</span></div>
-        <div class="ps-h-subtitle specimen-line">A leave-behind for retail and consumer brands.</div>
+        <div class="type-meta"><span class="name">.ps-h-subtitle</span><span>44 / 1.2 / 500 · Inter</span></div>
+        <div class="ps-h-subtitle specimen-line">For brands, and the agencies and consultancies that work with them.</div>
       </div>
       <div class="type-row">
         <div class="type-meta"><span class="name">.ps-lead</span><span>36 / 1.35 / 400</span></div>
-        <div class="ps-lead specimen-line" style="max-width: 1100px;">A Verifiable Credential bundles the claim, the evidence, a digital signature, and an AI chat layer into one tamper-proof share.</div>
+        <div class="ps-lead specimen-line" style="max-width: 1100px;">Claimlayer reads each claim in parts and weighs the evidence behind every part.</div>
       </div>
       <div class="type-row">
         <div class="type-meta"><span class="name">.ps-body-lg</span><span>30 / 1.45 / 400</span></div>
-        <div class="ps-body-lg specimen-line">Pulled from the brand voice, direct, generous with space, not afraid of a good serif accent.</div>
+        <div class="ps-body-lg specimen-line">Each part gets one outcome, and the reasoning is written down.</div>
       </div>
       <div class="type-row">
         <div class="type-meta"><span class="name">.ps-body</span><span>26 / 1.5 / 400</span></div>
-        <div class="ps-body specimen-line">Default body weight on slides. Used inside cards and feature grids.</div>
+        <div class="ps-body specimen-line">Default body on slides, inside cards and feature grids.</div>
       </div>
       <div class="type-row">
         <div class="type-meta"><span class="name">.ps-small</span><span>22 / 1.5 / 400</span></div>
-        <div class="ps-small specimen-line">Sub-labels, captions, and meta-text on slides.</div>
+        <div class="ps-small specimen-line">Sub-labels, captions and sources on slides.</div>
       </div>
       <div class="type-row">
-        <div class="type-meta"><span class="name">.ps-eyebrow</span><span>22 / 0.04 tracking / 500</span></div>
-        <div class="ps-eyebrow specimen-line">For retail & consumer brands</div>
+        <div class="type-meta"><span class="name">.ps-eyebrow</span><span>22 mono on a slide</span><span>0.1em · uppercase</span></div>
+        <div class="ps-slide" style="padding: 0; height: auto; overflow: visible;"><span class="ps-eyebrow">The bar is rising</span></div>
       </div>
     </div>
   </section>
 
+  <!-- Claim, highlight, labels -->
   <section class="spec-section">
-    <span class="spec-section-title">Web ramp · 16px base</span>
-    <h2>Built for product UI and marketing pages</h2>
-    <p class="spec-desc">Same proportions, scaled to a 16px base. Use these on landing pages, dashboards, internal tools.</p>
-    <div class="type-row">
-      <div class="type-meta"><span class="name">.ps-web-display</span><span>72 / 1.02 / 700</span></div>
-      <div class="ps-web-display specimen-line">Make every claim verifiable.</div>
-    </div>
-    <div class="type-row">
-      <div class="type-meta"><span class="name">.ps-web-title</span><span>48 / 1.05 / 700</span></div>
-      <div class="ps-web-title specimen-line">A canonical home for every SKU.</div>
-    </div>
-    <div class="type-row">
-      <div class="type-meta"><span class="name">.ps-web-section</span><span>36 / 1.15 / 600</span></div>
-      <div class="ps-web-section specimen-line">How the three fit together</div>
-    </div>
-    <div class="type-row">
-      <div class="type-meta"><span class="name">.ps-web-subtitle</span><span>28 / 1.25 / 500</span></div>
-      <div class="ps-web-subtitle specimen-line">A weightless body serum that hydrates with hyaluronic acid and sea kelp.</div>
-    </div>
-    <div class="type-row">
-      <div class="type-meta"><span class="name">.ps-web-lead</span><span>20 / 1.45 / 400</span></div>
-      <div class="ps-web-lead specimen-line" style="max-width: 720px;">Tamper-proof credentials, verifiable product pages, and evidence-backed campaigns. One platform.</div>
-    </div>
-    <div class="type-row">
-      <div class="type-meta"><span class="name">.ps-web-body</span><span>16 / 1.55 / 400</span></div>
-      <div class="ps-web-body specimen-line" style="max-width: 720px;">Default web body. Comfortable for paragraphs, descriptions, and explanatory copy alongside UI components.</div>
-    </div>
-    <div class="type-row">
-      <div class="type-meta"><span class="name">.ps-web-small</span><span>14 / 1.5 / 400</span></div>
-      <div class="ps-web-small specimen-line">Caption, helper text, footer text. Use sparingly.</div>
-    </div>
-  </section>
-
-  <section class="spec-section">
-    <span class="spec-section-title">Decorative</span>
-    <h2>Serif italic & mono</h2>
-    <p class="spec-desc"><strong>Serif italic</strong> tucks inside a sans headline to add warmth and editorial weight on a single emphatic word. <strong>Mono</strong> handles micro-type, IDs, codes, timestamps.</p>
-    <div class="spec-frame" style="margin-top: 24px; display: flex; flex-direction: column; gap: 24px;">
+    <span class="spec-section-title">Claim, highlight, labels</span>
+    <h2>The details that make it Claimlayer</h2>
+    <div class="spec-frame stack" style="margin-top: 24px;">
       <div>
-        <div class="ps-mono" style="font-size: 12px; color: var(--ps-muted); margin-bottom: 8px;">.ps-serif used inline in a headline</div>
-        <div class="ps-web-title">Sustainability claims live <span class="ps-serif" style="color: var(--ps-accent);">on faith.</span></div>
+        <div class="demo-label">.ps-eyebrow · mono, uppercase, led by the three-bar layers glyph from the mark</div>
+        <div class="ps-flex ps-flex-wrap ps-gap-24 ps-items-center">
+          <span class="ps-eyebrow">Infrastructure for claims compliance</span>
+          <span class="ps-eyebrow ps-eyebrow-plain">Response pack</span>
+          <span class="ps-eyebrow ps-muted">Corrowen · Example workspace</span>
+        </div>
+        <p class="ps-web-small" style="margin-top: 8px;">Add <code class="ps-mono">.ps-eyebrow-plain</code> to drop the glyph inside cards and tables.</p>
       </div>
       <hr class="ps-rule" />
       <div>
-        <div class="ps-mono" style="font-size: 12px; color: var(--ps-muted); margin-bottom: 8px;">.ps-mono used as label / micro-type</div>
-        <div class="ps-flex ps-flex-wrap ps-gap-12">
-          <span class="ps-mono" style="font-size: 14px;">CREDENTIAL · CF-2026-ACME</span>
-          <span class="ps-mono" style="font-size: 14px;">12 / 15</span>
-          <span class="ps-mono" style="font-size: 14px;">PLATFORM v1 · 2026</span>
-          <span class="ps-mono" style="font-size: 14px;">pocketseed.io/p/aqua-serum</span>
+        <div class="demo-label">.ps-label-mono · column heads, dates, meta lines</div>
+        <div class="ps-flex ps-flex-wrap ps-gap-24">
+          <span class="ps-label-mono">Signed 15 Apr 2026</span>
+          <span class="ps-label-mono">Valid to Mar 2027</span>
+          <span class="ps-label-mono">1 claim · 2 channels · 1 product</span>
         </div>
       </div>
+      <hr class="ps-rule" />
+      <div>
+        <div class="demo-label">.ps-claim · a claim's own wording, in Newsreader</div>
+        <p class="ps-claim" style="font-size: 24px; line-height: 1.35; max-width: 640px;">Shell made from 100% recycled polyester.</p>
+        <p class="ps-web-small" style="margin-top: 8px;">Use it wherever the words a brand says appear: claim cards, the public profile, decks, response packs. Never for our own headings.</p>
+      </div>
+      <hr class="ps-rule" />
+      <div>
+        <div class="demo-label">.ps-hl · the low highlighter band. One per headline, at most.</div>
+        <div class="ps-web-title" style="font-size: clamp(28px, 4vw, 44px);">Stay on top of every <span class="ps-hl">claim</span>.</div>
+        <div class="ps-flex ps-flex-wrap ps-gap-24" style="margin-top: 20px; font-size: 18px;">
+          <span class="ps-claim"><span class="ps-hl">Supported</span> · .ps-hl</span>
+          <span class="ps-claim"><span class="ps-hl ps-hl-over">Over-claim</span> · .ps-hl-over</span>
+          <span class="ps-claim"><span class="ps-hl ps-hl-need">Needs evidence</span> · .ps-hl-need</span>
+          <span class="ps-claim"><span class="ps-hl ps-hl-inc">Inconclusive</span> · .ps-hl-inc</span>
+        </div>
+      </div>
+      <hr class="ps-rule" />
+      <div>
+        <div class="demo-label">.ps-mono · IDs, codes, figures</div>
+        <div class="ps-flex ps-flex-wrap ps-gap-16">
+          <span class="ps-mono" style="font-size: 14px;">Directive (EU) 2024/825</span>
+          <span class="ps-mono" style="font-size: 14px;">v3 · kept up to date</span>
+          <span class="ps-mono" style="font-size: 14px;">claimlayer.io</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Retired -->
+  <section class="spec-section">
+    <span class="spec-section-title">Retired</span>
+    <h2>Playfair Display is gone</h2>
+    <p class="spec-desc">v1's editorial italic (Playfair Display) is retired. <code class="ps-mono">--ps-font-serif</code> and <code class="ps-mono">.ps-serif</code> still exist so old decks keep a serif; they now map to Newsreader italic. New work doesn't reach for them: quote a claim with <code class="ps-mono">.ps-claim</code>, mark one word with <code class="ps-mono">.ps-hl</code>.</p>
+    <div class="spec-frame retired" style="margin-top: 24px;">
+      <span class="ps-web-section" style="font-size: 28px;">An old deck's <span class="ps-serif">accent.</span></span>
+      <span class="ps-label-mono">.ps-serif → Newsreader italic</span>
+    </div>
+  </section>
+
+  <!-- Japanese -->
+  <section class="spec-section">
+    <span class="spec-section-title">Japanese and other CJK</span>
+    <h2>The faces step aside</h2>
+    <p class="spec-desc">Funnel Display and Newsreader have no CJK glyphs, so Japanese falls through to Noto Sans JP (headings) and Noto Serif JP (<code class="ps-mono">.ps-claim</code>). Inside <code class="ps-mono">:lang(ja|zh|ko)</code> the tight heading tracking resets to 0, because it cramps CJK. Full detail on the Languages page.</p>
+    <div class="spec-frame stack" lang="ja" style="margin-top: 24px; gap: 20px;">
+      <div class="ps-web-section">すべての主張を、根拠とともに。</div>
+      <p class="ps-claim" style="font-size: 20px;">ボトルは100%リサイクルガラスでできています。</p>
+      <div><span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>裏付けあり</span></div>
     </div>
   </section>
 </main>
