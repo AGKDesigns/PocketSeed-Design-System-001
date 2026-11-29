@@ -7,11 +7,12 @@
 
 .ps-bg-paper { background: var(--ps-paper); }
 .ps-bg-card  { background: var(--ps-card); }
-.ps-bg-tint  { background: var(--ps-paper-warm); }
+.ps-bg-tint  { background: var(--ps-paper-warm); --ps-muted: var(--ps-muted-strong); }
 /* The warm cream band: one per page at most, edged top and bottom.
  * v1: a slightly warmer page tone. */
 .ps-bg-warm  {
   background: var(--ps-warm);
+  --ps-muted: var(--ps-muted-strong);
   border-top: 1px solid var(--ps-warm-line);
   border-bottom: 1px solid var(--ps-warm-line);
 }

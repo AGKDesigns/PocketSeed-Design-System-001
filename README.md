@@ -1,277 +1,217 @@
-# PocketSeed Design System
+# Claimlayer Design System
 
-The visual language behind PocketSeed, packaged so any future project (decks, web apps, marketing pages, internal tools) can pick it up in one line.
+*by PocketSeed* · v2
 
-**Philosophy in one paragraph.** Modern, friendly, light, inviting. Not loud, PocketSeed lives inside other brands and needs to fit beside them without changes. Think of it as a **nutrition label on a package**: a recognisable visual language for proof and data that never fights with whatever it sits on. Content does the work; the system is the frame. See [`DESIGN.md`](DESIGN.md) for the full philosophy and rules.
+The visual language of **Claimlayer**: the app, a brand's public profile, the embeds a brand puts on its own site, claimlayer.io, and our decks. It's packaged so any project can pick it up in one line.
 
-> **AI agents:** read [`DESIGN.md`](DESIGN.md) (visual rules) and [`VOICE.md`](VOICE.md) (voice & tone) before writing code or copy that uses this system.
+**In one paragraph.** Calm, precise, quiet. Near-black ink on a cool off-white, one warm cream band where a page needs a pause, a dark section where it needs weight. Headings in Funnel Display, set tight. A brand's own words, whenever we quote them, in Newsreader. Labels in mono uppercase. Colour is kept for meaning: four claim outcomes, links in blue. Claimlayer sits beside other brands' pages and products, so it never competes with them. See [`DESIGN.md`](DESIGN.md) for the rules.
 
-## TL;DR, pull it into any project
+> **AI agents:** read [`DESIGN.md`](DESIGN.md) (visual rules) and [`VOICE.md`](VOICE.md) (voice, vocabulary, copy rules) before writing code or copy with this system.
 
-The system is **plain CSS + assets**. No build, no dependencies, no install. Pick a flavor:
+## Pull it into a project
+
+Plain CSS and assets. No build, no install.
 
 ### One-line CDN (recommended)
 
-The repo is public, so [jsDelivr](https://www.jsdelivr.com/) serves it as a CDN with no setup. Pin to a version tag for stability:
-
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AGKDesigns/PocketSeed-Design-System-001@v1/css/pocketseed.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AGKDesigns/PocketSeed-Design-System-001@v2/css/claimlayer.css">
 ```
 
-…or follow `main` for the latest (will move under you):
+Pin a major version (`@v2`). `@v1` still serves the old PocketSeed look, unchanged, for anything that hasn't moved. `@main` follows the latest and will move under you.
 
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AGKDesigns/PocketSeed-Design-System-001@main/css/pocketseed.css">
+### Copy into the project
+
+Drop `css/` and `assets/` next to your static files and link `css/claimlayer.css`.
+
+### Tailwind v4 + shadcn/ui
+
+Import the tokens and the bridge after Tailwind. Every shadcn component picks up the skin, and the tokens become utilities (`bg-status-success-tag`, `font-heading`, `font-claim`, `text-link`).
+
+```css
+@import "tailwindcss";
+@import "./claimlayer/css/tokens.css";
+@import "./claimlayer/css/shadcn-bridge.css";
 ```
 
-### Copy into your project
+The Claimlayer app works this way (its copy lives in the PocketSeed monorepo at `apps/web/src/styles/`). A product that must not call Google before consent self-hosts the four font families instead of using `base.css`'s Google Fonts import.
 
-Clone or download, then drop `css/` and `assets/` wherever your static files live:
+### Then use the classes
 
-```html
-<link rel="stylesheet" href="/static/pocketseed/css/pocketseed.css">
-```
-
-### Bundler (React / Vue / Svelte / Next)
-
-Copy the files into the project (or git-submodule the repo) and import once at the entry point:
-
-```ts
-import 'pocketseed-design-system/css/pocketseed.css';
-```
-
----
-
-Then just use the classes. Everything is namespaced `.ps-` so it never collides with whatever else is on the page:
+Everything is namespaced `.ps-` (kept from v1 so nothing breaks), so it never collides with the host page:
 
 ```html
-<section class="ps-bg-paper">
-  <span class="ps-eyebrow">Three features, one story</span>
-  <h2 class="ps-h-title">
-    Replace the PDF report with a
-    <span class="ps-serif">living credential.</span>
-  </h2>
-  <ul class="ps-bullets">
-    <li>Tamper-proof and signed</li>
-    <li>Evidence travels with the claim</li>
-  </ul>
+<section class="ps-section ps-bg-paper">
+  <div class="ps-container">
+    <span class="ps-eyebrow">Claim readiness</span>
+    <h2 class="ps-web-title">Four outcomes, always with the reason.</h2>
+    <article class="ps-claim-card">
+      <p class="ps-claim ps-claim-card-text">Our bottle is made from 100% recycled glass.</p>
+      <div class="ps-claim-card-meta">
+        <span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span>
+        4 sources
+      </div>
+    </article>
+  </div>
 </section>
 ```
 
 ## Browse the system
 
-The full set of specimens is hosted at **<https://pocketseed-design-system.pages.dev>** *(deploys on every push to `main` via Cloudflare Pages)*. Use it as the reference site when designing, colors, type, components, slide templates, web pages, forms, the lot. AI agents can also fetch the spec pages directly from there.
+The reference site is hosted at **<https://pocketseed-design-system.pages.dev>**. Cloudflare Pages deploys it on every push to `main`, and every branch gets a preview. Colours, type, components, the app, the public profile, the marketing page, slides. Agents can fetch any page directly.
 
 ## What's in the box
 
 ```
-PocketSeed-Design-System-001/
-├── README.md                   ← this file · adoption + reference
-├── DESIGN.md                   ← agent guide · philosophy, rules, recipes
-├── VOICE.md                    ← voice, tone, terminology, UX copy rules
-├── philosophy.html             ← full design-philosophy document (web)
-├── voice.html                  ← full voice-and-tone document (web)
-├── index.html                  ← landing page · entry to the spec site
-├── _headers                    ← Cloudflare Pages cache + security headers
+├── README.md                ← this file · adoption + reference
+├── DESIGN.md                ← agent guide · rules, recipes, mistakes
+├── VOICE.md                 ← voice, vocabulary, copy rules
+├── philosophy.html          ← the design rules as a page
+├── voice.html               ← the voice guide as a page
+├── index.html               ← the spec site's landing page
+├── _headers                 ← Cloudflare Pages cache + security headers
 ├── css/
-│   ├── pocketseed.css          ← all-in-one entry (use this)
-│   ├── tokens.css              ← design tokens (CSS variables)
-│   ├── base.css                ← resets and element defaults
-│   ├── type.css                ← type ramps (slide + web)
-│   ├── components.css          ← deck/marketing UI patterns
-│   └── webapp.css              ← forms, menus, alerts, modals, avatars, tabs
+│   ├── claimlayer.css       ← all-in-one entry (use this)
+│   ├── pocketseed.css       ← v1 entry name, imports claimlayer.css
+│   ├── tokens.css           ← design tokens (CSS variables)
+│   ├── base.css             ← fonts, resets, element defaults, links, focus
+│   ├── type.css             ← type ramps (slide + web), eyebrow, claim, highlight
+│   ├── components.css       ← surfaces, cards, pills, buttons, slides, imagery
+│   ├── webapp.css           ← forms, menus, alerts, modals, avatars, tabs, tables
+│   ├── claims.css           ← outcome tags, risk flags, claim card, evidence rows,
+│   │                           legend, lockup, .ps-site and .ps-profile scopes
+│   └── shadcn-bridge.css    ← Tailwind v4 + shadcn/ui bridge (not in the entry)
 ├── assets/
-│   ├── pocketseed-logo.png         ← full lockup · use on light surfaces
-│   ├── pocketseed-logo-white.png   ← light lockup · use on dark surfaces
-│   └── pocketseed-mark.png         ← icon-only mark · favicons, hero accents
+│   ├── claimlayer-fullmark.svg        ← mark + wordmark · light surfaces
+│   ├── claimlayer-fullmark-white.svg  ← mark + wordmark · dark surfaces
+│   ├── claimlayer-mark.svg / -white   ← mark alone · favicons, tight spaces
+│   ├── claimlayer-wordmark.svg        ← wordmark alone
+│   ├── claimlayer-favicon.svg
+│   └── pocketseed-*.png               ← v1 logos, kept for old decks
 └── specimens/
-    ├── colors.html             ← palette + accent presets
-    ├── typography.html         ← type ramp · slide & web scale
-    ├── components.html         ← every component, in isolation
-    ├── patterns.html           ← composed slide archetypes
-    ├── slide-template.html     ← copy-paste starting points for new decks
-    ├── web-page.html           ← marketing landing page applied with the system
-    ├── web-app.html            ← full Credentials list view with sidebar nav
-    ├── web-app-credential.html ← public Smart Credential detail page
-    ├── web-app-widget.html     ← embeddable credential widgets (compact + expanded)
-    ├── forms.html              ← inputs, dropdowns, alerts, modal, tabs
-    ├── imagery.html            ← image frames, grids, layered overlays, composition
-    ├── icons.html              ← Lucide icons + usage conventions
-    └── language.html           ← i18n strategy: layered font fallbacks + .ps-serif degrade rule
+    ├── colors.html          ← neutrals, brand, outcomes, risk
+    ├── typography.html      ← four faces, both ramps, labels, claim, highlight
+    ├── components.html      ← every component, in isolation
+    ├── forms.html           ← inputs, dropdowns, alerts, modal, tabs
+    ├── patterns.html        ← composed slide archetypes
+    ├── imagery.html         ← image frames, grids, overlays, composition
+    ├── icons.html           ← Lucide + conventions
+    ├── language.html        ← Japanese and other scripts
+    ├── slide-template.html  ← starting points for decks
+    ├── web-page.html        ← a claimlayer.io-style marketing page
+    ├── web-app.html         ← the Claimlayer app: rail, claims list
+    ├── public-profile.html  ← a brand's public profile, hosted and as a modal
+    ├── web-app-credential.html ← the public Product Passport page (v1 filename kept)
+    └── web-app-widget.html  ← the embed a brand puts on its own site
 ```
-
-Open `index.html` in a browser to navigate the specimens visually.
 
 ## Tokens (the source of truth)
 
-All design decisions are CSS custom properties in `css/tokens.css`. If you only remember one thing, remember this, change the token, the whole system updates.
+Every decision is a custom property in `css/tokens.css`. Change the token, the system follows.
 
-### Color
+### Neutrals
 
 | Token | Hex | Use |
 |---|---|---|
-| `--ps-paper` | `#f7f4ec` | Default page background (warm cream) |
-| `--ps-paper-warm` | `#efeadd` | Slightly warmer alt surface |
-| `--ps-card` | `#ffffff` | Cards on paper |
-| `--ps-ink` | `#1a2535` | Default text & dark surfaces |
-| `--ps-ink-soft` | `#2d3a4d` | Body text |
-| `--ps-muted` | `#6b7280` | Captions, meta |
-| `--ps-line` / `--ps-line-soft` | `#e5e0d3` / `#efeae0` | Borders (warm — for paper surfaces) |
-| `--ps-mute-bg` / `--ps-mute-bg-2` | `#f5f5f3` / `#fbfbf8` | Neutral grays for table headers/hovers and selected rows **inside white cards** (selected sits *lighter* than the header row, between white and `--ps-mute-bg`) |
-| `--ps-mute-line` | `#e8e7e2` | Divider color **inside white cards** (cooler counterpart to `--ps-line`) |
-| `--ps-teal` | `#2dadc7` | Brand teal, accent on **dark** surfaces |
-| `--ps-blue` | `#1f6f96` | Brand blue (deep teal-blue) |
-| `--ps-purple` | `#6a4ed8` | Used in orb gradient |
-| `--ps-green` / `--ps-green-deep` | `#4caf50` / `#2f7a3a` | Brand green, `green-deep` is the accent on **light** surfaces |
+| `--ps-ink` | `#0b1220` | Headings, body, primary buttons |
+| `--ps-ink-soft` | `#364152` | Secondary text, leads |
+| `--ps-muted` | `#677386` | Captions, meta (on paper and white) |
+| `--ps-muted-strong` | `#5f6b7d` | Muted text on tinted fills; `.ps-bg-tint`, `.ps-bg-warm` and `.ps-profile` switch to it |
+| `--ps-faint` | `#98a2b3` | Disabled and decorative only, never text that must be read |
+| `--ps-line` / `--ps-line-soft` | `#e1e5eb` / `#eceff3` | Borders / dividers inside cards |
+| `--ps-paper` | `#f7f8fa` | The page |
+| `--ps-paper-warm` | `#eef1f5` | Chips, hover, quiet fills (v1: a cream; the name stayed) |
+| `--ps-card` | `#ffffff` | Cards |
+| `--ps-sidebar` | `#f8f8f6` | The app's side rail |
+| `--ps-warm` / `--ps-warm-line` | `#f5f3ee` / `#e8e4da` | The warm cream band, one per page at most |
+| `--ps-bg-page` / `--ps-ink-panel` | `#0a0f17` / `#101826` | Dark section / a panel on it |
 
-### Accent rule (two-tone)
+### Brand
 
-The system uses a paired accent that auto-switches by surface:
+| Token | Hex | Use |
+|---|---|---|
+| `--ps-blue` (`--ps-link`) | `#1f6f96` | Links, focus rings, the evidence layer |
+| `--ps-seed` | `#17805c` | Hover on primary CTAs and quiet links |
+| `--ps-green-deep` | `#1d8656` | "Supported"; the accent on light surfaces |
+| `--ps-teal` / `--ps-teal-bright` | `#2dadc7` / `#3fc4b6` | Accents and hover on dark |
+| `--ps-red` / `--ps-amber` / `--ps-slate` | `#bf3627` / `#a96200` / `#536074` | Outcome hues, destructive actions |
+| `--ps-green` / `--ps-leaf` / `--ps-purple` | `#4caf50` / `#7ed957` / `#6a4ed8` | Vivid dots, charts, the live map |
 
-| Token | Use for | Light surface | Dark surface |
-|---|---|---|---|
-| `--ps-accent` | Text, eyebrow, serif italic accent, headline emphasis | Forest green (`--ps-green-deep`) | Teal (`--ps-teal`) |
-| `--ps-accent-vivid` | Outlines, dots, icons, accent-pill chrome | Leaf green (`--ps-green`) | Teal (`--ps-teal`) |
+### Claim outcomes
 
-Cream pages talk in green; ink pages talk in teal. The "vivid" tone is what makes accent pills, icon dots, and outline strokes pop without shouting — text in the deeper colour, chrome in the brighter one.
+Four outcomes (plus Not checked), each a family: `-fg` the hue (dots, icons, large text), `-text` small text on its tag or panel, `-tag` tag fill, `-bg` pale panel, `-mark` highlight. Dark-surface versions end `-ink`. Every `-text` on its `-tag` is at least 4.5:1.
 
-Override per-component with `.ps-accent-teal`, `.ps-accent-blue`, `.ps-accent-green`, `.ps-accent-leaf`, `.ps-accent-purple`, `.ps-accent-ink` — each preset defines its own pair.
+| Outcome | fg | text | tag | panel |
+|---|---|---|---|---|
+| Supported (`ok`) | `#1d8656` | `#1d6b45` | `#dff3e8` | `#f0f9f4` |
+| Over-claim (`over`) | `#a96200` | `#7a4d00` | `#fdeccb` | `#fff8ec` |
+| Needs evidence (`need`) | `#bf3627` | `#9e2c20` | `#fbe2de` | `#fdf2f0` |
+| Inconclusive (`inc`) | `#536074` | `#536074` | `#e6eaf0` | `#f3f5f8` |
+| Not checked (`none`) | `#677386` | `#5f6b7d` | `#eef1f5` | — |
 
-### Typography
+Risk flags (Misleading, Legal risk) are outlined in `--ps-risk-fg` `#b23b31`, never filled.
 
-- **Inter**, body & UI · 400/500/600/700/800
-- **Playfair Display**, italic editorial accents inside headlines (true bold italic, weight 700)
-- **JetBrains Mono**, micro-type, IDs, timestamps, tabular figures
+### Type
 
-Two ramps:
-
-- `.ps-h-mega` / `.ps-h-display` / `.ps-h-title` / `.ps-h-section` / `.ps-h-subtitle` / `.ps-lead` / `.ps-body-lg` / `.ps-body` / `.ps-small`, built for the **1920×1080 slide stage**
-- `.ps-web-display` / `.ps-web-title` / `.ps-web-section` / `.ps-web-subtitle` / `.ps-web-lead` / `.ps-web-body` / `.ps-web-small`, built for **everyday screens**
-
-Plus `.ps-eyebrow` (kicker), `.ps-serif` (italic accent), `.ps-mono` (mono micro-type).
-
-### Spacing & radii
-
-Spacing tokens follow a denominated scale: `--ps-space-2` through `--ps-space-100`. Slide-stage padding is `--ps-stage-pad-x` (100px) and `--ps-stage-pad-top` (100px). Radii: `sm` (6) → `md` (10) → `lg` (14) → `xl` (18) → `2xl` (20) → `3xl` (24) → `pill` (999).
-
-## Components (the everyday vocabulary)
-
-| Class | What it is |
+| Face | Job |
 |---|---|
-| `.ps-bg-paper` / `.ps-bg-warm` / `.ps-bg-card` / `.ps-bg-ink` | Surface backgrounds. `ps-bg-ink` flips text colors automatically. |
-| `.ps-card` (+ `.ps-card-bare` / `.ps-card-tight` / `.ps-card-ink`) | The workhorse surface container · `.ps-card-ink` is a stand-alone dark variant |
-| `.ps-feature-card` | Three-up grid pattern from the deck (numerator + accent pill + headline) |
-| `.ps-pill` (+ `-solid` / `-accent` / `-sm` / `-xs`) | Tag / badge / status |
-| `.ps-bullets` | Quiet bullet list with a short accent dash |
-| `.ps-list-item` + `.ps-list-icon` + `.ps-list-title` + `.ps-list-sub` | Icon + title + sub card (chain-of-authority / list-of-five pattern) · glassy on ink surfaces |
-| `.ps-rule` | 1px line · matches the surface |
-| `.ps-numarker` | Mono index marker |
-| `.ps-mark` | Icon-only brand mark image (set `--ps-mark-size` to scale) |
-| `.ps-brandmark` | Full logo lockup with optional inline text |
-| `.ps-browser` + `.ps-browser-bar` + `.ps-url` | Mockup container for product / credential pages |
-| `.ps-chrome` | Slide header band: logo left, meta right |
-| `.ps-slide` | Full-bleed slide frame |
-| `.ps-stage` / `.ps-stage-fit` | 1920×1080 stage · scale to fit any container |
-| `.ps-grain` / `.ps-glow` | Decorative dotted grid + brand glow |
-| `.ps-quote` | Pull-quote on dark with serif italic body |
-| `.ps-btn` | App-scale button (default · compact, rounded). Modifiers: `-primary`, `-accent`, `-ghost`, `-danger`, `-sm`, `-icon`. Add `-cta` for marketing pill-scale, `-lg` for hero. |
-| `.ps-ask-bar` | "Ask a question…" input mock |
-| `.ps-stat` + `.ps-stat-label` + `.ps-stat-value` | Tabular figures |
-| `.ps-image-frame` (+ `-square` / `-wide` / `-pano`) | Image with rounded corners and aspect-ratio variants |
-| `.ps-image-grid` (+ `-2` / `-4`) | Multi-up image rows (3-up default) |
-| `.ps-image-stack` + `.ps-image-overlay` | Layer pins or cards over an image |
-| `.ps-pin` (+ `.ps-pin-ink`) | Small annotation pill anchored on imagery |
-| `.ps-image-caption` | Mono micro-caption below an image or component |
-| `.ps-icon` | Lucide icon (`<i class="ps-icon" data-lucide="…">`). Sizers: `-sm` / `-lg` / `-xl`. Always accent-coloured · auto-sizes inside pills · inherits text color in buttons & tabs |
+| **Funnel Display** 600 | Page headings and headline numbers, tracked tight (`-0.042em` display, `-0.03em` headings) |
+| **Newsreader** | A claim's own wording, wherever it's quoted. Never our own headings |
+| **Inter** | Everything else in the interface |
+| **JetBrains Mono** | Labels: eyebrows, outcome tags, dates, IDs. Uppercase, tracked `0.1em` |
 
-Layout helpers (no Tailwind, these are direct, opinionated): `.ps-grid-2/3/4/5`, `.ps-flex`, `.ps-flex-col`, `.ps-items-center`, `.ps-justify-between`, `.ps-gap-{8,12,16,20,24,32,40,48,56,64}`.
+Playfair Display is retired. `.ps-serif` and `--ps-font-serif` now point at Newsreader so old decks still render.
 
-See `specimens/components.html` for every one in isolation, `specimens/imagery.html` for image patterns and the layered credential composition, and `specimens/icons.html` for the icon system in detail.
+Two ramps: `.ps-h-*` for the 1920×1080 slide stage, `.ps-web-*` for screens (`.ps-web-display` is fluid, 46 → 104px, as on claimlayer.io).
 
-### Icons (Lucide)
+### Corners and spacing
 
-[Lucide](https://lucide.dev) is the icon system. Drop the CDN script at the bottom of `<body>`:
+App: `--ps-radius-sm` 6 (chips, buttons), `--ps-radius-md` 10 (cards), `--ps-radius-xs` 3 (tags, flags). claimlayer.io runs tighter: wrap a marketing page in `.ps-site` (3 / 4 / 6 / 8). Spacing runs `--ps-space-2` to `--ps-space-128`; sections on claimlayer.io are 128px (64 on phones).
+
+## Components
+
+Every class, by file, with its purpose: [`DESIGN.md` § 7](DESIGN.md#7--component-vocabulary). Seen in isolation: `specimens/components.html` and `specimens/forms.html`.
+
+New in v2 (`claims.css`): `.ps-outcome` (+ `-ok` / `-over` / `-need` / `-inc` / `-none`), `.ps-outcome-panel`, `.ps-risk`, `.ps-claim-card`, `.ps-evidence-row`, `.ps-legend`, `.ps-lockup`, `.ps-section` / `.ps-container`, `.ps-site`, `.ps-profile` (+ `.ps-profile-card` / `-rail` / `-row`), `.ps-evidence-tag`, `.ps-powered`. In `type.css`: `.ps-claim`, `.ps-hl`, `.ps-label-mono`, `.ps-font-heading`.
+
+### Icons
+
+[Lucide](https://lucide.dev), pinned:
 
 ```html
-<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script>lucide.createIcons();</script>
-
-<!-- usage -->
-<span class="ps-pill ps-pill-accent">
-  <i class="ps-icon" data-lucide="check"></i>
-  Verified
-</span>
 ```
 
-Icons are small (16px default), always accent-coloured (auto-switches green / teal), and used **sparingly** — in tags, feature-card numerator slots, buttons, and tab strips where the label benefits from a glanceable visual cue. Never in body paragraphs, never on every bullet. See `DESIGN.md` § 6 for the full conventions.
+16px by default, stroke 1.75, used sparingly. The app uses `lucide-react`.
 
-## Web app components (`webapp.css`)
+## Building something new
 
-For product UI built on top of the system. All web-scale by default; pair with `.ps-btn` for actions.
+- **A deck:** copy a `.ps-slide` block from `specimens/slide-template.html`.
+- **A marketing page:** start from `specimens/web-page.html` (wrapped in `.ps-site`).
+- **App UI:** `specimens/web-app.html` and `specimens/forms.html`; in a shadcn project use the bridge.
+- **Anything public about a brand:** `specimens/public-profile.html` and `web-app-credential.html` (the Product Passport page).
 
-| Class | What it is |
-|---|---|
-| `.ps-field` + `.ps-label` + `.ps-helper` (+ `.ps-error`) | Vertical field stack |
-| `.ps-input` / `.ps-textarea` / `.ps-select` | Form controls · `aria-invalid="true"` for error styling |
-| `.ps-input-group` + `.ps-input-prefix` / `.ps-input-suffix` | Inputs with leading/trailing addons |
-| `.ps-checkbox` / `.ps-radio` + `.ps-check-row` | Native check & radio with custom layout (uses `accent-color`) |
-| `.ps-switch` + `.ps-switch-track` | Toggle |
-| `details.ps-dropdown` + `.ps-menu` + `.ps-menu-item` (+ `.ps-menu-label` / `.ps-menu-divider` / `.ps-menu-danger`) | No-JS popover dropdown |
-| `.ps-alert` (+ `-info` / `-success` / `-warn` / `-error`) | Banner alerts |
-| `.ps-modal-overlay` + `.ps-modal-card` + `.ps-modal-header/body/footer` | Dialog |
-| `.ps-avatar` (+ `.ps-avatar-stack`) | Circular avatars · use `--ps-avatar-size` to scale |
-| `.ps-tabs` + `.ps-tab` (with `aria-selected="true"` for active) | Tab bar |
-| `.ps-table` | Basic data table |
-| `.ps-auth-shell` + `.ps-auth-card` | Centered auth-screen scaffold |
-| `.ps-divider` | Horizontal rule with optional centered label |
+If a project has its own components, import `tokens.css` alone. **The tokens are the contract; the components are conveniences.**
 
-See `specimens/forms.html` for everything in isolation.
+## Versioning
 
-## Building a new thing on the system
-
-- **A new sales deck**, open `specimens/slide-template.html` and copy a `<div class="ps-slide …">` block. Each slide is a 1920×1080 frame; build as many as you need.
-- **A marketing or product page**, open `specimens/web-page.html` for a full reference page (hero, three-up features, stats band, pitch on ink, footer). Copy whatever fits.
-- **A web app**, open `specimens/forms.html` for the form/menu/alert/modal/avatar/tabs vocabulary, and `specimens/web-app.html` for an end-to-end Credentials list view (sidebar nav + content area + credential cards). For a public-facing proof page, see `specimens/web-app-credential.html`; for embeddable proof on a host product page, `specimens/web-app-widget.html`.
-
-If a project already has its own design tokens, import only `tokens.css` and rebuild on top. **The tokens are the contract; components are conveniences.**
-
-## Conventions that matter
-
-1. **One accent at a time.** Don't mix teal, blue, and green in the same headline, the system has variants for a reason.
-2. **Earn the serif italic.** Use it on one word per headline, max. It's flavor, not a default.
-3. **Quiet by default.** Pages should breathe. Big type, big padding, restrained color. The deck is built around `100px` slide padding for a reason.
-4. **Mono is for micro.** IDs, codes, timestamps, URLs, eyebrow markers. Not paragraphs.
-5. **Respect the surface.** Light and dark surfaces flip the accent automatically, don't hardcode a color when the system would have switched it for you.
-6. **Icons amplify labels, they don't replace them.** Use Lucide sparingly inside pills, feature cards, buttons, and tab strips when the icon adds glanceable signal. Never in body paragraphs.
-7. **Compose, don't diagram.** Show how things relate by layering — product image + credential card overlapping — rather than drawing connection lines between elements.
-
-## Versioning & releases
-
-The system follows lightweight semver via git tags. Projects pin via the jsDelivr URL: `@v1` (latest 1.x), `@v1.0.0` (exact), or `@main` (untagged latest, will move).
-
-Cutting a release:
+Lightweight semver via git tags; jsDelivr serves each tag. `v2.0.0` is the Claimlayer look. Every v1 class and token name still exists, so moving a project from `@v1` to `@v2` changes how it looks, not whether it works. What changed visually: the palette (warm cream → cool off-white), headings (Inter → Funnel Display), the serif (Playfair → Newsreader), CTAs (pill → 5px), card corners (20 → 10), eyebrows (green → ink mono with the layers glyph).
 
 ```bash
-git tag v1.0.0       # or whatever the next version is
-git push --tags      # jsDelivr sees it within minutes
+git tag v2.0.0 && git push --tags   # jsDelivr sees it within minutes
 ```
-
-Future iterations should:
-
-- Add new tokens / components rather than mutate existing ones
-- Bump the patch / minor / major version per the change
-- Document any breaking change at the top of this README
 
 ## Deploying the spec site
 
-The repo is published to Cloudflare Pages on every push to `main`. To trigger a one-off deploy from a local checkout:
+Cloudflare Pages deploys `main` (project `pocketseed-design-system`). One-off deploy from a checkout:
 
 ```bash
 wrangler pages deploy . --project-name=pocketseed-design-system
 ```
 
-Cloudflare Pages picks up the static files directly, no build step. The `_headers` file at the root sets sensible cache + security headers; HTML caches short, CSS/assets cache longer.
+No build step. `_headers` sets cache and security headers.
 
 ## Credits
 
-Visual language: PocketSeed brand. v1 · 2026.
+Claimlayer by PocketSeed. v1 (PocketSeed) May 2026 · v2 (Claimlayer) November 2026.

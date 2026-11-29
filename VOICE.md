@@ -1,135 +1,111 @@
-# VOICE.md, Voice, tone & UX copy
+# VOICE.md, Voice, vocabulary & UX copy
 
-> Source of truth for how PocketSeed talks to users. Read this alongside [`DESIGN.md`](DESIGN.md) before writing any user-facing copy, interface text, marketing pages, decks, onboarding, error messages, emails, anywhere.
-
----
-
-## What we're trying to do
-
-PocketSeed is structurally complex, but the underlying idea is **human and relatable**: companies say things about themselves, and now there's a way to manage and back those things up.
-
-We want PocketSeed to make managing a brand's voice feel **exciting and achievable**, helping teams be bold while staying inside the lines on risk-versus-reward. We build human-first, simplifying what's traditionally been a difficult cross-team challenge.
-
-### Who we're for
-
-- **Sustainability-led brands.** Small to medium, cross-functional, often with one person wearing several hats, the marketing or comms manager who's also watching regulation, owning brand tone, and chasing evidence from suppliers. They're already doing the hard part. PocketSeed makes their existing work defensible.
-- **Agencies and consultants** who do the evidence-gathering on behalf of clients. A carbon consultant issues a credential the brand can reference. An agency packages campaign substantiation as a credential the client can build claims on top of. They produce the proof; their clients make the claims.
-- **Internal teams.** Marketing, sustainability, legal, and comms aligning on what can credibly be said, tracking impact KPIs alongside the claims they support.
-
-We're not asking anyone to change what they do. We're giving them the structure and confidence to keep doing it, **loudly**.
+> How Claimlayer talks. Read this alongside [`DESIGN.md`](DESIGN.md) before writing anything a person reads: interface text, the public profile, claimlayer.io, decks, emails.
 
 ---
 
-## Brand voice
+## What we're doing
 
-We are **calm, intelligent and principled**, not corporate or preachy.
+Brands say things about themselves, on product pages, packaging, listings and in campaigns. **Claimlayer** runs across the organisation and links every one of those claims to the products, evidence and people behind it. Teams see what's supported, find the gaps before anyone else does, and keep watching after launch, because the copy, the evidence and the rules all keep moving.
 
-We exist because responsible teams are tired of navigating claims through email threads, PDFs, and fragmented approvals. We don't amplify noise. We bring structure to it.
+Claimlayer is made by **PocketSeed**. The product is Claimlayer; the company is PocketSeed. Write "Claimlayer" in the product and on its surfaces, "Claimlayer by PocketSeed" where both belong (footers, the lockup), and "PocketSeed" only for the company (contracts, the team, the blog's older posts).
 
-We speak clearly and directly. We avoid hype, fear, and inflated promises. We don't moralise. We don't shame. **We help.**
+### Who it's for
 
-We sound like the colleague who understands both the creative ambition and the regulatory reality, and helps you bridge the gap.
+- **Brands.** Marketing, sustainability, legal, product and leadership, often a few people wearing several hats. They're already doing the hard part. Claimlayer gives them one place where the wording, the evidence and the sign-off live together.
+- **Consultancies and agencies** who draft claims or gather evidence for clients. Their work stays attached to the claim it supports.
+- **Suppliers, labs and certifiers**, who provide the evidence and are asked for it.
+- **The public**: customers, retailers, reporters and regulators who read a brand's public profile.
+
+---
+
+## Voice
+
+**Calm, precise, on their side.** Not corporate, not preachy, not alarmed.
+
+We sound like a colleague who understands both the creative ambition and the regulatory reality, and helps bridge them. We bring structure; we don't add noise. We don't shame, moralise or scare.
 
 | We are | We aren't |
 |---|---|
-| Confident | Aggressive |
-| Structured | Bureaucratic |
-| Modern | Trendy |
-| Professional | Stiff |
+| Plain | Jargon-heavy |
+| Specific | Vague or hyped |
+| Calm | Alarmed |
 | On their side | Above them |
+| Honest about limits | Overpromising |
 
-We don't claim to "change the world." We help teams say what they mean and stand behind it.
-
-We believe claims should be **built**, not just written. We believe trust should be **structured**, not assumed.
-
-### Closest references
-
-**Stripe · Notion · Patagonia's environmental reporting.**
-
-We are not an audit firm, a regulator, or a compliance platform.
+Closest references: Stripe's docs, Linear, a good editor's margin notes.
 
 ---
 
-## The four pillars
+## Copy rules
 
-Each pillar should be felt in the product experience and reflected in the copy.
+These shape every line. The app already follows them; reviewers reverse strings that don't.
 
-### Guidance, *we help teams navigate complexity*
+### Plain user language
+Say it the way the reader would. No internal names, no implementation detail, no AI mentions in interface copy (the reader cares what was found, not how). If a sentence needs a glossary, rewrite it.
 
-PocketSeed walks users through a process that would otherwise be confusing, fragmented, or easy to get wrong. The product is a **guide**, structured, supportive, oriented around the user's needs. We're not a destination, we're a path. Users should always feel like they know what to do next and why.
+### Describe, don't direct
+State the situation and offer the tools. The reader decides.
 
-**In copy:** clear next steps, helpful framing, never leaving someone stranded without context.
+✅ "3 claims need evidence."
+❌ "Fix these 3 claims first."
 
-### Intelligence, *structured reasoning that surfaces what matters*
+### Silence over the obvious
+If the screen already shows it, don't say it again. No "Here you can see your claims." An empty space is better than a sentence that adds nothing.
 
-The framework analyses claims, identifies gaps, and provides detailed insight from multiple angles. PocketSeed brings rigour to something that previously relied on instinct and luck. The product thinks carefully so the user doesn't have to start from scratch.
-
-**In copy:** specific, considered, never vague. When we explain something, we explain it properly.
-
-### Integrity, *claims built to withstand scrutiny*
-
-Integrity is the core promise. Not that claims are always right, that they're built honestly, with evidence, through a process the user can stand behind. Self-validation is part of this: the user is accountable, and PocketSeed gives them the tools to earn that accountability properly.
-
-**In copy:** straightforward, principled, no overselling. We don't promise more than we deliver.
-
-### Flow, *replace chaotic email chains with composable evidence*
-
-The practical, day-to-day value. PocketSeed replaces the scramble, email threads, missing documents, back-and-forth approvals, with a calm, organised process. It aligns teams around evidence and makes everyone's life easier.
-
-**In copy:** light, efficient, relieved. The absence of friction is itself a feature worth naming.
-
----
-
-## Core principles
-
-These shape every line of UX copy.
+### Say what changed
+A badge or a dot always leads to a plain list of what changed, with links. Never an unexplained mark. Tab badges are numbers or icons; the words go in the accessible label.
 
 ### Supportive, not judgmental
+Most teams are doing real work in messy systems. We help them show it.
 
-PocketSeed helps companies do things properly. It doesn't punish mistakes or assume bad intent. Many companies are genuinely doing meaningful work, the systems around claims are messy. We exist to fix that, not to call it out.
+✅ "The GRS certificate covers 64% of the shell."
+❌ "This claim is false."
 
-✅ "PocketSeed helps teams organise the evidence behind their claims."  
-❌ "Companies must prove their claims."
+### Opportunity first, risk as the supporting note
+Lead with what they gain: clear evidence helps good work stand out, specific claims travel further. Rising scrutiny is real; mention it as context, never as a threat.
 
-### Make them the hero
-
-The marketing manager spotted the problem. They're fixing it. Everyone around them benefits. PocketSeed gives them the tools, they get the credit. Reinforce that they're doing something **smart and proactive**, not something they were forced into.
-
-### Opportunity, not obligation
-
-Don't frame PocketSeed as damage control. Frame it as a competitive edge, the ability to say bold things and genuinely back them up. Lead with what they gain. Protection is a benefit, not the point.
-
-✅ "Reduces your risk of X."  
-❌ "Stops you getting in trouble."
-
-### Evidence without accusation
-
-Evidence and defensibility are central, but always framed as empowering, not enforcing.
-
-✅ "PocketSeed makes it easier to show the proof behind your claims."  
-❌ "Claims must be backed by proof."
+✅ "Vague claims are getting harder to stand behind. Specific ones travel further."
+❌ "Brands that can't back their claims will get caught."
 
 ### Good faith, not perfection
+Nobody needs to be right forever. They need a record of what they knew when they said it, and to update when things change. That's freeing, not scary.
 
-Users don't need to be right forever. They need to be honest about what they knew when they said it. If things change, they update. The record of what they knew then is the protection. This is a **liberating** idea, not a scary one.
+### Never vouch
+We show what's on file; the brand stands behind its words. On public surfaces: "Why Corrowen says this", never "Why Corrowen can say this" (that implies we approved it).
 
-### Practically useful
+---
 
-The platform should feel useful in day-to-day work, not just important in the abstract. Show that it helps teams organise documents, reduce back-and-forth, prepare evidence, collaborate across teams, and publish clear records. It's not just about trust, it's about making work easier.
+## Vocabulary
 
-### Quiet optimism
+The load-bearing words. Use them exactly.
 
-PocketSeed should feel **hopeful** about progress, not cynical about greenwashing. Lead with what's gained: clear evidence helps good work stand out, structured claims travel further, transparency is becoming a competitive edge.
+| Word | Means | Notes |
+|---|---|---|
+| **Claim** | Something a brand says about itself, its products or its practices | The everyday word, in the app and in public. ("Statement" is the older in-app word; prefer claim.) |
+| **Evidence** | What a claim stands on: certificates, lab reports, supplier declarations, test results, spec sheets | Use real names where possible ("GRS transaction certificate"). Not "proof". |
+| **Source** | Who the evidence came from: a supplier, a lab, a certifier, the brand's own team | |
+| **Sign-off** | A named person in the brand confirming a claim is ready | Their name on something they stand behind. A feature, not a burden. |
+| **Outcome** | The result for one part of a claim: **Supported**, **Over-claim**, **Needs evidence**, **Inconclusive**, **Not checked** | Exactly these words, this capitalisation. Always with the reason. |
+| **Risk flag** | **Misleading** (a customer could reasonably take it the wrong way) or **Legal risk** (it could breach the rules where it's said) | Beside an outcome, never instead of one. |
+| **NEVA** | The Claim Readiness Framework behind Claimlayer: reads each claim in parts and weighs the evidence behind each part | Name it in marketing and methodology; the interface just shows outcomes and reasons. |
+| **Product** | A real thing a brand sells, with the claims made about it | |
+| **Workspace** | One brand's space in Claimlayer | |
+| **Public profile** | A brand's public page of claims, products and evidence on file | Hosted, or opened as a modal on the brand's site. |
+| **Product Passport** | A product's public page | Exactly this phrase, capitalised. Never "DPP", "digital product passport" or "passport" alone. |
+| **Evidence on file** | The one public tag on a claim | Never a verdict, never an outcome, publicly. |
+| **Response pack** | What a brand sends when a retailer, reporter or regulator asks about a claim | |
 
-When context calls for it, it's fine to acknowledge the harder reality, vague claims are getting harder to stand behind, regulatory scrutiny is rising, the cost of getting it wrong is going up. Keep it as the supporting note, not the headline. Risk acknowledged, never weaponised.
+### Words we don't use
 
-✅ "Clear evidence helps good work stand out."  
-✅ "Vague claims are getting harder to stand behind. Specific ones travel further."  
-❌ "Companies that can't prove their claims will get caught out."
-
-### Teach as you go
-
-Don't front-load jargon. Earn each term by explaining the concept first. Users learn "claim", "evidence", "credential", and "product" by doing, not by reading a glossary.
+- **Credential, verifiable credential, certificate (for anything we issue).** Retired from all surfaces.
+- **Proof.** Say evidence. ("Public proof" in v1 diagrams is now "public profile".)
+- **Verified / certified / approved** as our stamp. We don't certify claims; the brand signs off.
+- **Passport** on its own, **evidence passport**, **DPP**.
+- **Backed**, as a status. Publicly a claim has "Evidence on file"; in the app it has an outcome.
+- **Blockchain, on-chain, tamper-proof** as a lead. Accurate where it matters (records can't be quietly changed); never the headline.
+- **Compliance, audit** inside the product. They make the user feel accused. Positioning to buyers ("infrastructure for claims compliance") is fine.
+- **OpenClaim.** The old name.
 
 ---
 
@@ -137,77 +113,18 @@ Don't front-load jargon. Earn each term by explaining the concept first. Users l
 
 When in doubt, structure copy around this arc:
 
-1. **We help you get it right.** The framework guides you, surfaces gaps, asks the right questions.
-2. **You sign off.** Accountability is yours, that's a feature, not a bug.
-3. **We issue the credential.** A permanent, timestamped record of what you said, why, and what backed it up. Yours to share.
+1. **See every claim.** Every claim, wherever it's said, linked to its products, evidence and people.
+2. **Know where each stands.** Each part gets an outcome and a reason. Gaps show up before anyone else finds them.
+3. **Answer when asked.** When a retailer, regulator or reporter asks, the evidence and who signed off are already on the record.
 
 ---
 
-## Terminology
+## Before shipping copy
 
-How we use the core product words. Use these consistently, they're the load-bearing vocabulary.
-
-### Credential
-
-The core thing PocketSeed creates. A data package that locks together a claim's content, its supporting evidence, the sign-off, and a timestamp, as one record. Credentials are timestamped on chain, tamper-proof, and shareable.
-
-PocketSeed certifies the **integrity of the package**, not the truth of the claim inside it. Credentials can be updated by issuing a new one; the history stays intact.
-
-**Lead with what credentials enable**, a permanent, shareable record. The technical proof points (on-chain, tamper-proof, timestamped) are accurate and available when relevant, especially around sharing, but shouldn't be the opening line.
-
-### Claim
-
-What a company says about their brand, products, or practices, the public-facing statement (text, image, video) built on top of a credential. Co-equal with credential: the credential is the underlying data package, the claim is what gets said based on it.
-
-Introduce it by meeting users in their own language first ("the things you say about your products") before using the word directly. **Claim** is the product term; "claims" and "statements" are the same thing.
-
-### Product
-
-A way to bundle credentials and product information together so they can be shared as one item. Useful when a single product has multiple credentials behind it (sourcing, manufacturing, sustainability) and the team wants to keep and share them as one.
-
-The credential is the core unit; products are how multiple credentials get packaged together for a real-world thing.
-
-### Evidence
-
-What backs a claim up. Certifications, lab reports, supplier contracts, test results.
-
-Use real-world names where possible; refer to the category as **evidence**. Reserve **certificate** for actual third-party certifications (ISO, B Corp, Fair Trade); never for the things PocketSeed itself issues, those are credentials.
-
-### Sign-off
-
-What the user does when they're satisfied a claim is ready. They're the ones accountable. This is a **feature, not a burden**, it's their name on something they're proud of.
-
-### CLEAR Framework *(working name)*
-
-How PocketSeed guides users through building a responsible claim. It surfaces gaps, asks the right questions, suggests improvements, and gives an overall score. It doesn't verify the claim *for* them, it helps them verify it themselves. Accountability stays with the user.
-
-### Snapshot
-
-A useful metaphor for what a credential is: a claim was made, evidence was attached, someone signed off, all on a specific date. If circumstances change later, the snapshot shows what was known and intended at the time.
-
-This is the protection: not that you're always right, but that you were always honest.
-
----
-
-## Words to avoid
-
-Lead with these only when they earn their place, around sharing, exporting, or proof moments. Never in the first line of an onboarding screen.
-
-- **Compliance**, too defensive, makes the user feel they're doing something wrong
-- **Audit**, feels punitive, evokes the wrong context
-- **Verified** *(as an external stamp)*, implies someone else certified the claim's truth, which we don't
-- **Tamper-proof, on-chain, timestamped, blockchain**, technically accurate, perfectly fine to use, but should support the story rather than open it
-
----
-
-## Quick reference, when writing
-
-Before shipping a piece of copy, run it past these:
-
-1. Does this **make the user the hero**, or talk down to them?
-2. Does this lead with **what they gain**, not what they avoid?
-3. Have we **earned each term**, or front-loaded jargon?
-4. Are we **calm and principled**, or hyped/fearful?
-5. Could this sit comfortably in a Stripe / Notion / Patagonia interface?
-6. If it's onboarding copy, does it **avoid** "compliance / audit / verified-as-stamp"?
-7. Does it pass the colleague test, does it sound like a knowledgeable peer, or a regulator?
+1. Is it plain? Would the reader say it this way?
+2. Does it describe, not direct?
+3. Is anything here already obvious from the screen? Cut it.
+4. Does it use the vocabulary exactly (outcomes, Product Passport, Evidence on file)?
+5. Does it avoid the retired words?
+6. Does it lead with what the reader gains?
+7. Could it sit calmly in Stripe's or Linear's interface?

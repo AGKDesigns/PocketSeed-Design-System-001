@@ -14,6 +14,7 @@
  */
 .ps-outcome {
   --ps-o-fg: var(--ps-none-fg);
+  --ps-o-text: var(--ps-none-text);
   --ps-o-bg: var(--ps-none-tag);
   display: inline-flex;
   align-items: center;
@@ -27,31 +28,32 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--ps-o-fg);
+  color: var(--ps-o-text);
   background: var(--ps-o-bg);
 }
 .ps-outcome .ps-dot-mini {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--ps-o-fg);
   flex-shrink: 0;
 }
-.ps-outcome-ok   { --ps-o-fg: var(--ps-ok-fg);   --ps-o-bg: var(--ps-ok-tag); }
-.ps-outcome-over { --ps-o-fg: var(--ps-over-fg); --ps-o-bg: var(--ps-over-tag); }
-.ps-outcome-need { --ps-o-fg: var(--ps-need-fg); --ps-o-bg: var(--ps-need-tag); }
-.ps-outcome-inc  { --ps-o-fg: var(--ps-inc-fg);  --ps-o-bg: var(--ps-inc-tag); }
-.ps-outcome-none { --ps-o-fg: var(--ps-none-fg); --ps-o-bg: var(--ps-none-tag); }
+.ps-outcome-ok   { --ps-o-fg: var(--ps-ok-fg); --ps-o-text: var(--ps-ok-text);   --ps-o-bg: var(--ps-ok-tag); }
+.ps-outcome-over { --ps-o-fg: var(--ps-over-fg); --ps-o-text: var(--ps-over-text); --ps-o-bg: var(--ps-over-tag); }
+.ps-outcome-need { --ps-o-fg: var(--ps-need-fg); --ps-o-text: var(--ps-need-text); --ps-o-bg: var(--ps-need-tag); }
+.ps-outcome-inc  { --ps-o-fg: var(--ps-inc-fg); --ps-o-text: var(--ps-inc-text);  --ps-o-bg: var(--ps-inc-tag); }
+.ps-outcome-none { --ps-o-fg: var(--ps-none-fg); --ps-o-text: var(--ps-none-text); --ps-o-bg: var(--ps-none-tag); }
 
-.ps-bg-ink .ps-outcome-ok,   .ps-card-ink .ps-outcome-ok   { --ps-o-fg: var(--ps-ok-fg-ink);   --ps-o-bg: var(--ps-ok-tag-ink); }
-.ps-bg-ink .ps-outcome-over, .ps-card-ink .ps-outcome-over { --ps-o-fg: var(--ps-over-fg-ink); --ps-o-bg: var(--ps-over-tag-ink); }
-.ps-bg-ink .ps-outcome-need, .ps-card-ink .ps-outcome-need { --ps-o-fg: var(--ps-need-fg-ink); --ps-o-bg: var(--ps-need-tag-ink); }
-.ps-bg-ink .ps-outcome-inc,  .ps-card-ink .ps-outcome-inc  { --ps-o-fg: var(--ps-inc-fg-ink);  --ps-o-bg: var(--ps-inc-tag-ink); }
+.ps-bg-ink .ps-outcome-ok,   .ps-card-ink .ps-outcome-ok   { --ps-o-fg: var(--ps-ok-fg-ink); --ps-o-text: var(--ps-ok-fg-ink);   --ps-o-bg: var(--ps-ok-tag-ink); }
+.ps-bg-ink .ps-outcome-over, .ps-card-ink .ps-outcome-over { --ps-o-fg: var(--ps-over-fg-ink); --ps-o-text: var(--ps-over-fg-ink); --ps-o-bg: var(--ps-over-tag-ink); }
+.ps-bg-ink .ps-outcome-need, .ps-card-ink .ps-outcome-need { --ps-o-fg: var(--ps-need-fg-ink); --ps-o-text: var(--ps-need-fg-ink); --ps-o-bg: var(--ps-need-tag-ink); }
+.ps-bg-ink .ps-outcome-inc,  .ps-card-ink .ps-outcome-inc  { --ps-o-fg: var(--ps-inc-fg-ink); --ps-o-text: var(--ps-inc-fg-ink);  --ps-o-bg: var(--ps-inc-tag-ink); }
 
 .ps-slide .ps-outcome, .ps-stage .ps-outcome { font-size: 18px; padding: 6px 14px; gap: 10px; }
 .ps-slide .ps-outcome .ps-dot-mini, .ps-stage .ps-outcome .ps-dot-mini { width: 9px; height: 9px; }
 
-/* Status panel: the pale tint behind a block that carries an outcome */
+/* Status panel: the pale tint behind a block that carries an outcome.
+ * Text inside that names the outcome takes its -text colour. */
 .ps-outcome-panel {
   border-radius: var(--ps-radius-md);
   padding: var(--ps-space-16) var(--ps-space-20);
@@ -227,7 +229,7 @@
   --ps-profile-card: var(--ps-card);
   --ps-profile-surface: #f3f5f8;
   --ps-profile-rail: var(--ps-sidebar);
-  --ps-muted: #5f6b7d;
+  --ps-muted: var(--ps-muted-strong);
   background: var(--ps-profile-bg);
   color: var(--ps-ink);
 }

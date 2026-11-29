@@ -10,8 +10,9 @@
   /* ── Neutrals: near-black ink on a cool off-white ─────────── */
   --ps-ink: #0b1220;          /* headings, body text, primary buttons */
   --ps-ink-soft: #364152;     /* secondary text, lead paragraphs */
-  --ps-muted: #677386;        /* captions, meta, placeholder */
-  --ps-faint: #98a2b3;        /* disabled text, decorative rules */
+  --ps-muted: #677386;        /* captions, meta, placeholder (4.5:1 on paper and white) */
+  --ps-muted-strong: #5f6b7d; /* muted text on tinted fills (tint, warm, profile rows) */
+  --ps-faint: #98a2b3;        /* disabled text and decorative rules only: not for text that must be read */
   --ps-line: #e1e5eb;         /* borders and dividers */
   --ps-line-soft: #eceff3;    /* dividers inside cards */
   --ps-paper: #f7f8fa;        /* the page. v1: warm cream #f7f4ec */
@@ -57,12 +58,15 @@
    * Four outcomes, one colour family each:
    *   ok   = Supported        over = Over-claim
    *   need = Needs evidence   inc  = Inconclusive (and Not checked)
-   * `-fg` text · `-tag` tag fill · `-bg` pale panel · `-mark` text highlight. */
+   * `-fg` the hue (dots, icons, large text) · `-text` small text on the tag or
+   * panel (darker, keeps 4.5:1) · `-tag` tag fill · `-bg` pale panel ·
+   * `-mark` text highlight. */
   --ps-ok-fg: #1d8656;   --ps-ok-tag: #dff3e8;   --ps-ok-bg: #f0f9f4;   --ps-ok-mark: rgba(46, 170, 110, 0.22);
   --ps-over-fg: #a96200; --ps-over-tag: #fdeccb; --ps-over-bg: #fff8ec; --ps-over-mark: rgba(240, 165, 40, 0.32);
   --ps-need-fg: #bf3627; --ps-need-tag: #fbe2de; --ps-need-bg: #fdf2f0; --ps-need-mark: rgba(226, 80, 60, 0.22);
   --ps-inc-fg: #536074;  --ps-inc-tag: #e6eaf0;  --ps-inc-bg: #f3f5f8;  --ps-inc-mark: rgba(96, 112, 136, 0.2);
   --ps-none-fg: #677386; --ps-none-tag: #eef1f5;
+  --ps-ok-text: #1d6b45; --ps-over-text: #7a4d00; --ps-need-text: #9e2c20; --ps-inc-text: #536074; --ps-none-text: #5f6b7d;
 
   /* The same four on a dark surface */
   --ps-ok-fg-ink: #6fd08a;   --ps-ok-tag-ink: rgba(111, 208, 138, 0.14);
