@@ -41,8 +41,8 @@
   .sum-card .num { font-family: var(--ps-font-heading); font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
   .sum-card .ps-outcome { align-self: flex-start; }
 
-  .attention { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; margin-bottom: 24px; background: var(--ps-need-bg); border-radius: var(--ps-radius-md); font-size: 14.5px; color: var(--ps-ink); }
-  .attention .ps-icon { color: var(--ps-need-fg); margin-top: 2px; flex-shrink: 0; }
+  .attention { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; margin-bottom: 24px; background: color-mix(in oklch, var(--ps-blue) 7%, var(--ps-card)); border: 1px solid color-mix(in oklch, var(--ps-blue) 25%, transparent); border-radius: var(--ps-radius-md); font-size: 14.5px; color: var(--ps-ink); }
+  .attention .ps-icon { color: var(--ps-blue); margin-top: 2px; flex-shrink: 0; }
   .attention p { color: var(--ps-ink-soft); margin-top: 2px; }
   .attention a { color: var(--ps-link); font-weight: 500; }
 
@@ -129,7 +129,7 @@
     </div>
 
     <div class="attention" role="status">
-      <i class="ps-icon ps-icon-lg" data-lucide="circle-alert"></i>
+      <i class="ps-icon ps-icon-lg" data-lucide="calendar-clock"></i>
       <div>
         <strong>The GOTS scope certificate expires on 3 Dec 2026.</strong>
         <p>Two claims on the Organic Tee rest on it. <a href="#">See the claims</a></p>
