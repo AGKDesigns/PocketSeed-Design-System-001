@@ -1,4 +1,4 @@
-/* PocketSeed Design System, Components
+/* Claimlayer Design System, Components
  * Reusable visual primitives. Class-name prefix: `.ps-`
  * Load order:  tokens.css → base.css → type.css → components.css
  */
@@ -6,14 +6,22 @@
 /* ─── Surfaces ──────────────────────────────────────────────── */
 
 .ps-bg-paper { background: var(--ps-paper); }
-.ps-bg-warm  { background: var(--ps-paper-warm); }
 .ps-bg-card  { background: var(--ps-card); }
+.ps-bg-tint  { background: var(--ps-paper-warm); }
+/* The warm cream band: one per page at most, edged top and bottom.
+ * v1: a slightly warmer page tone. */
+.ps-bg-warm  {
+  background: var(--ps-warm);
+  border-top: 1px solid var(--ps-warm-line);
+  border-bottom: 1px solid var(--ps-warm-line);
+}
+.ps-bg-warm .ps-card { border-color: var(--ps-warm-line); }
 
-/* Dark surface flips the accent to teal automatically, light surfaces
- * stay on forest green. Matches the brand convention from the deck. */
+/* Dark section: near-black with a faint teal glow top right. Flips the
+ * accent to teal automatically; light surfaces stay green. */
 .ps-bg-ink {
-  background: var(--ps-ink);
-  color: var(--ps-paper);
+  background: var(--ps-glow-teal), var(--ps-bg-page);
+  color: #e9eef5;
   --ps-accent: var(--ps-teal);
   --ps-accent-vivid: var(--ps-teal);
 }
@@ -22,14 +30,19 @@
 .ps-bg-ink .ps-h-title,
 .ps-bg-ink .ps-h-section,
 .ps-bg-ink .ps-h-mega,
-.ps-bg-ink .ps-h-subtitle { color: var(--ps-paper); }
+.ps-bg-ink .ps-h-subtitle,
+.ps-bg-ink .ps-web-display,
+.ps-bg-ink .ps-web-title,
+.ps-bg-ink .ps-web-section,
+.ps-bg-ink .ps-claim { color: #ffffff; }
+.ps-bg-ink .ps-eyebrow { color: var(--ps-on-ink-soft); }
 
 .ps-bg-ink .ps-lead,
 .ps-bg-ink .ps-body-lg,
 .ps-bg-ink .ps-body,
 .ps-bg-ink .ps-bullets li,
 .ps-bg-ink .ps-web-lead,
-.ps-bg-ink .ps-web-body { color: var(--ps-on-ink-strong); }
+.ps-bg-ink .ps-web-body { color: var(--ps-on-ink-soft); }
 
 .ps-bg-ink .ps-small,
 .ps-bg-ink .ps-text-muted,
@@ -42,8 +55,8 @@
 .ps-card {
   background: var(--ps-card);
   border: var(--ps-border);
-  border-radius: var(--ps-radius-2xl);
-  padding: var(--ps-space-40);
+  border-radius: var(--ps-radius-md);
+  padding: var(--ps-space-32);
   display: flex;
   flex-direction: column;
 }
@@ -53,9 +66,10 @@
 }
 
 .ps-card.ps-card-tight {
-  padding: var(--ps-space-24);
-  border-radius: var(--ps-radius-lg);
+  padding: var(--ps-space-20);
 }
+/* Floating card (a popover, a card laid over an image): white with a shadow */
+.ps-card.ps-card-float { border-color: var(--ps-line); box-shadow: var(--ps-shadow-float); }
 
 /* On dark surfaces, cards become subtle glass panels */
 .ps-bg-ink .ps-card {
@@ -66,8 +80,8 @@
 /* Stand-alone dark card, drop on a light surface and it inverts itself.
  * Use when you want a single ink-coloured card without wrapping. */
 .ps-card.ps-card-ink {
-  background: var(--ps-ink);
-  border-color: var(--ps-ink);
+  background: var(--ps-ink-panel);
+  border-color: var(--ps-on-ink-line);
   color: var(--ps-paper);
   --ps-accent: var(--ps-teal);
   --ps-accent-vivid: var(--ps-teal);
@@ -184,7 +198,7 @@
 }
 
 .ps-bg-ink .ps-pill {
-  background: rgba(247, 244, 236, 0.06);
+  background: var(--ps-on-ink-fill);
   border-color: var(--ps-on-ink-line);
   color: var(--ps-on-ink-strong);
 }
@@ -461,7 +475,7 @@
   font-size: 12px;
   font-weight: var(--ps-w-medium);
   color: var(--ps-ink);
-  box-shadow: 0 6px 16px -8px rgba(26, 37, 53, 0.3);
+  box-shadow: 0 6px 16px -8px rgba(11, 18, 32, 0.3);
   white-space: nowrap;
 }
 .ps-pin::before {
@@ -501,7 +515,7 @@
 
 .ps-browser-bar {
   height: 36px;
-  background: #f1ede2;
+  background: var(--ps-mute-bg);
   border-bottom: var(--ps-border);
   display: flex;
   align-items: center;
@@ -514,7 +528,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #d6cfbf;
+  background: var(--ps-line);
   flex-shrink: 0;
 }
 
@@ -603,8 +617,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(26, 37, 53, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(26, 37, 53, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(11, 18, 32, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 18, 32, 0.04) 1px, transparent 1px);
   background-size: 80px 80px;
   pointer-events: none;
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
@@ -612,8 +626,8 @@
 
 .ps-bg-ink .ps-grain {
   background-image:
-    linear-gradient(rgba(247, 244, 236, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(247, 244, 236, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(233, 238, 245, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 238, 245, 0.04) 1px, transparent 1px);
 }
 
 .ps-glow {
@@ -654,11 +668,12 @@
 
 /* ─── Buttons ───────────────────────────────────────────────────
  *
- * Default = app-scale (compact, rounded-square). Use everywhere inside
- * a product UI (forms, modals, toolbars, menus).
+ * Default = app-scale (compact, 6px corners). Use everywhere inside a
+ * product UI (forms, modals, toolbars, menus).
  *
- * Add .ps-btn-cta to opt into marketing-scale (pill, larger). Use on
- * landing pages and hero CTAs.
+ * Add .ps-btn-cta to opt into marketing-scale (50px tall, square-ish, ink
+ * with a soft drop shadow, turns seed green on hover). Use on claimlayer.io
+ * and hero CTAs. v1's CTA was a pill; Claimlayer's is not.
  */
 
 .ps-btn {
@@ -667,7 +682,7 @@
   justify-content: center;
   gap: 8px;
   padding: 8px 14px;
-  border-radius: var(--ps-radius-md);
+  border-radius: var(--ps-radius-sm);
   font-family: var(--ps-font-sans);
   font-size: 14px;
   font-weight: var(--ps-w-medium);
@@ -686,7 +701,7 @@
 
 .ps-btn-primary {
   background: var(--ps-ink);
-  color: var(--ps-paper);
+  color: #ffffff;
   border-color: var(--ps-ink);
 }
 .ps-btn-primary:hover { background: var(--ps-ink-soft); border-color: var(--ps-ink-soft); }
@@ -706,9 +721,9 @@
 .ps-btn-ghost:hover { background: var(--ps-paper); color: var(--ps-ink); }
 
 .ps-btn-danger {
-  background: #c2382a;
-  color: var(--ps-paper);
-  border-color: #c2382a;
+  background: var(--ps-red);
+  color: #ffffff;
+  border-color: var(--ps-red);
 }
 .ps-btn-danger:hover { filter: brightness(0.95); }
 
@@ -717,23 +732,36 @@
 
 /* Marketing-scale CTA, pill shape, larger type, lift on hover */
 .ps-btn-cta {
-  font-size: 16px;
-  padding: 14px 24px;
-  border-radius: var(--ps-radius-pill);
+  height: 50px;
+  font-size: 15.5px;
+  font-weight: var(--ps-w-semibold);
+  padding: 0 22px;
+  border-radius: 5px;
   gap: 10px;
-  transition: transform var(--ps-dur-fast) var(--ps-ease),
-              background var(--ps-dur-base) var(--ps-ease),
-              border-color var(--ps-dur-base) var(--ps-ease);
+  white-space: nowrap;
+  transition: transform var(--ps-dur-base) ease,
+              background var(--ps-dur-base) ease,
+              color var(--ps-dur-base) ease,
+              box-shadow var(--ps-dur-base) ease;
 }
-.ps-btn-cta:hover { transform: translateY(-1px); background: var(--ps-card); }
-.ps-btn-cta.ps-btn-primary:hover { background: var(--ps-ink-soft); }
+.ps-btn-cta:hover { transform: translateY(-1px); }
+.ps-btn-cta.ps-btn-primary { box-shadow: var(--ps-shadow-btn); }
+.ps-btn-cta.ps-btn-primary:hover { background: var(--ps-seed); border-color: var(--ps-seed); }
+.ps-btn-cta svg, .ps-btn-cta .ps-icon { transition: transform var(--ps-dur-base) ease; }
+.ps-btn-cta.ps-btn-primary:hover svg, .ps-btn-cta.ps-btn-primary:hover .ps-icon { transform: translateX(3px); }
+/* Quiet CTA: text only, beside a primary ("See how a claim is built") */
+.ps-btn-cta.ps-btn-ghost { padding: 0 6px; color: var(--ps-ink); }
+.ps-btn-cta.ps-btn-ghost:hover { background: transparent; color: var(--ps-seed); }
+/* On a dark section the primary CTA turns white */
+.ps-bg-ink .ps-btn-cta.ps-btn-primary { background: #ffffff; color: var(--ps-ink); border-color: #ffffff; }
+.ps-bg-ink .ps-btn-cta.ps-btn-primary:hover { background: var(--ps-teal-bright); border-color: var(--ps-teal-bright); }
 
-.ps-btn-lg { font-size: 18px; padding: 18px 32px; border-radius: var(--ps-radius-pill); }
+.ps-btn-lg { height: 58px; font-size: 17px; padding: 0 28px; border-radius: 5px; }
 
 .ps-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .ps-btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ps-accent) 30%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ps-blue) 35%, transparent);
 }
 
 /* ─── Input (used in mockups: "Ask a question…") ────────────── */

@@ -1,72 +1,117 @@
-/* PocketSeed Design System, Tokens
- * Single source of truth for the brand visual language.
- * Drop this file into any project and all primitives below are available.
+/* Claimlayer Design System (by PocketSeed), Tokens · v2
+ * Single source of truth for the visual language of the Claimlayer app, the
+ * public brand profile and claimlayer.io.
+ *
+ * The `--ps-` prefix is kept from v1 so every project that already uses the
+ * system keeps working. v1 names that changed meaning say so in a comment.
  */
 
 :root {
-  /* ── Palette, Ink & paper ─────────────────────────────────── */
-  --ps-ink: #1a2535;
-  --ps-ink-soft: #2d3a4d;
-  --ps-muted: #6b7280;
-  --ps-line: #e5e0d3;
-  --ps-line-soft: #efeae0;
-  --ps-paper: #f7f4ec;
-  --ps-paper-warm: #efeadd;
+  /* ── Neutrals: near-black ink on a cool off-white ─────────── */
+  --ps-ink: #0b1220;          /* headings, body text, primary buttons */
+  --ps-ink-soft: #364152;     /* secondary text, lead paragraphs */
+  --ps-muted: #677386;        /* captions, meta, placeholder */
+  --ps-faint: #98a2b3;        /* disabled text, decorative rules */
+  --ps-line: #e1e5eb;         /* borders and dividers */
+  --ps-line-soft: #eceff3;    /* dividers inside cards */
+  --ps-paper: #f7f8fa;        /* the page. v1: warm cream #f7f4ec */
+  --ps-paper-warm: #eef1f5;   /* chips, hover, quiet fills. v1: a warmer cream; now the cool chip grey */
   --ps-card: #ffffff;
-  --ps-bg-page: #0e1218;
+  --ps-sidebar: #f8f8f6;      /* the app's side rail */
 
-  /* Neutral mid-grays — for use inside white surfaces (cards, modals)
-   * where the warm paper tones would clash. Cooler / less saturated. */
-  --ps-mute-bg:    #f5f5f3;   /* subtle bg: table headers, hover states */
-  --ps-mute-bg-2:  #fbfbf8;   /* selected / pressed — sits BETWEEN white and mute-bg, so a selected row reads as a soft inset, not pulled forward */
-  --ps-mute-line:  #e8e7e2;   /* dividers inside white-card contexts */
+  /* Warm cream: one band per page at most (claimlayer.io's "one layer" section,
+   * the public profile's side menu and small inner bits). Never the page. */
+  --ps-warm: #f5f3ee;
+  --ps-warm-line: #e8e4da;
 
-  /* ── Palette, Brand ───────────────────────────────────────── */
-  --ps-teal: #2dadc7;
-  --ps-blue: #1f6f96;
-  --ps-purple: #6a4ed8;
+  /* Dark surfaces */
+  --ps-bg-page: #0a0f17;      /* dark section / slide */
+  --ps-ink-panel: #101826;    /* a panel on a dark section */
+
+  /* Neutral mid-greys for use inside white surfaces (table headers, hover,
+   * selected rows, dividers). */
+  --ps-mute-bg:    #f8f8f6;
+  --ps-mute-bg-2:  #fbfbfa;   /* selected / pressed: between white and mute-bg */
+  --ps-mute-line:  #eceff3;
+
+  /* ── Brand colours ────────────────────────────────────────── */
+  --ps-blue: #1f6f96;         /* links, focus rings, the evidence layer */
+  --ps-link: var(--ps-blue);
+  --ps-seed: #17805c;         /* hover on primary buttons and quiet links */
+  --ps-teal: #2dadc7;         /* accents on dark surfaces */
+  --ps-teal-bright: #3fc4b6;  /* hover on dark, glow */
   --ps-green: #4caf50;
-  --ps-green-deep: #2f7a3a;
+  --ps-green-deep: #1d8656;   /* "supported", and the light-surface accent. v1: #2f7a3a */
   --ps-leaf: #7ed957;
+  --ps-purple: #6a4ed8;
+  --ps-red: #bf3627;
+  --ps-amber: #a96200;
+  --ps-slate: #536074;
 
-  /* Semantic accent — two-tone.
-   * --ps-accent       → text, eyebrow, headline italic word.
-   * --ps-accent-vivid → outlines, dots, fills (the popping bits).
-   *
-   * Default pair = forest green (text) + leaf green (vivid) for light surfaces.
-   * Auto-switches to teal on .ps-bg-ink (see components.css).
-   * Override per-component with .ps-accent-* presets below. */
+  /* Two-tone accent. Auto-switches to teal on .ps-bg-ink (components.css).
+   * Use it sparingly: links are blue, eyebrows are ink, headings are ink. */
   --ps-accent:       var(--ps-green-deep);
   --ps-accent-vivid: var(--ps-green);
 
-  /* Subtle alpha layers used on dark backgrounds */
-  --ps-on-ink-strong: rgba(247, 244, 236, 0.85);
-  --ps-on-ink-soft:   rgba(247, 244, 236, 0.65);
-  --ps-on-ink-mute:   rgba(247, 244, 236, 0.45);
-  --ps-on-ink-line:   rgba(247, 244, 236, 0.12);
-  --ps-on-ink-fill:   rgba(247, 244, 236, 0.04);
+  /* ── Claim outcomes ───────────────────────────────────────── *
+   * Four outcomes, one colour family each:
+   *   ok   = Supported        over = Over-claim
+   *   need = Needs evidence   inc  = Inconclusive (and Not checked)
+   * `-fg` text · `-tag` tag fill · `-bg` pale panel · `-mark` text highlight. */
+  --ps-ok-fg: #1d8656;   --ps-ok-tag: #dff3e8;   --ps-ok-bg: #f0f9f4;   --ps-ok-mark: rgba(46, 170, 110, 0.22);
+  --ps-over-fg: #a96200; --ps-over-tag: #fdeccb; --ps-over-bg: #fff8ec; --ps-over-mark: rgba(240, 165, 40, 0.32);
+  --ps-need-fg: #bf3627; --ps-need-tag: #fbe2de; --ps-need-bg: #fdf2f0; --ps-need-mark: rgba(226, 80, 60, 0.22);
+  --ps-inc-fg: #536074;  --ps-inc-tag: #e6eaf0;  --ps-inc-bg: #f3f5f8;  --ps-inc-mark: rgba(96, 112, 136, 0.2);
+  --ps-none-fg: #677386; --ps-none-tag: #eef1f5;
 
-  /* ── Typography ────────────────────────────────────────────── */
-  /* Default stack — Inter for Latin/Cyrillic/Greek + system CJK fonts as a
-   * quiet hedge for stray characters in an unmarked page. For an intentional
-   * language switch, set lang="ja|zh|ko" and the :lang() rules in type.css
-   * promote Noto Sans to the front of the stack. */
+  /* The same four on a dark surface */
+  --ps-ok-fg-ink: #6fd08a;   --ps-ok-tag-ink: rgba(111, 208, 138, 0.14);
+  --ps-over-fg-ink: #f2a93b; --ps-over-tag-ink: rgba(242, 169, 59, 0.14);
+  --ps-need-fg-ink: #f26d5c; --ps-need-tag-ink: rgba(242, 109, 92, 0.15);
+  --ps-inc-fg-ink: #aab5c5;  --ps-inc-tag-ink: rgba(170, 181, 197, 0.14);
+
+  /* Risk flags (Misleading, Legal risk): outlined, never filled */
+  --ps-risk-fg: #b23b31;
+  --ps-risk-line: rgba(178, 59, 49, 0.35);
+  --ps-risk-fg-ink: #f39184;
+  --ps-risk-line-ink: rgba(243, 145, 132, 0.4);
+
+  /* Subtle alpha layers on dark surfaces */
+  --ps-on-ink-strong: rgba(233, 238, 245, 0.85);
+  --ps-on-ink-soft:   rgba(167, 178, 195, 1);    /* #a7b2c3, body on dark */
+  --ps-on-ink-mute:   rgba(233, 238, 245, 0.45);
+  --ps-on-ink-line:   rgba(233, 238, 245, 0.10);
+  --ps-on-ink-fill:   rgba(233, 238, 245, 0.04);
+
+  /* ── Typography ────────────────────────────────────────────── *
+   * Four faces, each with one job:
+   *   Funnel Display  page headings, headline numbers
+   *   Newsreader      a claim's own wording, wherever it's quoted
+   *   Inter           everything else in the interface
+   *   JetBrains Mono  labels: eyebrows, outcome tags, dates, IDs
+   * Funnel Display and Newsreader have no CJK, so Japanese falls through. */
   --ps-font-sans:  'Inter',
                    -apple-system, BlinkMacSystemFont, 'Segoe UI',
                    'Hiragino Sans', 'Yu Gothic UI', 'Meiryo',
                    'PingFang SC', 'Microsoft YaHei',
                    'Apple SD Gothic Neo', 'Malgun Gothic',
                    sans-serif;
-  /* Playfair Display covers Latin + Latin Extended + Cyrillic + Vietnamese.
-   * Greek glyphs (and any others Playfair lacks) fall through to Inter italic,
-   * which keeps the accent visually consistent with the surrounding headline
-   * instead of jumping to Times New Roman from another decade. */
-  --ps-font-serif: 'Playfair Display', 'Inter', 'Times New Roman', serif;
+  --ps-font-heading: 'Funnel Display', 'Inter', 'Hiragino Sans', 'Yu Gothic UI',
+                     'Noto Sans JP', sans-serif;
+  --ps-font-claim: 'Newsreader', 'Noto Serif JP', Georgia, 'Times New Roman', serif;
+  /* v1's editorial serif (Playfair Display) is retired; the old name now
+   * points at Newsreader so existing `.ps-serif` usages keep a serif. */
+  --ps-font-serif: var(--ps-font-claim);
   --ps-font-mono:  'JetBrains Mono', ui-monospace, 'SF Mono',
                    'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo',
                    'PingFang SC', 'Microsoft YaHei',
                    'Apple SD Gothic Neo', 'Malgun Gothic',
                    monospace;
+
+  /* Heading tracking: tight at display sizes, a touch looser below */
+  --ps-tracking-display: -0.042em;
+  --ps-tracking-heading: -0.03em;
+  --ps-tracking-label: 0.1em;   /* mono uppercase labels */
 
   /* Weights */
   --ps-w-regular: 400;
@@ -90,11 +135,11 @@
   --ps-fs-mono-sm:   18px;
 
   /* Type ramp (web-scale: built for everyday screens, ~16px base) */
-  --ps-web-display:  72px;
-  --ps-web-title:    48px;
+  --ps-web-display:  clamp(46px, 7.2vw, 104px);   /* claimlayer.io hero */
+  --ps-web-title:    clamp(34px, 4.1vw, 54px);    /* section heading */
   --ps-web-section:  36px;
   --ps-web-subtitle: 28px;
-  --ps-web-lead:     20px;
+  --ps-web-lead:     19px;
   --ps-web-body:     16px;
   --ps-web-small:    14px;
   --ps-web-mono-sm:  12px;
@@ -118,7 +163,9 @@
   --ps-space-56: 56px;
   --ps-space-64: 64px;
   --ps-space-80: 80px;
+  --ps-space-96: 96px;
   --ps-space-100: 100px;
+  --ps-space-128: 128px;   /* section padding on claimlayer.io */
 
   /* Slide-stage layout (built around the 1920×1080 deck stage) */
   --ps-stage-pad-x: 100px;
@@ -126,7 +173,10 @@
   --ps-stage-pad-bottom: 80px;
   --ps-stage-chrome-top: 48px;
 
-  /* ── Radii ─────────────────────────────────────────────────── */
+  /* ── Radii ─────────────────────────────────────────────────── *
+   * App scale: 6 for chips and buttons, 10 for cards. claimlayer.io runs
+   * tighter: wrap a marketing page in `.ps-site` (components.css). */
+  --ps-radius-xs: 3px;    /* outlined risk flags, tiny badges */
   --ps-radius-sm: 6px;
   --ps-radius-md: 10px;
   --ps-radius-lg: 14px;
@@ -140,17 +190,23 @@
   --ps-border-soft: 1px solid var(--ps-line-soft);
   --ps-border-on-ink: 1px solid var(--ps-on-ink-line);
 
-  --ps-shadow-card:  0 30px 60px -30px rgba(26, 37, 53, 0.25);
-  --ps-shadow-soft:  0 8px 24px -16px rgba(26, 37, 53, 0.2);
+  --ps-shadow-card:  0 30px 60px -30px rgba(11, 18, 32, 0.25);
+  --ps-shadow-soft:  0 8px 24px -16px rgba(11, 18, 32, 0.2);
+  --ps-shadow-float: 0 18px 40px -16px rgba(11, 18, 32, 0.22);   /* popovers, menus */
+  --ps-shadow-modal: 0 40px 100px -40px rgba(11, 18, 32, 0.5);
+  --ps-shadow-btn:   inset 0 1px rgba(255, 255, 255, 0.12), 0 10px 24px -12px rgba(11, 18, 32, 0.55);
   --ps-shadow-mark:  0 12px 40px -12px rgba(31, 111, 150, 0.4);
 
-  /* ── Gradients ─────────────────────────────────────────────── */
-  --ps-grad-orb: linear-gradient(135deg, var(--ps-teal) 0%, var(--ps-blue) 70%, var(--ps-purple) 100%);
-  --ps-grad-leaf: radial-gradient(circle at 30% 30%, #7ed957 0%, #4caf50 70%, #2f7a3a 100%);
+  --ps-overlay: rgba(11, 18, 32, 0.5);
+
+  /* ── Gradients & glows ────────────────────────────────────── */
   --ps-grad-teal-blue: linear-gradient(135deg, var(--ps-teal), var(--ps-blue));
   --ps-grad-teal-green: linear-gradient(90deg, var(--ps-teal), var(--ps-green));
-  --ps-glow-teal: radial-gradient(ellipse 1200px 800px at 70% 40%, rgba(45,173,199,0.18), transparent 70%);
-  --ps-glow-leaf: radial-gradient(ellipse 800px 600px at 30% 80%, rgba(76,175,80,0.12), transparent 70%);
+  --ps-glow-teal: radial-gradient(1000px 500px at 70% 0%, rgba(63, 196, 182, 0.09), transparent 70%);
+  --ps-glow-leaf: radial-gradient(ellipse 800px 600px at 30% 80%, rgba(76, 175, 80, 0.12), transparent 70%);
+  /* v1 names kept for old decks */
+  --ps-grad-orb: linear-gradient(135deg, var(--ps-teal) 0%, var(--ps-blue) 70%, var(--ps-purple) 100%);
+  --ps-grad-leaf: radial-gradient(circle at 30% 30%, #7ed957 0%, #4caf50 70%, #1d8656 100%);
 
   /* ── Motion ────────────────────────────────────────────────── */
   --ps-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -163,12 +219,12 @@
   --ps-features-tnum: 'tnum';
 }
 
-/* Accent presets, set on any element to swap accent locally
- * Example:  <div class="ps-accent-green">…</div>
- */
+/* Accent presets: set on any element to swap the accent locally.
+ * Example:  <div class="ps-accent-blue">…</div> */
 .ps-accent-teal   { --ps-accent: var(--ps-teal);       --ps-accent-vivid: var(--ps-teal); }
 .ps-accent-blue   { --ps-accent: var(--ps-blue);       --ps-accent-vivid: var(--ps-teal); }
 .ps-accent-green  { --ps-accent: var(--ps-green-deep); --ps-accent-vivid: var(--ps-green); }
+.ps-accent-seed   { --ps-accent: var(--ps-seed);       --ps-accent-vivid: var(--ps-green); }
 .ps-accent-leaf   { --ps-accent: var(--ps-green-deep); --ps-accent-vivid: var(--ps-leaf); }
 .ps-accent-purple { --ps-accent: var(--ps-purple);     --ps-accent-vivid: var(--ps-purple); }
 .ps-accent-ink    { --ps-accent: var(--ps-ink);        --ps-accent-vivid: var(--ps-ink); }

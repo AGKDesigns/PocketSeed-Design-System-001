@@ -1,0 +1,295 @@
+/* Claimlayer Design System, Claim components
+ * The pieces that are about claims: outcome tags, risk flags, claim cards,
+ * evidence rows, the logo lockup, and two scopes (.ps-site for claimlayer.io,
+ * .ps-profile for a brand's public profile).
+ * Load order:  tokens.css → base.css → type.css → components.css → claims.css
+ */
+
+/* ─── Outcome tags ───────────────────────────────────────────────
+ * One tag per claim part: Supported · Over-claim · Needs evidence ·
+ * Inconclusive · Not checked. Mono, uppercase, a dot, a pale fill.
+ * The word is the tag; the colour only repeats it.
+ *
+ *   <span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span>
+ */
+.ps-outcome {
+  --ps-o-fg: var(--ps-none-fg);
+  --ps-o-bg: var(--ps-none-tag);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: var(--ps-radius-xs);
+  font-family: var(--ps-font-mono);
+  font-size: 11px;
+  font-weight: var(--ps-w-medium);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ps-o-fg);
+  background: var(--ps-o-bg);
+}
+.ps-outcome .ps-dot-mini {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.ps-outcome-ok   { --ps-o-fg: var(--ps-ok-fg);   --ps-o-bg: var(--ps-ok-tag); }
+.ps-outcome-over { --ps-o-fg: var(--ps-over-fg); --ps-o-bg: var(--ps-over-tag); }
+.ps-outcome-need { --ps-o-fg: var(--ps-need-fg); --ps-o-bg: var(--ps-need-tag); }
+.ps-outcome-inc  { --ps-o-fg: var(--ps-inc-fg);  --ps-o-bg: var(--ps-inc-tag); }
+.ps-outcome-none { --ps-o-fg: var(--ps-none-fg); --ps-o-bg: var(--ps-none-tag); }
+
+.ps-bg-ink .ps-outcome-ok,   .ps-card-ink .ps-outcome-ok   { --ps-o-fg: var(--ps-ok-fg-ink);   --ps-o-bg: var(--ps-ok-tag-ink); }
+.ps-bg-ink .ps-outcome-over, .ps-card-ink .ps-outcome-over { --ps-o-fg: var(--ps-over-fg-ink); --ps-o-bg: var(--ps-over-tag-ink); }
+.ps-bg-ink .ps-outcome-need, .ps-card-ink .ps-outcome-need { --ps-o-fg: var(--ps-need-fg-ink); --ps-o-bg: var(--ps-need-tag-ink); }
+.ps-bg-ink .ps-outcome-inc,  .ps-card-ink .ps-outcome-inc  { --ps-o-fg: var(--ps-inc-fg-ink);  --ps-o-bg: var(--ps-inc-tag-ink); }
+
+.ps-slide .ps-outcome, .ps-stage .ps-outcome { font-size: 18px; padding: 6px 14px; gap: 10px; }
+.ps-slide .ps-outcome .ps-dot-mini, .ps-stage .ps-outcome .ps-dot-mini { width: 9px; height: 9px; }
+
+/* Status panel: the pale tint behind a block that carries an outcome */
+.ps-outcome-panel {
+  border-radius: var(--ps-radius-md);
+  padding: var(--ps-space-16) var(--ps-space-20);
+  background: var(--ps-inc-bg);
+}
+.ps-outcome-panel.ps-outcome-ok   { background: var(--ps-ok-bg); }
+.ps-outcome-panel.ps-outcome-over { background: var(--ps-over-bg); }
+.ps-outcome-panel.ps-outcome-need { background: var(--ps-need-bg); }
+
+/* ─── Risk flags ─────────────────────────────────────────────────
+ * Misleading · Legal risk. Outlined in red, never filled, so they never
+ * read as an outcome. They sit beside an outcome tag, never instead of one.
+ */
+.ps-risk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--ps-radius-xs);
+  border: 1px solid var(--ps-risk-line);
+  background: transparent;
+  font-family: var(--ps-font-mono);
+  font-size: 11px;
+  font-weight: var(--ps-w-medium);
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ps-risk-fg);
+}
+.ps-bg-ink .ps-risk, .ps-card-ink .ps-risk { color: var(--ps-risk-fg-ink); border-color: var(--ps-risk-line-ink); }
+
+/* ─── Claim card ─────────────────────────────────────────────────
+ * The brand's wording in Newsreader, its outcome, and a meta line.
+ *
+ *   <article class="ps-claim-card">
+ *     <span class="ps-eyebrow ps-eyebrow-plain">Claimlayer</span>
+ *     <p class="ps-claim ps-claim-card-text">Our bottle is made from 100% recycled glass.</p>
+ *     <div class="ps-claim-card-meta"><span class="ps-outcome ps-outcome-ok">…</span> 1 of 9 people on this claim</div>
+ *   </article>
+ */
+.ps-claim-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--ps-card);
+  border: var(--ps-border);
+  border-radius: var(--ps-radius-md);
+}
+.ps-claim-card-text { font-size: 19px; line-height: 1.35; margin: 0; }
+.ps-claim-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ps-muted);
+}
+.ps-claim-card-foot {
+  border-top: 1px solid var(--ps-line-soft);
+  padding-top: 12px;
+  font-size: 14px;
+  color: var(--ps-ink);
+}
+.ps-claim-card-foot .ps-label-mono { display: block; margin-bottom: 4px; }
+
+/* ─── Evidence row ───────────────────────────────────────────────
+ * One source or document: a round icon, who and what, a mono date. Stack
+ * them in .ps-evidence-list.
+ */
+.ps-evidence-list { display: flex; flex-direction: column; gap: 8px; }
+.ps-evidence-row {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--ps-card);
+  border: var(--ps-border);
+  border-radius: var(--ps-radius-sm);
+}
+.ps-evidence-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ps-blue);
+  color: var(--ps-blue);
+  display: grid;
+  place-items: center;
+}
+.ps-evidence-icon.ps-evidence-icon-solid { background: var(--ps-ink); border-color: var(--ps-ink); color: #ffffff; }
+.ps-evidence-icon .ps-icon { color: inherit; }
+.ps-evidence-title { font-size: 14px; font-weight: var(--ps-w-semibold); color: var(--ps-ink); line-height: 1.3; }
+.ps-evidence-sub { font-size: 12.5px; color: var(--ps-muted); line-height: 1.4; display: flex; align-items: center; gap: 5px; }
+.ps-evidence-date {
+  font-family: var(--ps-font-mono);
+  font-size: 11px;
+  color: var(--ps-muted);
+  white-space: nowrap;
+}
+
+/* ─── Outcome legend ─────────────────────────────────────────────
+ * Four columns, one per outcome, hairline dividers (claimlayer.io
+ * "Four outcomes, always with the reason").
+ */
+.ps-legend { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ps-line-soft); }
+.ps-legend-item { padding: 22px 24px 4px 0; }
+.ps-legend-item + .ps-legend-item { padding-left: 24px; border-left: 1px solid var(--ps-line-soft); }
+.ps-legend-item p { margin: 14px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ps-ink-soft); }
+@media (max-width: 900px) {
+  .ps-legend { grid-template-columns: 1fr 1fr; }
+  .ps-legend-item:nth-child(3) { padding-left: 0; border-left: 0; }
+  .ps-legend-item:nth-child(n+3) { border-top: 1px solid var(--ps-line-soft); }
+}
+@media (max-width: 560px) {
+  .ps-legend { grid-template-columns: 1fr; }
+  .ps-legend-item, .ps-legend-item + .ps-legend-item { padding: 16px 0 4px; border-left: 0; }
+  .ps-legend-item + .ps-legend-item { border-top: 1px solid var(--ps-line-soft); }
+}
+
+/* ─── Logo lockup ────────────────────────────────────────────────
+ * "Claimlayer | by PocketSeed". The SVG carries the mark and wordmark;
+ * the endorsement is live text so it can be translated.
+ *
+ *   <a class="ps-lockup" href="/">
+ *     <img src="assets/claimlayer-fullmark.svg" alt="Claimlayer">
+ *     <span class="ps-lockup-by">by PocketSeed</span>
+ *   </a>
+ */
+.ps-lockup { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.ps-lockup img { height: var(--ps-lockup-h, 26px); width: auto; }
+.ps-lockup-by {
+  padding-left: 12px;
+  border-left: 1px solid var(--ps-line);
+  font-size: 13px;
+  color: var(--ps-muted);
+  white-space: nowrap;
+}
+.ps-bg-ink .ps-lockup-by { border-left-color: var(--ps-on-ink-line); color: var(--ps-on-ink-soft); }
+
+/* ─── Section rhythm (claimlayer.io) ─────────────────────────────── */
+.ps-section { padding: var(--ps-space-128) 0; }
+.ps-section-tight { padding: var(--ps-space-96) 0; }
+.ps-container { max-width: 1136px; margin: 0 auto; padding: 0 var(--ps-space-24); }
+@media (max-width: 720px) {
+  .ps-section, .ps-section-tight { padding: var(--ps-space-64) 0; }
+}
+
+/* ─── Scope: claimlayer.io ───────────────────────────────────────
+ * Marketing pages run tighter corners than the app. Wrap the page body in
+ * .ps-site and every component picks them up.
+ */
+.ps-site {
+  --ps-radius-xs: 2px;
+  --ps-radius-sm: 3px;
+  --ps-radius-md: 4px;
+  --ps-radius-lg: 6px;
+  --ps-radius-xl: 6px;
+  --ps-radius-2xl: 8px;
+  --ps-radius-3xl: 8px;
+  background: var(--ps-paper);
+}
+
+/* ─── Scope: a brand's public profile ────────────────────────────
+ * The hosted profile and the modal on a brand's site draw the same card.
+ * Page grey behind, white content, cool off-white rows and menu, no
+ * outlines on rows. Text that sits on the tinted rows uses a slightly
+ * darker muted grey so it keeps 4.5:1. The app mirrors these as --oc-*.
+ */
+.ps-profile {
+  --ps-profile-bg: var(--ps-paper);
+  --ps-profile-card: var(--ps-card);
+  --ps-profile-surface: #f3f5f8;
+  --ps-profile-rail: var(--ps-sidebar);
+  --ps-muted: #5f6b7d;
+  background: var(--ps-profile-bg);
+  color: var(--ps-ink);
+}
+.ps-profile-card {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  background: var(--ps-profile-card);
+  border-radius: var(--ps-radius-md);
+  overflow: hidden;
+}
+.ps-profile-card.ps-profile-modal { box-shadow: var(--ps-shadow-modal); }
+.ps-profile-rail {
+  background: var(--ps-profile-rail);
+  border-right: 1px solid var(--ps-line);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ps-profile-rail a {
+  padding: 8px 12px;
+  border-radius: var(--ps-radius-sm);
+  border: 1px solid transparent;
+  font-size: 14px;
+  color: var(--ps-ink-soft);
+}
+.ps-profile-rail a[aria-current="page"] {
+  background: var(--ps-card);
+  border-color: var(--ps-line);
+  color: var(--ps-ink);
+  font-weight: var(--ps-w-medium);
+}
+.ps-profile-row {
+  background: var(--ps-profile-surface);
+  border-radius: var(--ps-radius-md);
+  padding: 16px 18px;
+}
+/* "Evidence on file": the one public tag. Green, quiet, never a verdict. */
+.ps-evidence-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: var(--ps-radius-pill);
+  background: var(--ps-ok-tag);
+  color: #1d6b45;
+  font-size: 12px;
+  font-weight: var(--ps-w-medium);
+  white-space: nowrap;
+}
+.ps-powered {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ps-muted);
+  white-space: nowrap;
+}
+.ps-powered img { height: 14px; width: auto; }
+@media (max-width: 760px) {
+  .ps-profile-card { grid-template-columns: 1fr; }
+  .ps-profile-rail { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--ps-line); }
+}
