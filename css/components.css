@@ -397,7 +397,7 @@
   display: inline-block;
   width: var(--ps-icon-size, 16px);
   height: var(--ps-icon-size, 16px);
-  color: var(--ps-accent);
+  color: currentColor;   /* v1: always the accent. Claimlayer icons follow the text; add .ps-text-accent / .ps-text-link to colour one */
   stroke-width: 1.75;
   flex-shrink: 0;
   vertical-align: -3px;

@@ -3,56 +3,45 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Slide template · PocketSeed Design System</title>
-<link rel="stylesheet" href="../css/pocketseed.css" />
-<link rel="stylesheet" href="_specimen.css" />
+<title>Slides · Claimlayer Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/claimlayer-favicon.svg" />
+<link rel="stylesheet" href="../css/claimlayer.css" />
 <style>
-  /* Slide gallery, each .stage-frame holds 16:9 aspect; the inner .stage
-   * stays at native 1920×1080 and is transform-scaled to fill its parent. */
-  body {
-    background:
-      linear-gradient(rgba(247,244,236,0.06) 1px, transparent 1px) 0 0 / 45px 45px,
-      linear-gradient(90deg, rgba(247,244,236,0.06) 1px, transparent 1px) 0 0 / 45px 45px,
-      #0e1218;
-    min-height: 100vh;
-    margin: 0;
-  }
-  .meta { position: fixed; top: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; font-family: var(--ps-font-mono); font-size: 12px; color: rgba(247,244,236,0.6); pointer-events: none; z-index: 10; }
-  .meta a { pointer-events: auto; color: rgba(247,244,236,0.6); border: 1px solid rgba(247,244,236,0.2); padding: 6px 10px; border-radius: 6px; }
-  .meta a:hover { color: var(--ps-paper); }
-
-  .gallery { max-width: 1280px; margin: 0 auto; padding: 80px 32px 120px; display: flex; flex-direction: column; gap: 48px; }
-  .gallery-intro { color: var(--ps-paper); }
-  .gallery-intro h1 { font-size: 36px; font-weight: 600; letter-spacing: -0.018em; margin-bottom: 8px; }
-  .gallery-intro p { color: rgba(247,244,236,0.65); font-size: 14px; line-height: 1.55; max-width: 640px; }
-
+  /* Gallery chrome. Each .stage-frame keeps 16:9; the .stage inside stays at
+   * 1920×1080 and is scaled to fit its frame. */
+  body { background: var(--ps-bg-page); min-height: 100vh; }
+  .spec-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 24px; background: var(--ps-bg-page); border-bottom: var(--ps-border-on-ink); color: var(--ps-on-ink-soft); font-family: var(--ps-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .spec-bar a { color: #ffffff; }
+  .gallery { max-width: 1280px; margin: 0 auto; padding: 64px 24px 120px; display: flex; flex-direction: column; gap: 56px; }
+  .gallery-intro h1 { font-family: var(--ps-font-heading); font-size: 40px; font-weight: 600; letter-spacing: var(--ps-tracking-heading); color: #ffffff; }
+  .gallery-intro p { margin-top: 10px; max-width: 680px; font-size: 15px; line-height: 1.55; color: var(--ps-on-ink-soft); }
   .slide-card { display: flex; flex-direction: column; gap: 12px; }
-  .slide-label { display: flex; gap: 12px; align-items: baseline; color: rgba(247,244,236,0.7); font-family: var(--ps-font-mono); font-size: 12px; letter-spacing: 0.06em; }
-  .slide-label .name { color: var(--ps-paper); font-weight: 500; letter-spacing: 0; font-family: var(--ps-font-sans); font-size: 14px; }
+  .slide-label { display: flex; gap: 12px; align-items: baseline; font-family: var(--ps-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ps-on-ink-soft); }
+  .slide-label .name { font-family: var(--ps-font-sans); font-size: 14px; letter-spacing: 0; text-transform: none; color: #ffffff; font-weight: 500; }
+  .stage-frame { width: 100%; aspect-ratio: 16 / 9; position: relative; overflow: hidden; border-radius: 8px; border: var(--ps-border-on-ink); }
+  .stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: top left; }
 
-  .stage-frame {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    position: relative;
-    box-shadow: 0 40px 100px -40px rgba(0,0,0,0.6);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  .stage {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 1920px;
-    height: 1080px;
-    transform-origin: top left;
-  }
+  /* Slide-scale pieces the system leaves to the deck */
+  .sl-lockup { --ps-lockup-h: 34px; gap: 18px; }
+  .sl-lockup .ps-lockup-by { font-size: 19px; padding-left: 18px; }
+  .sl-risk { font-size: 18px; padding: 5px 14px; }
+  .sl-claim { font-family: var(--ps-font-claim); font-size: 96px; line-height: 1.12; letter-spacing: -0.015em; color: var(--ps-ink); }
+  .sl-stat-figure { display: block; font-family: var(--ps-font-heading); font-size: 120px; font-weight: 600; letter-spacing: -0.045em; line-height: 1; color: #ffffff; }
+  .sl-stat p { margin-top: 20px; font-size: 26px; line-height: 1.45; color: var(--ps-on-ink-soft); }
+  .sl-src { display: inline-block; margin-top: 20px; padding: 5px 12px; border: var(--ps-border-on-ink); border-radius: 3px; font-family: var(--ps-font-mono); font-size: 17px; color: var(--ps-on-ink-soft); }
+  .sl-evidence .ps-evidence-row { grid-template-columns: 64px 1fr auto; gap: 22px; padding: 22px 26px; border-radius: 6px; }
+  .sl-evidence .ps-evidence-icon { width: 64px; height: 64px; border-width: 2px; }
+  .sl-evidence .ps-evidence-icon .ps-icon { --ps-icon-size: 28px; }
+  .sl-evidence .ps-evidence-title { font-size: 26px; }
+  .sl-evidence .ps-evidence-sub { font-size: 21px; margin-top: 4px; }
+  .sl-evidence .ps-evidence-date { font-size: 18px; }
+  .sl-evidence.ps-evidence-list { gap: 14px; }
 </style>
 <script>
   function fitStages() {
-    document.querySelectorAll('.stage-frame').forEach(frame => {
-      const stage = frame.querySelector('.stage');
-      if (!stage) return;
-      stage.style.transform = `scale(${frame.clientWidth / 1920})`;
+    document.querySelectorAll('.stage-frame').forEach(function (frame) {
+      var stage = frame.querySelector('.stage');
+      if (stage) stage.style.transform = 'scale(' + frame.clientWidth / 1920 + ')';
     });
   }
   window.addEventListener('load', fitStages);
@@ -60,55 +49,40 @@
 </script>
 </head>
 <body>
-<div class="meta">
-  <span>SLIDE TEMPLATES · 1920×1080 stage</span>
-  <a href="../index.html">← Back to system</a>
-</div>
+<div class="spec-bar"><span>09 · Template · 1920×1080</span><a href="../index.html">← Design system</a></div>
 
 <main class="gallery">
   <header class="gallery-intro">
-    <h1>Slide templates</h1>
-    <p>Two starting points: a light "title + content" slide for the day-to-day, and a dark "list + headline" slide for moments that need weight. Both are 1920×1080, copy the inner block into your own deck.</p>
+    <h1>Slides</h1>
+    <p>Three starting points at 1920×1080: a light content slide for most of a deck, a dark slide for the moments that carry weight, and a claim at slide scale. Copy the inner .ps-slide into your own deck. Headings are Funnel Display; a claim's wording is Newsreader; one highlighted word per slide at most.</p>
   </header>
 
-  <!-- ─────────── Slide 01 · Light · Title + content split ─────────── -->
+  <!-- ─────────── 01 · Light content ─────────── -->
   <section class="slide-card">
-    <div class="slide-label">
-      <span>01 · LIGHT</span>
-      <span class="name">Title + content split</span>
-    </div>
+    <div class="slide-label"><span>01 · Light</span><span class="name">Title and content</span></div>
     <div class="stage-frame">
       <div class="stage">
-        <div class="ps-slide ps-bg-paper ps-relative">
-          <div class="ps-grain"></div>
+        <div class="ps-slide ps-bg-paper">
           <header class="ps-chrome">
-            <img class="ps-chrome-logo" src="../assets/pocketseed-logo.png" alt="PocketSeed" />
-            <div class="ps-chrome-meta">
-              <span>Section name</span>
-              <span>Audience tagline</span>
-              <span class="ps-mono">01 / 10</span>
-            </div>
+            <span class="ps-lockup sl-lockup"><img src="../assets/claimlayer-fullmark.svg" alt="Claimlayer" /><span class="ps-lockup-by">by PocketSeed</span></span>
+            <div class="ps-chrome-meta"><span>How it works</span><span>For brand teams</span><span class="ps-mono">03 / 12</span></div>
           </header>
-          <div style="margin-top: 160px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 80px; flex: 1; align-items: center;">
+          <div style="margin-top: 150px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 96px; flex: 1; align-items: center;">
             <div>
-              <span class="ps-eyebrow">Eyebrow goes here</span>
-              <h2 class="ps-h-title" style="margin-top: 28px; font-size: 92px;">
-                Your headline, with a <span class="ps-serif" style="color: var(--ps-accent);">soft accent.</span>
-              </h2>
-              <p class="ps-lead" style="margin-top: 32px; max-width: 720px;">
-                One short, declarative paragraph. Set the stage. Don't over-explain. The next slide does the rest.
-              </p>
-              <ul class="ps-bullets" style="margin-top: 36px;">
-                <li>A bullet that lands a single idea</li>
-                <li>Use sentence case · not title case</li>
-                <li>Three is the sweet spot</li>
+              <span class="ps-eyebrow">Every claim, built in layers</span>
+              <h2 class="ps-h-title" style="margin-top: 32px; font-size: 92px;">Know what each <span class="ps-hl">claim</span> stands on.</h2>
+              <p class="ps-lead" style="margin-top: 36px; max-width: 760px;">Each layer stands on the one under it, from the people who supply the evidence to the page your customers read.</p>
+              <ul class="ps-bullets" style="margin-top: 40px;">
+                <li>Sources: who issued what, and when</li>
+                <li>Evidence: the documents themselves</li>
+                <li>Claim: the wording, its outcome and its sign-off</li>
               </ul>
             </div>
-            <div style="display: flex; align-items: center; justify-content: center;">
-              <div class="ps-card" style="width: 100%; max-width: 640px; height: 540px; align-items: center; justify-content: center; text-align: center;">
-                <span class="ps-numarker">YOUR VISUAL HERE</span>
-                <p class="ps-text-muted" style="margin-top: 12px;">Image, mockup, diagram, chart.</p>
-              </div>
+            <div class="ps-evidence-list sl-evidence">
+              <div class="ps-evidence-row"><span class="ps-evidence-icon"><i class="ps-icon" data-lucide="factory"></i></span><div><div class="ps-evidence-title">Glass supplier</div><div class="ps-evidence-sub">Supplier declaration</div></div><span class="ps-evidence-date">Signed 15 Apr 2026</span></div>
+              <div class="ps-evidence-row"><span class="ps-evidence-icon"><i class="ps-icon" data-lucide="flask-conical"></i></span><div><div class="ps-evidence-title">Independent lab</div><div class="ps-evidence-sub">PCR content test</div></div><span class="ps-evidence-date">Mar 2026</span></div>
+              <div class="ps-evidence-row"><span class="ps-evidence-icon"><i class="ps-icon" data-lucide="circle-check"></i></span><div><div class="ps-evidence-title">Recycled content certifier</div><div class="ps-evidence-sub">Scope certificate</div></div><span class="ps-evidence-date">Valid to Mar 2027</span></div>
+              <div class="ps-evidence-row"><span class="ps-evidence-icon ps-evidence-icon-solid"><i class="ps-icon" data-lucide="users"></i></span><div><div class="ps-evidence-title">Your product team</div><div class="ps-evidence-sub">Bottle spec sheet</div></div><span class="ps-evidence-date">v3</span></div>
             </div>
           </div>
         </div>
@@ -116,70 +90,60 @@
     </div>
   </section>
 
-  <!-- ─────────── Slide 02 · Dark · Headline + list ─────────── -->
+  <!-- ─────────── 02 · Dark pitch ─────────── -->
   <section class="slide-card">
-    <div class="slide-label">
-      <span>02 · DARK</span>
-      <span class="name">Headline + list of items</span>
-    </div>
+    <div class="slide-label"><span>02 · Dark</span><span class="name">Pitch: headline and numbers</span></div>
     <div class="stage-frame">
       <div class="stage">
-        <div class="ps-slide ps-bg-ink ps-relative">
-          <div class="ps-grain"></div>
+        <div class="ps-slide ps-bg-ink">
           <header class="ps-chrome">
-            <img class="ps-chrome-logo" src="../assets/pocketseed-logo-white.png" alt="PocketSeed" />
-            <div class="ps-chrome-meta">
-              <span>Section name</span>
-              <span>Audience tagline</span>
-              <span class="ps-mono">02 / 10</span>
-            </div>
+            <span class="ps-lockup sl-lockup"><img src="../assets/claimlayer-fullmark-white.svg" alt="Claimlayer" /><span class="ps-lockup-by">by PocketSeed</span></span>
+            <div class="ps-chrome-meta"><span>Why now</span><span>Board update</span><span class="ps-mono">02 / 12</span></div>
           </header>
-          <div style="margin-top: 140px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; flex: 1; align-items: center;">
+          <div style="margin-top: 170px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
-              <span class="ps-eyebrow">Eyebrow</span>
-              <h2 class="ps-h-title" style="margin-top: 28px; font-size: 80px;">
-                A weighty headline <span class="ps-serif" style="color: var(--ps-accent);">that lands.</span>
-              </h2>
-              <p class="ps-lead" style="margin-top: 32px; max-width: 700px;">
-                The supporting paragraph. Use this when the right column is a list of items that the headline frames, the &ldquo;chain of authority&rdquo; pattern.
-              </p>
+              <span class="ps-eyebrow">The bar is rising</span>
+              <h2 class="ps-h-display" style="margin-top: 32px; max-width: 1400px;">Less risk. Less back and forth. More you can say.</h2>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 14px;">
-              <!-- Repeating list-item card pattern -->
-              <div class="ps-list-item">
-                <span class="ps-list-icon"><i class="ps-icon" data-lucide="shield-check"></i></span>
-                <div style="flex: 1;">
-                  <div class="ps-list-title">Item heading</div>
-                  <div class="ps-list-sub">A short description of the item</div>
-                </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px; padding-top: 44px; border-top: var(--ps-border-on-ink);">
+              <div class="sl-stat"><span class="sl-stat-figure">57%</span><p>of the 247 businesses the ACCC reviewed made concerning environmental claims.</p><span class="sl-src">ACCC, March 2023</span></div>
+              <div class="sl-stat"><span class="sl-stat-figure">Sep 2026</span><p>The EU's tighter rules on environmental and generic claims started to apply.</p><span class="sl-src">Directive (EU) 2024/825</span></div>
+              <div class="sl-stat"><span class="sl-stat-figure">10%</span><p>of global turnover: the most the UK CMA can now fine for breaking consumer law.</p><span class="sl-src">DMCC Act 2024</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 03 · Claim ─────────── -->
+  <section class="slide-card">
+    <div class="slide-label"><span>03 · Claim</span><span class="name">One claim, its outcome and the reason</span></div>
+    <div class="stage-frame">
+      <div class="stage">
+        <div class="ps-slide ps-bg-paper">
+          <header class="ps-chrome">
+            <span class="ps-lockup sl-lockup"><img src="../assets/claimlayer-fullmark.svg" alt="Claimlayer" /><span class="ps-lockup-by">by PocketSeed</span></span>
+            <div class="ps-chrome-meta"><span>Example workspace</span><span>Corrowen</span><span class="ps-mono">07 / 12</span></div>
+          </header>
+          <div style="margin-top: 160px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 100px; flex: 1; align-items: start;">
+            <div>
+              <span class="ps-eyebrow ps-eyebrow-plain">Field Jacket · Product page</span>
+              <p class="sl-claim" style="margin-top: 36px;">“Shell made from 100% recycled polyester.”</p>
+              <div style="display: flex; gap: 16px; align-items: center; margin-top: 44px;">
+                <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span>
+                <span class="ps-risk sl-risk">Misleading</span>
               </div>
-              <div class="ps-list-item">
-                <span class="ps-list-icon"><i class="ps-icon" data-lucide="shield-check"></i></span>
-                <div style="flex: 1;">
-                  <div class="ps-list-title">Another item</div>
-                  <div class="ps-list-sub">Another short description that fits in two lines</div>
-                </div>
+              <p class="ps-body-lg" style="margin-top: 32px; max-width: 900px;">The GRS certificate covers 64% of the shell. A customer could reasonably read “100%” as the whole jacket.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 28px; padding-top: 20px;">
+              <div class="ps-outcome-panel ps-outcome-ok" style="padding: 36px 40px; border-radius: 10px;">
+                <span class="ps-label-mono" style="font-size: 17px;">Safer wording</span>
+                <p class="ps-claim" style="font-size: 50px; line-height: 1.18; margin-top: 18px;">“Shell made with 64% recycled polyester.”</p>
+                <span class="ps-outcome ps-outcome-ok" style="margin-top: 26px;"><span class="ps-dot-mini"></span>Supported</span>
               </div>
-              <div class="ps-list-item">
-                <span class="ps-list-icon"><i class="ps-icon" data-lucide="shield-check"></i></span>
-                <div style="flex: 1;">
-                  <div class="ps-list-title">A third item</div>
-                  <div class="ps-list-sub">Keep them parallel, same shape, same length</div>
-                </div>
-              </div>
-              <div class="ps-list-item">
-                <span class="ps-list-icon"><i class="ps-icon" data-lucide="shield-check"></i></span>
-                <div style="flex: 1;">
-                  <div class="ps-list-title">Item four</div>
-                  <div class="ps-list-sub">Four to five items is the sweet spot</div>
-                </div>
-              </div>
-              <div class="ps-list-item">
-                <span class="ps-list-icon"><i class="ps-icon" data-lucide="shield-check"></i></span>
-                <div style="flex: 1;">
-                  <div class="ps-list-title">Item five</div>
-                  <div class="ps-list-sub">After five, switch to a smaller layout</div>
-                </div>
+              <div class="ps-evidence-list sl-evidence">
+                <div class="ps-evidence-row"><span class="ps-evidence-icon"><i class="ps-icon" data-lucide="circle-check"></i></span><div><div class="ps-evidence-title">GRS transaction certificate</div><div class="ps-evidence-sub">Recycled content certifier</div></div><span class="ps-evidence-date">Valid to Mar 2027</span></div>
               </div>
             </div>
           </div>
@@ -188,7 +152,7 @@
     </div>
   </section>
 </main>
-<script src="https://unpkg.com/lucide@latest"></script>
-<script>lucide.createIcons();</script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>if (window.lucide) lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });</script>
 </body>
 </html>

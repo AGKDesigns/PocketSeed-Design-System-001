@@ -114,7 +114,7 @@ A claim is read in parts; each part gets one outcome, and the reason is always w
 
 ## 6 · Icons (Lucide)
 
-[Lucide](https://lucide.dev), pinned (`lucide@0.460.0` on the CDN; `lucide-react` in the app). `.ps-icon`: 16px default (`-sm` 14, `-lg` 20, `-xl` 28), stroke 1.75, accent-coloured, inherits text colour inside buttons and tabs.
+[Lucide](https://lucide.dev), pinned (`lucide@0.460.0` on the CDN; `lucide-react` in the app). `.ps-icon`: 16px default (`-sm` 14, `-lg` 20, `-xl` 28), stroke 1.75, the colour of the text around it (add `.ps-text-link` or `.ps-text-accent` to colour one).
 
 ```html
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -261,7 +261,7 @@ Reference site: <https://pocketseed-design-system.pages.dev>.
 ```html
 <div class="ps-profile">
   <div class="ps-profile-card">
-    <nav class="ps-profile-rail"><a aria-current="page">Overview</a><a>Products</a><a>Claims</a><a>Evidence</a></nav>
+    <nav class="ps-profile-rail"><a aria-current="page">Overview</a><a>Products</a><a>Claims</a><a>How this works</a></nav>
     <main>
       <div class="ps-profile-row">
         <p class="ps-claim">Our bottle is made from 100% recycled glass.</p>

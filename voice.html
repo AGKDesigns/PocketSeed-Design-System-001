@@ -3,364 +3,363 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Voice & tone · PocketSeed Design System</title>
-<link rel="stylesheet" href="css/pocketseed.css" />
+<title>Voice · Claimlayer Design System</title>
+<meta name="description" content="How Claimlayer talks: voice, copy rules, vocabulary, the words we don't use, the three-beat story and the checklist before shipping copy." />
+<link rel="icon" href="assets/claimlayer-favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/claimlayer.css" />
 <style>
+  /* Reading page. Tokens and classes only; layout is local to this page. */
   body { background: var(--ps-paper); }
-  .top-nav { max-width: 920px; margin: 0 auto; padding: 32px 32px 0; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ps-muted); }
-  .top-nav a { color: var(--ps-muted); transition: color var(--ps-dur-fast) var(--ps-ease); }
-  .top-nav a:hover { color: var(--ps-ink); }
 
-  article { max-width: 760px; margin: 0 auto; padding: 56px 32px 120px; }
-  article > * + * { margin-top: 24px; }
-  article > * + h2 { margin-top: 72px; }
-  article > * + h3 { margin-top: 40px; }
-  article > .pull + * { margin-top: 32px; }
+  .top { max-width: 720px; margin: 0 auto; padding: 32px 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .top .back { font-size: 13px; color: var(--ps-muted); white-space: nowrap; transition: color var(--ps-dur-fast) var(--ps-ease); }
+  .top .back:hover { color: var(--ps-ink); }
 
-  .hero { display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--ps-line); }
-  .hero h1 { font-size: 56px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; text-wrap: balance; }
-  .hero h1 .ps-serif { color: var(--ps-accent); }
-  .hero p { font-size: 22px; line-height: 1.45; color: var(--ps-ink-soft); text-wrap: pretty; max-width: 700px; }
+  .read { max-width: 720px; margin: 0 auto; padding: 72px 24px 128px; }
+  .read p, .read li { font-size: 17px; line-height: 1.65; color: var(--ps-ink-soft); text-wrap: pretty; }
+  .read strong { color: var(--ps-ink); font-weight: var(--ps-w-semibold); }
+  .read code { font-family: var(--ps-font-mono); font-size: 0.84em; color: var(--ps-ink); background: var(--ps-paper-warm); padding: 1px 5px; border-radius: var(--ps-radius-xs); white-space: nowrap; }
 
-  article h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
-  article h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-  article p { font-size: 17px; line-height: 1.65; color: var(--ps-ink-soft); }
-  article p strong { color: var(--ps-ink); font-weight: 600; }
-  article em { font-style: normal; color: var(--ps-muted); }
+  .hero { display: flex; flex-direction: column; gap: 20px; padding-bottom: 56px; border-bottom: 1px solid var(--ps-line); }
+  .hero .ps-web-lead { max-width: 620px; }
 
-  .pull { padding: 28px 32px; background: var(--ps-card); border-left: 3px solid var(--ps-accent); border-radius: 0 var(--ps-radius-lg) var(--ps-radius-lg) 0; }
-  .pull p { font-family: var(--ps-font-serif); font-style: italic; font-size: 22px; line-height: 1.4; color: var(--ps-ink); margin: 0; }
+  .sec { padding-top: 72px; }
+  .sec-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  .sec-head h2 { font-family: var(--ps-font-heading); font-size: 32px; line-height: 1.1; font-weight: var(--ps-w-semibold); letter-spacing: var(--ps-tracking-heading); color: var(--ps-ink); text-wrap: balance; }
+  .sec > p + p, .sec > p + .rules, .sec > .rules + p { margin-top: 20px; }
 
-  .pillars { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
-  .pillar { padding: 28px 32px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-2xl); }
-  .pillar h3 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
-  .pillar h3 .label { color: var(--ps-accent); font-family: var(--ps-font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 8px; font-weight: 500; }
-  .pillar .tag { font-size: 15px; color: var(--ps-muted); margin-bottom: 12px; line-height: 1.45; }
-  .pillar p { font-size: 15px; line-height: 1.55; }
-  .pillar .in-copy { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ps-line-soft); font-size: 13px; color: var(--ps-muted); }
-  .pillar .in-copy strong { color: var(--ps-ink); font-weight: 600; }
+  /* Numbered principles / rules: mono number in muted, hairlines between */
+  .rules { list-style: none; border-top: 1px solid var(--ps-line); }
+  .rules > li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--ps-line); }
+  .rules .num { font-family: var(--ps-font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--ps-muted); padding-top: 5px; }
+  .rules h3 { font-size: 17px; line-height: 1.4; font-weight: var(--ps-w-semibold); color: var(--ps-ink); margin-bottom: 4px; }
+  .rules p { font-size: 16px; line-height: 1.6; }
+  .rules .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
-  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 24px; border: var(--ps-border); border-radius: var(--ps-radius-lg); overflow: hidden; }
-  .compare > div { padding: 16px 20px; }
-  .compare .col-heading { font-family: var(--ps-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ps-muted); margin-bottom: 8px; font-weight: 500; }
-  .compare .yes { background: color-mix(in oklch, var(--ps-green-deep) 6%, var(--ps-card)); border-right: 1px solid var(--ps-line); }
-  .compare .no { background: var(--ps-card); }
-  .compare ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-  .compare li { font-size: 15px; color: var(--ps-ink); }
+  /* A claim, quoted: Newsreader between two hairlines */
+  .quote { margin: 40px 0; padding: 28px 0; border-top: 1px solid var(--ps-line); border-bottom: 1px solid var(--ps-line); }
+  .quote .ps-claim { font-size: 24px; line-height: 1.4; color: var(--ps-ink); }
+  .quote .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font-size: 14px; line-height: 1.5; color: var(--ps-ink-soft); }
+  .quote .ps-eyebrow { margin-bottom: 14px; color: var(--ps-muted); }
 
-  .principle { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 24px 0; border-top: 1px solid var(--ps-line); align-items: baseline; }
-  .principle:last-of-type { border-bottom: 1px solid var(--ps-line); }
-  .principle .num { font-family: var(--ps-font-mono); font-size: 13px; color: var(--ps-accent); letter-spacing: 0.06em; padding-top: 4px; }
-  .principle h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
-  .principle p { font-size: 16px; line-height: 1.55; }
-  .principle .ex { margin-top: 10px; padding: 10px 14px; border-left: 2px solid; border-radius: 0 6px 6px 0; font-size: 14px; line-height: 1.5; color: var(--ps-ink); display: flex; align-items: flex-start; gap: 8px; }
-  .principle .ex.yes { border-color: var(--ps-green-deep); background: color-mix(in oklch, var(--ps-green-deep) 6%, var(--ps-card)); }
-  .principle .ex.no { border-color: #c2382a; background: #fdedea; }
-  .principle .ex .marker { font-family: var(--ps-font-mono); font-weight: 600; color: var(--ps-green-deep); flex-shrink: 0; }
-  .principle .ex.no .marker { color: #c2382a; }
+  /* Tables sit in a white card */
+  .tbl { margin-top: 28px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-md); overflow: hidden; }
+  .tbl .ps-table td { vertical-align: top; line-height: 1.5; color: var(--ps-ink-soft); }
+  .tbl .ps-table td:first-child { color: var(--ps-ink); }
+  .tbl .ps-table tbody tr:hover { background: transparent; }
+  .tbl-note { margin-top: 16px; font-size: 15px !important; }
 
-  .term { padding: 20px 0; border-top: 1px solid var(--ps-line); }
-  .term:last-of-type { border-bottom: 1px solid var(--ps-line); }
-  .term h3 { font-size: 18px; font-weight: 600; margin-bottom: 6px; display: flex; align-items: baseline; gap: 12px; }
-  .term h3 .aside { font-size: 13px; color: var(--ps-muted); font-weight: 400; }
-  .term p { font-size: 15px; line-height: 1.55; margin-top: 6px; }
+  .swatch { display: inline-block; width: 14px; height: 14px; border-radius: var(--ps-radius-xs); border: 1px solid var(--ps-line); vertical-align: -2px; margin-right: 8px; }
+  .sw-paper { background: var(--ps-paper); }
+  .sw-card { background: var(--ps-card); }
+  .sw-tint { background: var(--ps-paper-warm); }
+  .sw-warm { background: var(--ps-warm); border-color: var(--ps-warm-line); }
+  .sw-ink { background: var(--ps-bg-page); border-color: var(--ps-bg-page); }
+  .hex { font-family: var(--ps-font-mono); font-size: 12.5px; color: var(--ps-muted); }
 
-  .avoid-list { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
-  .avoid-item { padding: 14px 18px; background: var(--ps-card); border: 1px solid var(--ps-line); border-radius: var(--ps-radius-md); display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: baseline; font-size: 14px; }
-  .avoid-item .word { font-family: var(--ps-font-mono); font-weight: 600; color: var(--ps-ink); }
-  .avoid-item .why { color: var(--ps-ink-soft); line-height: 1.5; }
+  .face-sample { display: block; font-size: 22px; line-height: 1.2; color: var(--ps-ink); margin-bottom: 4px; }
+  .fs-heading { font-family: var(--ps-font-heading); font-weight: var(--ps-w-semibold); letter-spacing: var(--ps-tracking-heading); }
+  .fs-claim { font-family: var(--ps-font-claim); }
+  .fs-sans { font-family: var(--ps-font-sans); font-weight: var(--ps-w-medium); font-size: 19px; }
+  .fs-mono { font-family: var(--ps-font-mono); font-size: 14px; letter-spacing: var(--ps-tracking-label); text-transform: uppercase; padding-top: 4px; }
 
-  .three-beat { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; counter-reset: beat; }
-  .beat { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 22px 24px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-lg); align-items: baseline; }
-  .beat::before { counter-increment: beat; content: counter(beat); font-family: var(--ps-font-mono); font-size: 22px; color: var(--ps-accent); font-weight: 500; }
-  .beat h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
-  .beat p { font-size: 14px; line-height: 1.55; }
+  .notes { list-style: none; margin-top: 24px; }
+  .notes > li { position: relative; padding-left: 20px; }
+  .notes > li + li { margin-top: 12px; }
+  .notes > li::before { content: ""; position: absolute; left: 2px; top: 0.78em; width: 8px; height: 1px; background: var(--ps-faint); }
 
-  .checklist { padding: 28px 32px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-2xl); }
-  .checklist ol { margin-left: 20px; padding-left: 0; }
-  .checklist li { padding: 6px 0; font-size: 15px; line-height: 1.5; color: var(--ps-ink-soft); }
-  .checklist li strong { color: var(--ps-ink); font-weight: 600; }
+  /* Common mistakes: compact two-column list */
+  .test { margin-top: 28px; list-style: none; counter-reset: m; border-top: 1px solid var(--ps-line); }
+  .test > li { counter-increment: m; display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--ps-line-soft); font-size: 16px; line-height: 1.55; }
+  .test > li::before { content: counter(m, decimal-leading-zero); font-family: var(--ps-font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--ps-muted); padding-top: 3px; }
 
-  .end-mark { display: block; margin-top: 64px; text-align: center; font-family: var(--ps-font-mono); font-size: 12px; letter-spacing: 0.16em; color: var(--ps-muted); text-transform: uppercase; }
+  .end { margin-top: 72px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--ps-muted); }
 
   @media (max-width: 600px) {
-    .hero h1 { font-size: 40px; }
-    .hero p { font-size: 19px; }
-    article h2 { font-size: 24px; }
-    article p { font-size: 16px; }
-    .principle, .beat { grid-template-columns: 40px 1fr; gap: 12px; }
-    .compare { grid-template-columns: 1fr; }
-    .compare .yes { border-right: 0; border-bottom: 1px solid var(--ps-line); }
-    .avoid-item { grid-template-columns: 1fr; gap: 4px; }
+    .read { padding-top: 48px; padding-bottom: 96px; }
+    .read p, .read li { font-size: 16px; }
+    .sec { padding-top: 56px; }
+    .sec-head h2 { font-size: 26px; }
+    .rules > li, .test > li { grid-template-columns: 32px 1fr; gap: 10px; }
+    .quote .ps-claim { font-size: 21px; }
+    .top .ps-lockup-by { display: none; }
+
+    /* Tables stack into rows on a phone */
+    .tbl:not(.keep) .ps-table thead { display: none; }
+    .tbl:not(.keep) .ps-table, .tbl:not(.keep) .ps-table tbody, .tbl:not(.keep) .ps-table tr, .tbl:not(.keep) .ps-table td { display: block; width: 100%; }
+    .tbl:not(.keep) .ps-table tr { padding: 12px 16px; border-bottom: 1px solid var(--ps-line-soft); }
+    .tbl:not(.keep) .ps-table tbody tr:last-child { border-bottom: 0; }
+    .tbl:not(.keep) .ps-table td { padding: 2px 0; border: 0; }
+  }
+  /* Voice-page extras */
+  .who { list-style: none; margin-top: 8px; border-top: 1px solid var(--ps-line); }
+  .who > li { padding: 16px 0; border-bottom: 1px solid var(--ps-line-soft); }
+
+  .naming { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-md); }
+  .naming > div { padding: 18px 20px; }
+  .naming > div + div { border-left: 1px solid var(--ps-line-soft); }
+  .naming .ps-label-mono { display: block; margin-bottom: 8px; }
+  .naming .name { display: block; font-size: 16px; font-weight: var(--ps-w-semibold); color: var(--ps-ink); margin-bottom: 4px; }
+  .naming p { font-size: 14.5px !important; line-height: 1.5 !important; }
+
+  .refs { margin-top: 20px; font-size: 15px !important; color: var(--ps-muted) !important; }
+
+  /* Say / Not pairs */
+  .pair { margin-top: 14px; border-top: 1px solid var(--ps-line-soft); }
+  .pair > div { display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--ps-line-soft); align-items: baseline; }
+  .pair .lbl { font-family: var(--ps-font-mono); font-size: 11px; font-weight: var(--ps-w-medium); letter-spacing: 0.08em; text-transform: uppercase; }
+  .pair .say .lbl { color: var(--ps-ok-fg); }
+  .pair .not .lbl { color: var(--ps-need-fg); }
+  .pair .txt { font-size: 16px; line-height: 1.5; color: var(--ps-ink); }
+  .pair .not .txt { color: var(--ps-muted); }
+
+  .vocab .ps-table td:first-child { font-weight: var(--ps-w-semibold); white-space: nowrap; }
+  .vocab .ps-table td:nth-child(3) { color: var(--ps-muted); font-size: 13.5px; }
+  .vocab .inline-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+  .retired { list-style: none; margin-top: 8px; border-top: 1px solid var(--ps-line); }
+  .retired > li { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--ps-line-soft); font-size: 16px; line-height: 1.55; }
+  .retired .word { font-weight: var(--ps-w-semibold); color: var(--ps-ink); }
+
+  .beats { margin-top: 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--ps-ink); }
+  .beats > div { padding: 20px 20px 4px 0; }
+  .beats > div + div { padding-left: 20px; border-left: 1px solid var(--ps-line); }
+  .beats .num { font-family: var(--ps-font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--ps-muted); }
+  .beats h3 { font-family: var(--ps-font-heading); font-size: 22px; line-height: 1.15; font-weight: var(--ps-w-semibold); letter-spacing: var(--ps-tracking-heading); color: var(--ps-ink); margin: 10px 0 8px; }
+  .beats p { font-size: 15px !important; line-height: 1.55 !important; }
+
+  @media (max-width: 600px) {
+    .naming { grid-template-columns: 1fr; }
+    .naming > div + div { border-left: 0; border-top: 1px solid var(--ps-line-soft); }
+    .pair > div { grid-template-columns: 40px 1fr; }
+    .retired > li { grid-template-columns: 1fr; gap: 4px; }
+    .beats { grid-template-columns: 1fr; }
+    .beats > div, .beats > div + div { padding: 18px 0; border-left: 0; }
+    .beats > div + div { border-top: 1px solid var(--ps-line); }
+    .vocab .ps-table td:first-child { white-space: normal; }
   }
 </style>
 </head>
 <body>
-<nav class="top-nav">
-  <a href="index.html">← Back to system</a>
-  <span class="ps-mono" style="font-size: 11px; letter-spacing: 0.08em;">VOICE & TONE</span>
+
+<nav class="top" aria-label="Site">
+  <a class="ps-lockup" href="index.html" style="--ps-lockup-h: 22px;">
+    <img src="assets/claimlayer-fullmark.svg" alt="Claimlayer" />
+    <span class="ps-lockup-by">by PocketSeed</span>
+  </a>
+  <a class="back" href="index.html">← Back to system</a>
 </nav>
 
-<article>
+<main class="read">
+
   <header class="hero">
-    <span class="ps-eyebrow" style="font-size: 13px;">How we sound</span>
-    <h1>Calm, intelligent, <span class="ps-serif">principled.</span></h1>
-    <p>This is the working source for voice, tone, terminology, and UX copy across PocketSeed. It's how we talk to users, especially new ones encountering the platform for the first time.</p>
+    <span class="ps-eyebrow">Voice and vocabulary</span>
+    <h1 class="ps-web-title">Calm, precise, <span class="ps-hl">on their side</span>.</h1>
+    <p class="ps-web-lead">How Claimlayer talks. Read this alongside <a href="philosophy.html">the philosophy</a> before writing anything a person reads: interface text, the public profile, claimlayer.io, decks, emails.</p>
   </header>
 
-  <h2>What we're trying to do</h2>
-  <p>PocketSeed is structurally complex, but the underlying idea is human: companies say things about themselves, and now there's a way to manage and back them up. We want PocketSeed to make managing a brand's voice feel <strong>exciting and achievable</strong>, helping teams be bold while staying inside the lines on risk and reward.</p>
-  <p>We're not asking anyone to change what they do. We're giving them the structure and confidence to keep doing it, <em>loudly</em>.</p>
-
-  <h3>Who we're for</h3>
-  <p><strong>Sustainability-led brands.</strong> Small to medium, cross-functional, often with one person wearing several hats, the marketing or comms manager who's also watching regulation, owning brand tone, and chasing evidence from suppliers. They're already doing the hard part. We make their existing work defensible.</p>
-  <p><strong>Agencies and consultants</strong> who do the evidence-gathering on behalf of clients. They produce the proof; their clients make the claims.</p>
-  <p><strong>Internal teams.</strong> Marketing, sustainability, legal, comms, aligning on what can credibly be said.</p>
-
-  <h2>Brand voice</h2>
-  <p>We are <strong>calm, intelligent, and principled</strong>, not corporate or preachy.</p>
-  <p>We exist because responsible teams are tired of navigating claims through email threads, PDFs, and fragmented approvals. We don't amplify noise. We bring structure to it.</p>
-  <p>We speak clearly and directly. We avoid hype, fear, and inflated promises. We don't moralise. We don't shame. We help.</p>
-
-  <div class="pull">
-    <p>We sound like the colleague who understands both the creative ambition and the regulatory reality, and helps you bridge the gap.</p>
-  </div>
-
-  <div class="compare">
-    <div class="yes">
-      <div class="col-heading">We are</div>
-      <ul>
-        <li>Confident</li>
-        <li>Structured</li>
-        <li>Modern</li>
-        <li>Professional</li>
-        <li>On their side</li>
-      </ul>
+  <!-- What we're doing -->
+  <section class="sec" id="what">
+    <div class="sec-head">
+      <span class="ps-eyebrow ps-eyebrow-plain ps-muted">01 · What we're doing</span>
+      <h2>Every claim, linked to what's behind it</h2>
     </div>
-    <div class="no">
-      <div class="col-heading">We aren't</div>
-      <ul>
-        <li>Aggressive</li>
-        <li>Bureaucratic</li>
-        <li>Trendy</li>
-        <li>Stiff</li>
-        <li>Above them</li>
-      </ul>
+    <p>Brands say things about themselves, on product pages, packaging, listings and in campaigns. <strong>Claimlayer</strong> runs across the organisation and links every one of those claims to the products, evidence and people behind it. Teams see what's supported, find the gaps before anyone else does, and keep watching after launch, because the copy, the evidence and the rules all keep moving.</p>
+    <p>Claimlayer is made by <strong>PocketSeed</strong>. The product is Claimlayer; the company is PocketSeed.</p>
+
+    <div class="naming">
+      <div><span class="ps-label-mono">The product</span><span class="name">Claimlayer</span><p>In the product and on its surfaces.</p></div>
+      <div><span class="ps-label-mono">Both belong</span><span class="name">Claimlayer by PocketSeed</span><p>Footers, the lockup.</p></div>
+      <div><span class="ps-label-mono">The company</span><span class="name">PocketSeed</span><p>Contracts, the team, the blog's older posts.</p></div>
     </div>
-  </div>
+  </section>
 
-  <p style="margin-top: 32px;">We don't claim to "change the world." We help teams say what they mean and stand behind it. We believe claims should be <strong>built</strong>, not just written. We believe trust should be <strong>structured</strong>, not assumed.</p>
-
-  <h3>Closest references</h3>
-  <p><strong>Stripe · Notion · Patagonia's environmental reporting.</strong> We are not an audit firm, a regulator, or a compliance platform.</p>
-
-  <h2>The four pillars</h2>
-  <p>Each pillar should be felt in the product experience and reflected in the copy.</p>
-
-  <div class="pillars">
-    <div class="pillar">
-      <h3><span class="label">Pillar 01</span>Guidance</h3>
-      <p class="tag">We help teams navigate complexity.</p>
-      <p>PocketSeed walks users through a process that would otherwise be confusing, fragmented, or easy to get wrong. The product is a guide, structured, supportive, oriented around the user's needs. We're not a destination, we're a path.</p>
-      <div class="in-copy"><strong>In copy:</strong> clear next steps, helpful framing, never leaving someone stranded without context.</div>
+  <!-- Who it's for -->
+  <section class="sec" id="who">
+    <div class="sec-head">
+      <span class="ps-eyebrow ps-eyebrow-plain ps-muted">02 · Who it's for</span>
+      <h2>Four kinds of reader</h2>
     </div>
-    <div class="pillar">
-      <h3><span class="label">Pillar 02</span>Intelligence</h3>
-      <p class="tag">Structured reasoning that surfaces what matters.</p>
-      <p>The framework analyses claims, identifies gaps, provides detailed insight from multiple angles. We bring rigour to something that previously relied on instinct and luck. The product thinks carefully so the user doesn't have to start from scratch.</p>
-      <div class="in-copy"><strong>In copy:</strong> specific, considered, never vague. When we explain something, we explain it properly.</div>
+    <ul class="who">
+      <li><p><strong>Brands.</strong> Marketing, sustainability, legal, product and leadership, often a few people wearing several hats. They're already doing the hard part. Claimlayer gives them one place where the wording, the evidence and the sign-off live together.</p></li>
+      <li><p><strong>Consultancies and agencies</strong> who draft claims or gather evidence for clients. Their work stays attached to the claim it supports.</p></li>
+      <li><p><strong>Suppliers, labs and certifiers</strong>, who provide the evidence and are asked for it.</p></li>
+      <li><p><strong>The public</strong>: customers, retailers, reporters and regulators who read a brand's public profile.</p></li>
+    </ul>
+  </section>
+
+  <!-- Voice -->
+  <section class="sec" id="voice">
+    <div class="sec-head">
+      <span class="ps-eyebrow ps-eyebrow-plain ps-muted">03 · Voice</span>
+      <h2>Not corporate, not preachy, not alarmed</h2>
     </div>
-    <div class="pillar">
-      <h3><span class="label">Pillar 03</span>Integrity</h3>
-      <p class="tag">Claims built to withstand scrutiny.</p>
-      <p>Integrity is the core promise. Not that claims are always right, that they're built honestly, with evidence, through a process the user can stand behind. The user is accountable, and PocketSeed gives them the tools to earn that accountability properly.</p>
-      <div class="in-copy"><strong>In copy:</strong> straightforward, principled, no overselling. We don't promise more than we deliver.</div>
+    <p>We sound like a colleague who understands both the creative ambition and the regulatory reality, and helps bridge them. We bring structure; we don't add noise. We don't shame, moralise or scare.</p>
+
+    <div class="tbl keep">
+      <table class="ps-table">
+        <thead><tr><th>We are</th><th>We aren't</th></tr></thead>
+        <tbody>
+          <tr><td>Plain</td><td>Jargon-heavy</td></tr>
+          <tr><td>Specific</td><td>Vague or hyped</td></tr>
+          <tr><td>Calm</td><td>Alarmed</td></tr>
+          <tr><td>On their side</td><td>Above them</td></tr>
+          <tr><td>Honest about limits</td><td>Overpromising</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="pillar">
-      <h3><span class="label">Pillar 04</span>Flow</h3>
-      <p class="tag">Replace chaotic email chains with composable evidence.</p>
-      <p>The practical, day-to-day value. PocketSeed replaces the scramble, email threads, missing documents, back-and-forth approvals, with a calm, organised process. It aligns teams around evidence and makes everyone's life easier.</p>
-      <div class="in-copy"><strong>In copy:</strong> light, efficient, relieved. The absence of friction is itself a feature worth naming.</div>
+    <p class="refs">Closest references: Stripe's docs, Linear, a good editor's margin notes.</p>
+  </section>
+
+  <!-- Copy rules -->
+  <section class="sec" id="rules">
+    <div class="sec-head">
+      <span class="ps-eyebrow ps-eyebrow-plain ps-muted">04 · Copy rules</span>
+      <h2>Eight rules that shape every line</h2>
     </div>
-  </div>
-
-  <h2>Core principles</h2>
-  <p>These shape every line of UX copy.</p>
-
-  <div class="principle">
-    <span class="num">01</span>
-    <div>
-      <h3>Supportive, not judgmental</h3>
-      <p>PocketSeed helps companies do things properly. It doesn't punish mistakes or assume bad intent. Many companies are doing meaningful work, the systems around claims are messy. We exist to fix that, not to call it out.</p>
-      <div class="ex yes"><span class="marker">YES</span><span>"PocketSeed helps teams organise the evidence behind their claims."</span></div>
-      <div class="ex no" style="margin-top: 8px;"><span class="marker">NO</span><span>"Companies must prove their claims."</span></div>
-    </div>
-  </div>
-
-  <div class="principle">
-    <span class="num">02</span>
-    <div>
-      <h3>Make them the hero</h3>
-      <p>The marketing manager spotted the problem. They're fixing it. Everyone around them benefits. PocketSeed gives them the tools, they get the credit. Reinforce that they're doing something <strong>smart and proactive</strong>, not something they were forced into.</p>
-    </div>
-  </div>
-
-  <div class="principle">
-    <span class="num">03</span>
-    <div>
-      <h3>Opportunity, not obligation</h3>
-      <p>Don't frame PocketSeed as damage control. Frame it as a competitive edge, the ability to say bold things and genuinely back them up. Lead with what they gain. Protection is a benefit, not the point.</p>
-      <div class="ex yes"><span class="marker">YES</span><span>"Reduces your risk of X."</span></div>
-      <div class="ex no" style="margin-top: 8px;"><span class="marker">NO</span><span>"Stops you getting in trouble."</span></div>
-    </div>
-  </div>
-
-  <div class="principle">
-    <span class="num">04</span>
-    <div>
-      <h3>Evidence without accusation</h3>
-      <p>Evidence and defensibility are central, but always framed as empowering, not enforcing.</p>
-      <div class="ex yes"><span class="marker">YES</span><span>"PocketSeed makes it easier to show the proof behind your claims."</span></div>
-      <div class="ex no" style="margin-top: 8px;"><span class="marker">NO</span><span>"Claims must be backed by proof."</span></div>
-    </div>
-  </div>
-
-  <div class="principle">
-    <span class="num">05</span>
-    <div>
-      <h3>Good faith, not perfection</h3>
-      <p>Users don't need to be right forever. They need to be honest about what they knew when they said it. If things change, they update. The record of what they knew then is the protection. This is a <em>liberating</em> idea, not a scary one.</p>
-    </div>
-  </div>
-
-  <div class="principle">
-    <span class="num">06</span>
-    <div>
-      <h3>Practically useful</h3>
-      <p>The platform should feel useful in day-to-day work, not just important in the abstract. Show that it helps teams organise documents, reduce back-and-forth, prepare evidence, collaborate across teams, and publish clear records. It's not just about trust, it's about making work easier.</p>
-    </div>
-  </div>
-
-  <div class="principle">
-    <span class="num">07</span>
-    <div>
-      <h3>Quiet optimism</h3>
-      <p>PocketSeed should feel <strong>hopeful</strong> about progress, not cynical about greenwashing. Lead with what's gained. When context calls for it, it's fine to acknowledge harder reality, but keep it as the supporting note, not the headline. Risk acknowledged, never weaponised.</p>
-      <div class="ex yes"><span class="marker">YES</span><span>"Vague claims are getting harder to stand behind. Specific ones travel further."</span></div>
-      <div class="ex no" style="margin-top: 8px;"><span class="marker">NO</span><span>"Companies that can't prove their claims will get caught out."</span></div>
-    </div>
-  </div>
-
-  <div class="principle">
-    <span class="num">08</span>
-    <div>
-      <h3>Teach as you go</h3>
-      <p>Don't front-load jargon. Earn each term by explaining the concept first. Users learn "claim", "evidence", "credential", and "product" by doing, not by reading a glossary.</p>
-    </div>
-  </div>
-
-  <h2>The three-beat story</h2>
-  <p>When in doubt, structure copy around this arc:</p>
-
-  <div class="three-beat">
-    <div class="beat">
-      <div>
-        <h3>We help you get it right</h3>
-        <p>The framework guides you, surfaces gaps, asks the right questions.</p>
-      </div>
-    </div>
-    <div class="beat">
-      <div>
-        <h3>You sign off</h3>
-        <p>Accountability is yours, and that's a feature, not a bug.</p>
-      </div>
-    </div>
-    <div class="beat">
-      <div>
-        <h3>We issue the credential</h3>
-        <p>A permanent, timestamped record of what you said, why, and what backed it up. Yours to share.</p>
-      </div>
-    </div>
-  </div>
-
-  <h2>Terminology</h2>
-  <p>Use these consistently, the load-bearing vocabulary of the product.</p>
-
-  <div class="term">
-    <h3>Credential <span class="aside">the core thing PocketSeed creates</span></h3>
-    <p>A data package that locks together a claim's content, its supporting evidence, the sign-off, and a timestamp, as one record. Tamper-proof, on-chain timestamped, shareable.</p>
-    <p>PocketSeed certifies the <strong>integrity of the package</strong>, not the truth of the claim inside it. Lead with what credentials enable (a permanent, shareable record). The technical proof points are accurate and available when relevant, especially around sharing, but shouldn't be the opening line.</p>
-  </div>
-
-  <div class="term">
-    <h3>Claim <span class="aside">what gets said</span></h3>
-    <p>What a company says about their brand, products, or practices, the public-facing statement built on top of a credential. Co-equal with credential: the credential is the underlying data package, the claim is what gets said based on it.</p>
-    <p>Introduce it by meeting users in their own language first ("the things you say about your products") before using the word directly. <strong>Claim</strong> is the product term.</p>
-  </div>
-
-  <div class="term">
-    <h3>Product <span class="aside">a bundle of credentials</span></h3>
-    <p>A way to bundle credentials and product information together so they can be shared as one item. Useful when a single product has multiple credentials behind it (sourcing, manufacturing, sustainability) and the team wants to keep and share them as one.</p>
-  </div>
-
-  <div class="term">
-    <h3>Evidence <span class="aside">what backs a claim up</span></h3>
-    <p>Certifications, lab reports, supplier contracts, test results. Use real-world names where possible; refer to the category as <strong>evidence</strong>. Reserve <strong>certificate</strong> for actual third-party certifications (ISO, B Corp, Fair Trade); never for the things PocketSeed itself issues, those are credentials.</p>
-  </div>
-
-  <div class="term">
-    <h3>Sign-off <span class="aside">the user's mark</span></h3>
-    <p>What the user does when they're satisfied a claim is ready. They're the ones accountable. This is a <strong>feature, not a burden</strong>, it's their name on something they're proud of.</p>
-  </div>
-
-  <div class="term">
-    <h3>CLEAR Framework <span class="aside">working name</span></h3>
-    <p>How PocketSeed guides users through building a responsible claim. It surfaces gaps, asks the right questions, suggests improvements, and gives an overall score. It doesn't verify the claim <em>for</em> them, it helps them verify it themselves. Accountability stays with the user.</p>
-  </div>
-
-  <div class="term">
-    <h3>Snapshot <span class="aside">the metaphor for a credential</span></h3>
-    <p>A claim was made, evidence was attached, someone signed off, all on a specific date. If circumstances change later, the snapshot shows what was known and intended at the time. The protection isn't that you're always right, it's that you were always honest.</p>
-  </div>
-
-  <h2>Words to avoid</h2>
-  <p>Lead with these only when they earn their place, around sharing, exporting, or proof moments. Never in the first line of an onboarding screen.</p>
-
-  <div class="avoid-list">
-    <div class="avoid-item">
-      <span class="word">Compliance</span>
-      <span class="why">Too defensive. Makes the user feel they're doing something wrong.</span>
-    </div>
-    <div class="avoid-item">
-      <span class="word">Audit</span>
-      <span class="why">Feels punitive. Evokes the wrong context.</span>
-    </div>
-    <div class="avoid-item">
-      <span class="word">Verified <span style="color: var(--ps-muted); font-weight: 400; font-family: var(--ps-font-sans);">(as an external stamp)</span></span>
-      <span class="why">Implies someone else certified the claim's truth, which we don't.</span>
-    </div>
-    <div class="avoid-item">
-      <span class="word">Tamper-proof, on-chain, timestamped, blockchain</span>
-      <span class="why">Technically accurate, perfectly fine to use, but should support the story rather than open it.</span>
-    </div>
-  </div>
-
-  <h2>Quick reference, when writing</h2>
-  <p>Before shipping a piece of copy, run it past these:</p>
-
-  <div class="checklist">
-    <ol>
-      <li>Does this <strong>make the user the hero</strong>, or talk down to them?</li>
-      <li>Does this lead with <strong>what they gain</strong>, not what they avoid?</li>
-      <li>Have we <strong>earned each term</strong>, or front-loaded jargon?</li>
-      <li>Are we <strong>calm and principled</strong>, or hyped/fearful?</li>
-      <li>Could this sit comfortably in a Stripe / Notion / Patagonia interface?</li>
-      <li>If it's onboarding copy, does it <strong>avoid</strong> "compliance / audit / verified-as-stamp"?</li>
-      <li>Does it pass the colleague test, does it sound like a knowledgeable peer, or a regulator?</li>
+    <p>The app already follows them; reviewers reverse strings that don't.</p>
+    <ol class="rules" style="margin-top: 24px;">
+      <li><span class="num">01</span><div>
+        <h3>Plain user language</h3>
+        <p>Say it the way the reader would. No internal names, no implementation detail, no AI mentions in interface copy (the reader cares what was found, not how). If a sentence needs a glossary, rewrite it.</p>
+      </div></li>
+      <li><span class="num">02</span><div>
+        <h3>Describe, don't direct</h3>
+        <p>State the situation and offer the tools. The reader decides.</p>
+        <div class="pair">
+          <div class="say"><span class="lbl">Say</span><span class="txt">3 claims need evidence.</span></div>
+          <div class="not"><span class="lbl">Not</span><span class="txt">Fix these 3 claims first.</span></div>
+        </div>
+      </div></li>
+      <li><span class="num">03</span><div>
+        <h3>Silence over the obvious</h3>
+        <p>If the screen already shows it, don't say it again. No "Here you can see your claims." An empty space is better than a sentence that adds nothing.</p>
+      </div></li>
+      <li><span class="num">04</span><div>
+        <h3>Say what changed</h3>
+        <p>A badge or a dot always leads to a plain list of what changed, with links. Never an unexplained mark. Tab badges are numbers or icons; the words go in the accessible label.</p>
+      </div></li>
+      <li><span class="num">05</span><div>
+        <h3>Supportive, not judgmental</h3>
+        <p>Most teams are doing real work in messy systems. We help them show it.</p>
+        <div class="pair">
+          <div class="say"><span class="lbl">Say</span><span class="txt">The GRS certificate covers 64% of the shell.</span></div>
+          <div class="not"><span class="lbl">Not</span><span class="txt">This claim is false.</span></div>
+        </div>
+      </div></li>
+      <li><span class="num">06</span><div>
+        <h3>Opportunity first, risk as the supporting note</h3>
+        <p>Lead with what they gain: clear evidence helps good work stand out, specific claims travel further. Rising scrutiny is real; mention it as context, never as a threat.</p>
+        <div class="pair">
+          <div class="say"><span class="lbl">Say</span><span class="txt">Vague claims are getting harder to stand behind. Specific ones travel further.</span></div>
+          <div class="not"><span class="lbl">Not</span><span class="txt">Brands that can't back their claims will get caught.</span></div>
+        </div>
+      </div></li>
+      <li><span class="num">07</span><div>
+        <h3>Good faith, not perfection</h3>
+        <p>Nobody needs to be right forever. They need a record of what they knew when they said it, and to update when things change. That's freeing, not scary.</p>
+      </div></li>
+      <li><span class="num">08</span><div>
+        <h3>Never vouch</h3>
+        <p>We show what's on file; the brand stands behind its words. On public surfaces, never imply we approved it.</p>
+        <div class="pair">
+          <div class="say"><span class="lbl">Say</span><span class="txt">Why Corrowen says this</span></div>
+          <div class="not"><span class="lbl">Not</span><span class="txt">Why Corrowen can say this</span></div>
+        </div>
+      </div></li>
     </ol>
-  </div>
+  </section>
 
-  <span class="end-mark">· end ·</span>
-</article>
+  <!-- Vocabulary -->
+  <section class="sec" id="vocabulary">
+    <div class="sec-head">
+      <span class="ps-eyebrow ps-eyebrow-plain ps-muted">05 · Vocabulary</span>
+      <h2>The load-bearing words</h2>
+    </div>
+    <p>Use them exactly.</p>
+
+    <div class="tbl vocab">
+      <table class="ps-table">
+        <thead><tr><th>Word</th><th>Means</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Claim</td><td>Something a brand says about itself, its products or its practices</td><td>The everyday word, in the app and in public. ("Statement" is the older in-app word; prefer claim.)</td></tr>
+          <tr><td>Evidence</td><td>What a claim stands on: certificates, lab reports, supplier declarations, test results, spec sheets</td><td>Use real names where possible ("GRS transaction certificate"). Not "proof".</td></tr>
+          <tr><td>Source</td><td>Who the evidence came from: a supplier, a lab, a certifier, the brand's own team</td><td></td></tr>
+          <tr><td>Sign-off</td><td>A named person in the brand confirming a claim is ready</td><td>Their name on something they stand behind. A feature, not a burden.</td></tr>
+          <tr><td>Outcome</td><td>The result for one part of a claim
+            <div class="inline-tags">
+              <span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span>
+              <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span>
+              <span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>Needs evidence</span>
+              <span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>Inconclusive</span>
+              <span class="ps-outcome ps-outcome-none"><span class="ps-dot-mini"></span>Not checked</span>
+            </div></td><td>Exactly these words, this capitalisation. Always with the reason.</td></tr>
+          <tr><td>Risk flag</td><td><span class="ps-risk">Misleading</span> a customer could reasonably take it the wrong way. <span class="ps-risk">Legal risk</span> it could breach the rules where it's said.</td><td>Beside an outcome, never instead of one.</td></tr>
+          <tr><td>NEVA</td><td>The Claim Readiness Framework behind Claimlayer: reads each claim in parts and weighs the evidence behind each part</td><td>Name it in marketing and methodology; the interface just shows outcomes and reasons.</td></tr>
+          <tr><td>Product</td><td>A real thing a brand sells, with the claims made about it</td><td></td></tr>
+          <tr><td>Workspace</td><td>One brand's space in Claimlayer</td><td></td></tr>
+          <tr><td>Public profile</td><td>A brand's public page of claims, products and evidence on file</td><td>Hosted, or opened as a modal on the brand's site.</td></tr>
+          <tr><td>Product Passport</td><td>A product's public page</td><td>Exactly this phrase, capitalised. Never "DPP", "digital product passport" or "passport" alone.</td></tr>
+          <tr><td>Evidence on file</td><td>The one public tag on a claim <div class="inline-tags"><span class="ps-evidence-tag">Evidence on file</span></div></td><td>Never a verdict, never an outcome, publicly.</td></tr>
+          <tr><td>Response pack</td><td>What a brand sends when a retailer, reporter or regulator asks about a claim</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Words we don't use -->
+  <section class="sec" id="retired">
+    <div class="sec-head">
+      <span class="ps-eyebrow ps-eyebrow-plain ps-muted">06 · Words we don't use</span>
+      <h2>Retired, or kept out of the product</h2>
+    </div>
+    <ul class="retired">
+      <li><span class="word">Credential, verifiable credential, certificate</span><span>For anything we issue. Retired from all surfaces.</span></li>
+      <li><span class="word">Proof</span><span>Say evidence. ("Public proof" in v1 diagrams is now "public profile".)</span></li>
+      <li><span class="word">Verified, certified, approved</span><span>As our stamp. We don't certify claims; the brand signs off.</span></li>
+      <li><span class="word">Passport on its own, evidence passport, DPP</span><span>A product's public page is the Product Passport.</span></li>
+      <li><span class="word">Backed</span><span>As a status. Publicly a claim has "Evidence on file"; in the app it has an outcome.</span></li>
+      <li><span class="word">Blockchain, on-chain, tamper-proof</span><span>As a lead. Accurate where it matters (records can't be quietly changed); never the headline.</span></li>
+      <li><span class="word">Compliance, audit</span><span>Inside the product. They make the user feel accused. Positioning to buyers ("infrastructure for claims compliance") is fine.</span></li>
+      <li><span class="word">OpenClaim</span><span>The old name.</span></li>
+    </ul>
+  </section>
+
+  <!-- Three-beat story -->
+  <section class="sec" id="story">
+    <div class="sec-head">
+      <span class="ps-eyebrow ps-eyebrow-plain ps-muted">07 · The three-beat story</span>
+      <h2>When in doubt, follow this arc</h2>
+    </div>
+    <div class="beats">
+      <div><span class="num">01</span><h3>See every claim.</h3><p>Every claim, wherever it's said, linked to its products, evidence and people.</p></div>
+      <div><span class="num">02</span><h3>Know where each stands.</h3><p>Each part gets an outcome and a reason. Gaps show up before anyone else finds them.</p></div>
+      <div><span class="num">03</span><h3>Answer when asked.</h3><p>When a retailer, regulator or reporter asks, the evidence and who signed off are already on the record.</p></div>
+    </div>
+  </section>
+
+  <!-- Checklist -->
+  <section class="sec" id="checklist">
+    <div class="sec-head">
+      <span class="ps-eyebrow ps-eyebrow-plain ps-muted">08 · Before shipping copy</span>
+      <h2>Seven questions</h2>
+    </div>
+    <ol class="test">
+      <li><span>Is it plain? Would the reader say it this way?</span></li>
+      <li><span>Does it describe, not direct?</span></li>
+      <li><span>Is anything here already obvious from the screen? Cut it.</span></li>
+      <li><span>Does it use the vocabulary exactly (outcomes, Product Passport, Evidence on file)?</span></li>
+      <li><span>Does it avoid the retired words?</span></li>
+      <li><span>Does it lead with what the reader gains?</span></li>
+      <li><span>Could it sit calmly in Stripe's or Linear's interface?</span></li>
+    </ol>
+  </section>
+
+  <footer class="end">
+    <a class="back ps-link" href="philosophy.html">← Philosophy</a>
+    <a class="back" href="index.html">← Back to system</a>
+  </footer>
+
+</main>
 </body>
 </html>

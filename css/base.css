@@ -31,15 +31,16 @@ img, svg, video { display: block; max-width: 100%; height: auto; }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
 a { color: inherit; text-decoration: none; }
 
-/* Links inside running text are blue. Navigation, buttons and cards that are
- * links keep their own colour (they don't sit inside .ps-prose / p). */
-p a, li a, .ps-prose a, a.ps-link {
+/* Links inside running text are blue and underlined: a bare <a> in a <p> or
+ * .ps-prose, or any a.ps-link. A link with its own class (a button, a tag, a
+ * card, a nav item) keeps its own look. */
+p a:not([class]), .ps-prose a:not([class]), a.ps-link {
   color: var(--ps-link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-p a:hover, li a:hover, .ps-prose a:hover, a.ps-link:hover { color: var(--ps-ink); }
+p a:not([class]):hover, .ps-prose a:not([class]):hover, a.ps-link:hover { color: var(--ps-ink); }
 
 /* Selection */
 ::selection { background: var(--ps-ok-tag); color: var(--ps-ink); }
