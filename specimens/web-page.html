@@ -3,296 +3,364 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Web page · PocketSeed Design System</title>
-<link rel="stylesheet" href="../css/pocketseed.css" />
+<title>Marketing page · Claimlayer Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/claimlayer-favicon.svg" />
+<link rel="stylesheet" href="../css/claimlayer.css" />
 <style>
-  body { background: var(--ps-paper); }
-  .nav { position: sticky; top: 0; z-index: 10; background: rgba(247,244,236,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--ps-line); }
-  .nav-inner { max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
-  .nav-links { display: flex; gap: 24px; align-items: center; font-size: 14px; color: var(--ps-ink-soft); }
-  .nav-links a:not(.ps-btn) { transition: color var(--ps-dur-fast) var(--ps-ease); }
-  .nav-links a:not(.ps-btn):hover { color: var(--ps-ink); }
-  section { max-width: 1200px; margin: 0 auto; padding: 96px 32px; }
-  .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: center; }
-  .hero-cta { display: flex; gap: 12px; margin-top: 32px; }
-  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-  .three-up { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
-  .three-up .ps-feature-card h3 { font-size: 24px; }
-  .three-up .ps-feature-card p { font-size: 16px; line-height: 1.55; }
-  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 48px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-2xl); }
-  .stat-row .ps-stat-value { font-size: 48px; }
-  .pitch-band { background: var(--ps-ink); border-radius: var(--ps-radius-2xl); padding: 80px 64px; text-align: center; position: relative; overflow: hidden; margin-top: 48px; color: var(--ps-paper); }
-  .pitch-band .ps-glow { opacity: 0.7; }
-  .pitch-band p { font-family: var(--ps-font-serif); font-style: italic; font-size: 40px; line-height: 1.2; color: var(--ps-paper); max-width: 900px; margin: 24px auto 0; position: relative; }
-  .pitch-band .pill-row { justify-content: center; margin-top: 32px; position: relative; }
-  footer.page-footer { padding: 48px 32px; border-top: 1px solid var(--ps-line); display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; font-size: 13px; color: var(--ps-muted); }
-  footer.page-footer img { height: 22px; }
-  /* Hero browser mock, sized down for web context */
-  .hero-mock { width: 100%; }
-  .hero-mock .ps-browser-bar { height: 32px; }
+  /* Page layout for this template. Components come from claimlayer.css. */
+  .spec-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 24px; background: var(--ps-bg-page); color: var(--ps-on-ink-soft); font-family: var(--ps-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .spec-bar a { color: #ffffff; }
 
-  /* Image-feature row: image left, copy right */
-  .image-feature { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 40px; }
-  .image-feature.reverse { grid-template-columns: 1fr 1fr; }
-  .image-feature.reverse > .image-feature-media { order: 2; }
+  .mk-head { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--ps-paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ps-line); }
+  .mk-head-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 70px; }
+  .mk-nav { display: flex; align-items: center; gap: 28px; font-size: 14.5px; color: var(--ps-ink-soft); }
+  .mk-nav a:hover { color: var(--ps-ink); }
+  .mk-nav a[aria-current="page"] { color: var(--ps-ink); font-weight: 500; }
+  .mk-demo { height: 38px; padding: 0 15px; font-size: 14.5px; }
 
-  /* Compose: product image + overlapping credential mockup */
-  .compose-stage { padding: 56px 40px; display: flex; align-items: center; justify-content: center; background: var(--ps-paper-warm); border-radius: var(--ps-radius-2xl); margin-top: 40px; min-height: 540px; }
-  .compose-stage .compose-product { width: 420px; flex-shrink: 0; }
-  .compose-stage .compose-cred { width: 380px; flex-shrink: 0; margin-left: -140px; margin-top: 60px; box-shadow: 0 30px 60px -25px rgba(26, 37, 53, 0.28); position: relative; z-index: 2; }
+  /* Hero: faint ruled lines behind, as on claimlayer.io */
+  .mk-hero { position: relative; overflow: hidden; padding: 88px 0 112px; }
+  .mk-hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 620px; background: repeating-linear-gradient(to bottom, transparent 0 39px, rgba(11, 18, 32, 0.045) 39px 40px); -webkit-mask-image: linear-gradient(to bottom, black, transparent); mask-image: linear-gradient(to bottom, black, transparent); pointer-events: none; }
+  .mk-hero .ps-container { position: relative; }
+  .mk-hero h1 { margin-top: 24px; max-width: 13.5em; font-size: clamp(44px, 6.9vw, 100px); text-wrap: wrap; }
+  .mk-hero-row { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: end; margin-top: 36px; }
+  .mk-ctas { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
-  @media (max-width: 880px) {
-    .image-feature { grid-template-columns: 1fr; gap: 32px; }
-    .image-feature.reverse > .image-feature-media { order: 0; }
-    .compose-stage { flex-direction: column; padding: 24px; gap: 16px; min-height: auto; }
-    .compose-stage .compose-product { width: 100%; max-width: 360px; }
-    .compose-stage .compose-cred { width: 100%; max-width: 380px; margin: 0; }
+  .mk-stage { position: relative; margin-top: 64px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; align-items: center; }
+  .mk-stage-img { border-radius: var(--ps-radius-lg); overflow: hidden; border: 1px solid var(--ps-line); aspect-ratio: 16 / 10; }
+  .mk-stage-img img { width: 100%; height: 100%; object-fit: cover; }
+  .mk-stage-card { margin-left: -64px; position: relative; display: flex; flex-direction: column; gap: 14px; }
+  .mk-chip { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 5px 10px; background: var(--ps-blue); color: #ffffff; border-radius: var(--ps-radius-sm); font-size: 13px; font-weight: 500; }
+  .mk-chip .ps-icon { --ps-icon-size: 13px; color: #ffffff; }
+
+  .mk-head-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; margin-bottom: 48px; }
+  .mk-head-2 .ps-web-body { font-size: 17px; }
+
+  .mk-layer { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 56px; }
+  .mk-sources { background: var(--ps-card); border: 1px solid var(--ps-warm-line); border-radius: var(--ps-radius-md); padding: 24px; box-shadow: var(--ps-shadow-card); }
+  .mk-sources h3 { font-family: var(--ps-font-heading); font-size: 26px; font-weight: 600; letter-spacing: var(--ps-tracking-heading); margin: 6px 0 6px; }
+  .mk-sources > p { font-size: 15px; color: var(--ps-ink-soft); margin-bottom: 18px; }
+  .ps-evidence-sub .ps-icon { color: var(--ps-muted); }
+  .mk-sources-foot { margin-top: 14px; font-size: 13px; color: var(--ps-muted); }
+  .mk-layer > * { min-width: 0; }
+  .mk-people { display: flex; flex-direction: column; gap: 10px; }
+  .mk-person { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ps-warm-line); font-size: 14.5px; }
+  .mk-person span:last-child { color: var(--ps-muted); text-align: right; }
+
+  /* Dark section panel */
+  .mk-panel { margin-top: 48px; display: grid; grid-template-columns: 1.3fr 1fr; border: var(--ps-border-on-ink); border-radius: var(--ps-radius-md); background: var(--ps-ink-panel); overflow: hidden; }
+  .mk-panel-main { padding: 28px; border-right: var(--ps-border-on-ink); display: flex; flex-direction: column; gap: 18px; }
+  .mk-panel-side { padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; }
+  .mk-panel .ps-label-mono { color: var(--ps-on-ink-soft); }
+  .mk-panel h3 { font-family: var(--ps-font-heading); font-size: 24px; font-weight: 600; letter-spacing: var(--ps-tracking-heading); color: #ffffff; }
+  .mk-panel p { color: var(--ps-on-ink-soft); font-size: 15px; line-height: 1.55; }
+  .mk-quote { font-family: var(--ps-font-claim); font-size: 26px; line-height: 1.3; color: #ffffff; }
+  .mk-timeline { list-style: none; display: flex; flex-direction: column; }
+  .mk-timeline li { display: grid; grid-template-columns: 14px 96px 1fr; gap: 10px; align-items: baseline; padding: 10px 0; border-top: var(--ps-border-on-ink); font-size: 14px; color: var(--ps-on-ink-strong); }
+  .mk-timeline .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ps-over-fg-ink); transform: translateY(-1px); }
+  .mk-timeline .dot.need { background: var(--ps-need-fg-ink); }
+  .mk-timeline .dot.inc { background: var(--ps-inc-fg-ink); }
+  .mk-timeline .when { font-family: var(--ps-font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ps-on-ink-soft); }
+  .mk-moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+  .mk-move { border-top: var(--ps-border-on-ink); padding-top: 24px; }
+  .mk-move:first-child { border-top-color: var(--ps-teal); }
+  .mk-move .ps-icon { color: var(--ps-teal); }
+  .mk-move h4 { font-family: var(--ps-font-heading); font-size: 21px; font-weight: 600; letter-spacing: var(--ps-tracking-heading); color: #ffffff; margin: 14px 0 8px; }
+  .mk-move p { color: var(--ps-on-ink-soft); font-size: 15px; line-height: 1.55; }
+
+  .mk-risks { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 36px; }
+  .mk-risk-list { display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: var(--ps-ink-soft); }
+  .mk-risk-list div { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: center; }
+  .mk-risk-list .ps-risk { justify-self: start; }
+  .mk-note { display: flex; gap: 14px; align-items: center; padding: 16px 18px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-md); font-size: 14.5px; color: var(--ps-ink-soft); }
+  .mk-note .ps-icon { color: var(--ps-blue); flex-shrink: 0; }
+
+  .mk-stats-label { display: block; padding-top: 28px; border-top: 1px solid var(--ps-line); }
+  .mk-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 20px; }
+  .mk-stat-figure { display: block; font-family: var(--ps-font-heading); font-size: clamp(44px, 4.6vw, 64px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--ps-ink); }
+  .mk-stat p { font-size: 15px; line-height: 1.55; color: var(--ps-ink-soft); margin-top: 14px; }
+  .mk-source { display: inline-block; margin-top: 14px; padding: 3px 8px; border: var(--ps-border); border-radius: var(--ps-radius-xs); background: var(--ps-card); font-family: var(--ps-font-mono); font-size: 11.5px; color: var(--ps-ink-soft); }
+
+  .mk-faq { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; align-items: start; }
+  .mk-faq details { border-bottom: 1px solid var(--ps-line); }
+  .mk-faq details:first-child { border-top: 1px solid var(--ps-line); }
+  .mk-faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 0; cursor: pointer; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  .mk-faq summary::-webkit-details-marker { display: none; }
+  .mk-faq summary .ps-icon { color: var(--ps-muted); transition: transform var(--ps-dur-base) ease; flex-shrink: 0; }
+  .mk-faq details[open] summary .ps-icon { transform: rotate(45deg); color: var(--ps-ink); }
+  .mk-faq details p { padding: 0 48px 24px 0; font-size: 16px; line-height: 1.6; color: var(--ps-ink-soft); }
+
+  .mk-close h2 { font-size: clamp(46px, 7vw, 96px); line-height: 0.98; max-width: 8em; }
+  .mk-close .ps-web-lead { margin-top: 28px; }
+  .mk-close-row { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; margin-top: 40px; }
+  .mk-checks { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--ps-on-ink-soft); }
+  .mk-checks li { display: flex; align-items: center; gap: 10px; }
+  .mk-checks .ps-icon { --ps-icon-size: 14px; color: var(--ps-teal); }
+
+  .mk-foot { padding: 28px 0 40px; }
+  .mk-foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; color: var(--ps-muted); }
+  .mk-foot nav { display: flex; gap: 20px; }
+
+  @media (max-width: 900px) {
+    .mk-nav .hide-md { display: none; }
+    .mk-hero-row, .mk-head-2, .mk-layer, .mk-risks, .mk-faq { grid-template-columns: 1fr; gap: 28px; }
+    .mk-stage { grid-template-columns: 1fr; }
+    .mk-stage-card { margin: -48px 16px 0; }
+    .mk-panel { grid-template-columns: 1fr; }
+    .mk-panel-main { border-right: 0; border-bottom: var(--ps-border-on-ink); }
+    .mk-moves, .mk-stats { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 600px) {
+    .spec-bar .spec-name { display: none; }
+    .ps-evidence-row { grid-template-columns: 36px 1fr; }
+    .ps-evidence-date { grid-column: 2; margin-top: -6px; }
+    .ps-lockup-by { display: none; }
+    .mk-nav { gap: 16px; }
+    .mk-nav .hide-sm { display: none; }
+    .mk-hero { padding: 40px 0 64px; }
+    .mk-ctas { flex-direction: column; align-items: stretch; }
+    .mk-stage { margin-top: 40px; }
+    .mk-stage-card { margin: -32px 8px 0; }
+    .mk-panel-main, .mk-panel-side { padding: 20px; }
+    .mk-timeline li { grid-template-columns: 14px 1fr; }
+    .mk-timeline li .what { grid-column: 2; }
+    .mk-quote { font-size: 22px; }
+    .mk-faq summary { font-size: 16.5px; padding: 18px 0; }
+    .mk-faq details p { padding-right: 0; }
   }
 </style>
 </head>
 <body>
-<nav class="nav">
-  <div class="nav-inner">
-    <div class="ps-flex ps-items-center ps-gap-12">
-      <img src="../assets/pocketseed-logo.png" alt="PocketSeed" style="height: 24px;" />
-    </div>
-    <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#why">Why us</a>
-      <a href="#pricing">Pricing</a>
-      <a class="ps-btn ps-btn-primary" href="#">Get a demo</a>
-    </div>
-  </div>
-</nav>
+<div class="spec-bar"><span>10 · Template<span class="spec-name"> · Marketing page</span></span><a href="../index.html">← Design system</a></div>
 
-<section class="hero">
-  <div>
-    <span class="ps-eyebrow" style="font-size: 13px;">Trust layer · v1</span>
-    <h1 class="ps-web-display" style="margin-top: 16px;">
-      Make every<br/>
-      <span class="ps-serif" style="font-weight: 400; color: var(--ps-accent);">sustainability</span> claim verifiable.
-    </h1>
-    <p class="ps-web-lead" style="margin-top: 24px; max-width: 540px;">
-      Tamper-proof credentials, verifiable product pages, and evidence-backed campaigns. One platform for the brands that take their claims seriously.
-    </p>
-    <div class="hero-cta">
-      <a class="ps-btn ps-btn-cta ps-btn-primary" href="#">Get a demo</a>
-      <a class="ps-btn ps-btn-cta ps-btn-ghost" href="#">See it in action →</a>
+<div class="ps-site">
+  <header class="mk-head">
+    <div class="ps-container mk-head-in">
+      <a class="ps-lockup" href="#">
+        <img src="../assets/claimlayer-fullmark.svg" alt="Claimlayer" />
+        <span class="ps-lockup-by">by PocketSeed</span>
+      </a>
+      <nav class="mk-nav" aria-label="Main">
+        <a href="#" aria-current="page" class="hide-md">Home</a>
+        <a href="#" class="hide-md">Consultancies</a>
+        <a href="#" class="hide-md">Research</a>
+        <a href="#" class="hide-sm">Log in</a>
+        <a class="ps-btn ps-btn-primary mk-demo" href="#close">Get a demo</a>
+      </nav>
     </div>
-    <div class="pill-row">
-      <span class="ps-pill ps-pill-sm"><span class="ps-dot-mini" style="background: var(--ps-green);"></span>W3C Verifiable Credentials</span>
-      <span class="ps-pill ps-pill-sm">DPP-ready</span>
-      <span class="ps-pill ps-pill-sm">No-code embeds</span>
-    </div>
-  </div>
-  <div class="hero-mock">
-    <div class="ps-browser">
-      <div class="ps-browser-bar">
-        <span class="ps-light" style="background: #e8a8a8;"></span>
-        <span class="ps-light" style="background: #e8d68a;"></span>
-        <span class="ps-light" style="background: #a8d6a0;"></span>
-        <span class="ps-url">pocketseed.io/c/cf-2026-acme</span>
-      </div>
-      <div style="padding: 24px; display: flex; flex-direction: column; gap: 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="ps-mono" style="font-size: 12px; color: var(--ps-muted);">CREDENTIAL · CF-2026-ACME</span>
-          <span class="ps-pill ps-pill-accent ps-pill-xs"><span class="ps-dot-mini"></span>Verified</span>
-        </div>
-        <div style="font-size: 22px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em;">2026 Carbon Footprint</div>
-        <p style="font-size: 14px; color: var(--ps-ink-soft); line-height: 1.5; margin: 0;">
-          Acme's verified 2026 carbon footprint. Total emissions of <strong style="color: var(--ps-ink); font-weight: 600;">37,453 tCO₂e</strong> across Scope 1, 2 and 3, with reduction initiatives in logistics and tier-2 supplier energy.
-        </p>
-        <hr class="ps-rule" />
-        <div style="display: flex; justify-content: space-between; font-size: 13px;">
-          <div>
-            <div style="color: var(--ps-muted); margin-bottom: 4px;">Signed by</div>
-            <div style="font-weight: 600;">2 parties</div>
-          </div>
-          <div>
-            <div style="color: var(--ps-muted); margin-bottom: 4px;">Evidence</div>
-            <div style="font-weight: 600;">14 documents</div>
-          </div>
-          <div>
-            <div style="color: var(--ps-muted); margin-bottom: 4px;">Issued</div>
-            <div style="font-weight: 600;">Mar 12 · 2026</div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="mk-hero">
+      <div class="ps-container">
+        <span class="ps-eyebrow">Infrastructure for claims compliance</span>
+        <h1 class="ps-web-display">Stay on top of every <span class="ps-hl">claim</span> your brand makes.</h1>
+        <div class="mk-hero-row">
+          <p class="ps-web-lead">Claimlayer runs across your organisation, linking every claim to the products, evidence and people behind it. See what the evidence supports, close the gaps before anyone else finds them, and keep watching after launch.</p>
+          <div class="mk-ctas">
+            <a class="ps-btn ps-btn-cta ps-btn-primary" href="#close">Try it on one product <i class="ps-icon" data-lucide="arrow-right"></i></a>
+            <a class="ps-btn ps-btn-cta ps-btn-ghost" href="#layers">See how a claim is built</a>
           </div>
         </div>
-        <div class="ps-ask-bar">Ask a question about this credential…</div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section id="features" style="padding-top: 48px;">
-  <span class="ps-eyebrow" style="font-size: 13px;">Three features, one story</span>
-  <h2 class="ps-web-title" style="margin-top: 12px; max-width: 800px;">
-    Back claims with evidence. Connect with customers. Activate impact you can prove.
-  </h2>
-  <div class="three-up">
-    <div class="ps-feature-card">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <i class="ps-icon ps-icon-xl" data-lucide="shield-check"></i>
-        <span class="ps-pill ps-pill-sm">Build trust</span>
-      </div>
-      <h3>Credentials</h3>
-      <p>Tamper-proof, digitally signed packages that back claims with evidence. Share privately or publicly.</p>
-    </div>
-    <div class="ps-feature-card ps-accent-blue">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <i class="ps-icon ps-icon-xl" data-lucide="package"></i>
-        <span class="ps-pill ps-pill-sm">Show the work</span>
-      </div>
-      <h3>Products</h3>
-      <p>Verifiable product pages for every SKU, backed by evidence and insight. Interactive, DPP-ready.</p>
-    </div>
-    <div class="ps-feature-card ps-accent-green">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <i class="ps-icon ps-icon-xl" data-lucide="sprout"></i>
-        <span class="ps-pill ps-pill-sm">Activate impact</span>
-      </div>
-      <h3>Campaigns</h3>
-      <p>Real-world impact attributed to real customer interactions. Every purchase = 1 tree planted.</p>
-    </div>
-  </div>
-</section>
-
-<section id="show-the-work" style="padding-top: 48px;">
-  <span class="ps-eyebrow" style="font-size: 13px;">Show the work</span>
-  <h2 class="ps-web-title" style="margin-top: 12px; max-width: 800px;">
-    Every claim, traceable to its <span class="ps-serif" style="color: var(--ps-accent);">source.</span>
-  </h2>
-  <div class="image-feature">
-    <div class="image-feature-media">
-      <div class="ps-image-stack">
-        <div class="ps-image-frame ps-image-square">
-          <img src="../assets/images/hydrosyrum.png" alt="Aqua Hydration Body Serum on a windowsill" />
-        </div>
-        <div class="ps-image-overlay">
-          <span class="ps-pin" style="top: 18%; left: 50%;">Bamboo dropper</span>
-          <span class="ps-pin" style="top: 56%; left: 56%;">Recycled glass</span>
-          <span class="ps-pin ps-pin-ink" style="bottom: 18px; right: 18px;">3 verified credentials</span>
-        </div>
-      </div>
-    </div>
-    <div>
-      <p class="ps-web-lead" style="margin-bottom: 16px;">
-        Surface ingredients, evidence, and supplier provenance on a single product page. Customers see what they're buying. So do retailers, regulators, and partners.
-      </p>
-      <ul class="ps-bullets" style="margin-top: 16px;">
-        <li>Annotate parts of the product with verifiable claims</li>
-        <li>Link each claim to the credential that backs it up</li>
-        <li>Embed via QR on pack, widget on the PDP, or shareable link</li>
-        <li>The same source of truth for marketing, retail, and support</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="in-one-move" style="padding-top: 48px;">
-  <span class="ps-eyebrow" style="font-size: 13px;">In one move</span>
-  <h2 class="ps-web-title" style="margin-top: 12px; max-width: 800px;">
-    Real products, real <span class="ps-serif" style="color: var(--ps-accent);">credentials.</span>
-  </h2>
-  <p class="ps-web-lead" style="margin-top: 16px; max-width: 720px;">
-    Drop a verifiable credential next to a product photo, on a website, in a deck, in a leave-behind. Customers see the product and the proof in one move.
-  </p>
-
-  <div class="compose-stage">
-    <div class="ps-image-frame ps-image-square compose-product">
-      <img src="../assets/images/Hydrationsyrum.png" alt="Aqua Hydration Body Serum" />
-    </div>
-    <div class="ps-browser compose-cred">
-      <div class="ps-browser-bar">
-        <span class="ps-light" style="background: #e8a8a8;"></span>
-        <span class="ps-light" style="background: #e8d68a;"></span>
-        <span class="ps-light" style="background: #a8d6a0;"></span>
-        <span class="ps-url">pocketseed.io/p/aqua-serum</span>
-      </div>
-      <div style="padding: 22px 24px; display: flex; flex-direction: column; gap: 12px;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="ps-mono" style="font-size: 11px; color: var(--ps-muted);">PRODUCT · AQUA-50ML</span>
-          <span class="ps-pill ps-pill-accent ps-pill-sm"><span class="ps-dot-mini"></span>Verified</span>
-        </div>
-        <div style="font-size: 20px; font-weight: 600; line-height: 1.15; letter-spacing: -0.015em;">Aqua Hydration Body Serum</div>
-        <p style="font-size: 13px; line-height: 1.5; color: var(--ps-ink-soft); margin: 0;">
-          A weightless body serum with <strong style="color: var(--ps-ink); font-weight: 600;">hyaluronic acid and Scottish sea kelp</strong>. Vegan, cruelty-free, dermatologist-tested. Recycled glass, bamboo dropper.
-        </p>
-        <div style="display: flex; flex-wrap: wrap; gap: 5px;">
-          <span class="ps-pill ps-pill-xs">Vegan</span>
-          <span class="ps-pill ps-pill-xs">Cruelty-free</span>
-          <span class="ps-pill ps-pill-xs">Recycled glass</span>
-          <span class="ps-pill ps-pill-xs">Made in UK</span>
-        </div>
-        <hr class="ps-rule" />
-        <div style="display: flex; justify-content: space-between; font-size: 12px;">
-          <div>
-            <div style="color: var(--ps-muted); margin-bottom: 2px;">Credentials</div>
-            <div style="font-weight: 600;">4 linked</div>
-          </div>
-          <div>
-            <div style="color: var(--ps-muted); margin-bottom: 2px;">Evidence</div>
-            <div style="font-weight: 600;">9 docs</div>
-          </div>
-          <div>
-            <div style="color: var(--ps-muted); margin-bottom: 2px;">Updated</div>
-            <div style="font-weight: 600;">Apr 18 · 2026</div>
+        <div class="mk-stage">
+          <div class="mk-stage-img"><img src="../assets/images/hydrosyrum.png" alt="Aqua Serum bottle on a wooden table" /></div>
+          <div class="mk-stage-card">
+            <span class="mk-chip"><i class="ps-icon" data-lucide="file-text"></i>48-hour hydration study</span>
+            <article class="ps-claim-card ps-card-float" style="box-shadow: var(--ps-shadow-card);">
+              <span class="ps-eyebrow ps-eyebrow-plain">Aqua Serum · Website</span>
+              <p class="ps-claim ps-claim-card-text" style="font-size: 24px;">Hydrates for 48 hours.</p>
+              <div class="ps-claim-card-meta"><span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span>Signed off by Legal · 24 Feb 2026</div>
+            </article>
           </div>
         </div>
-        <div class="ps-ask-bar" style="font-size: 12px;">Where was the kelp sourced?</div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section id="why" style="padding-top: 48px;">
-  <span class="ps-eyebrow" style="font-size: 13px;">Why us</span>
-  <h2 class="ps-web-title" style="margin-top: 12px; max-width: 900px;">
-    The only platform that ties marketing claims to <span class="ps-serif" style="color: var(--ps-accent);">tamper-proof evidence</span> recipients can engage with.
-  </h2>
-  <div class="stat-row" style="margin-top: 40px;">
-    <div class="ps-stat">
-      <span class="ps-stat-label">Standard</span>
-      <span class="ps-stat-value">W3C</span>
-    </div>
-    <div class="ps-stat">
-      <span class="ps-stat-label">Tokens minted</span>
-      <span class="ps-stat-value">1,000</span>
-    </div>
-    <div class="ps-stat">
-      <span class="ps-stat-label">Conversion lift</span>
-      <span class="ps-stat-value ps-text-accent">+18%</span>
-    </div>
-    <div class="ps-stat">
-      <span class="ps-stat-label">Evidence files</span>
-      <span class="ps-stat-value ps-text-green">14</span>
-    </div>
-  </div>
-</section>
+    <!-- Outcomes legend -->
+    <section class="ps-section" id="layers" style="border-top: 1px solid var(--ps-line);">
+      <div class="ps-container">
+        <div class="mk-head-2">
+          <h2 class="ps-web-title">Four outcomes, always with the reason.</h2>
+          <p class="ps-web-body">NEVA, the Claim Readiness Framework behind Claimlayer, reads each claim in parts and weighs the evidence behind every part. Each part gets one outcome, and the reasoning is written down.</p>
+        </div>
+        <div class="ps-legend">
+          <div class="ps-legend-item">
+            <span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span>
+            <p>The evidence supports the words. If it supports more, you'll see that too.</p>
+          </div>
+          <div class="ps-legend-item">
+            <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span>
+            <p>The words go further than the evidence. You get safer wording.</p>
+          </div>
+          <div class="ps-legend-item">
+            <span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>Needs evidence</span>
+            <p>Nothing on file supports this part yet.</p>
+          </div>
+          <div class="ps-legend-item">
+            <span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>Inconclusive</span>
+            <p>There's evidence, but it doesn't settle it: out of date, partial or for another product.</p>
+          </div>
+        </div>
+        <div class="mk-risks">
+          <div class="mk-risk-list">
+            <div><span class="ps-risk">Misleading</span><span>A customer could reasonably take it the wrong way.</span></div>
+            <div><span class="ps-risk">Legal risk</span><span>It could breach the rules in a market where it's said.</span></div>
+          </div>
+          <div class="mk-note"><i class="ps-icon ps-icon-lg" data-lucide="landmark"></i><span>Being developed with BSI into the first international framework for responsible corporate communication.</span></div>
+        </div>
+      </div>
+    </section>
 
-<section id="pricing">
-  <div class="pitch-band ps-bg-ink">
-    <div class="ps-glow"></div>
-    <span class="ps-eyebrow" style="font-size: 14px; position: relative;">In one breath</span>
-    <p>
-      We make every claim a brand makes <span style="color: var(--ps-accent);">verifiable</span>, every campaign <span style="color: var(--ps-accent);">evidenced</span>, and every product <span style="color: var(--ps-accent);">interactive.</span>
-    </p>
-    <div class="pill-row">
-      <span class="ps-pill"><i class="ps-icon" data-lucide="shield-check"></i>Tamper-proof</span>
-      <span class="ps-pill"><i class="ps-icon" data-lucide="sparkles"></i>AI-interactive</span>
-      <span class="ps-pill"><i class="ps-icon" data-lucide="qr-code"></i>DPP-ready</span>
-      <span class="ps-pill"><i class="ps-icon" data-lucide="puzzle"></i>Plug-and-play</span>
-    </div>
-  </div>
-</section>
+    <!-- The one warm band -->
+    <section class="ps-section ps-bg-warm">
+      <div class="ps-container">
+        <h2 class="ps-web-title" style="max-width: 12em;">One layer across the whole organisation.</h2>
+        <p class="ps-web-body" style="margin-top: 20px; max-width: 760px; font-size: 17px;">A claim passes through a lot of hands: marketing, legal, sustainability, product and leadership, plus the agencies, suppliers and labs outside. Claimlayer runs between all of them, so everyone works from the same wording, the same evidence and the same sign-off.</p>
+        <div class="mk-layer">
+          <div class="mk-people">
+            <article class="ps-claim-card">
+              <span class="ps-eyebrow">Claimlayer</span>
+              <p class="ps-claim ps-claim-card-text">Our bottle is made from 100% recycled glass.</p>
+              <div class="ps-claim-card-meta"><span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span>1 of 9 people on this claim</div>
+              <div class="ps-claim-card-foot"><span class="ps-label-mono">12 Feb · Agency</span>Drafted the claim</div>
+            </article>
+            <div>
+              <div class="mk-person"><span>Marketing</span><span>Wording approved</span></div>
+              <div class="mk-person"><span>Sustainability</span><span>Evidence attached</span></div>
+              <div class="mk-person"><span>Legal</span><span>Signed off · 24 Feb</span></div>
+            </div>
+          </div>
+          <div class="mk-sources">
+            <span class="ps-label-mono">Layer 1 of 5</span>
+            <h3>Sources</h3>
+            <p>Where the evidence comes from: suppliers, labs, certifiers and your own team. Who issued what, and when.</p>
+            <div class="ps-evidence-list">
+              <div class="ps-evidence-row">
+                <span class="ps-evidence-icon"><i class="ps-icon" data-lucide="factory"></i></span>
+                <div><div class="ps-evidence-title">Glass supplier</div><div class="ps-evidence-sub"><i class="ps-icon ps-icon-sm" data-lucide="file"></i>Supplier declaration</div></div>
+                <span class="ps-evidence-date">Signed 15 Apr 2026</span>
+              </div>
+              <div class="ps-evidence-row">
+                <span class="ps-evidence-icon"><i class="ps-icon" data-lucide="flask-conical"></i></span>
+                <div><div class="ps-evidence-title">Independent lab</div><div class="ps-evidence-sub"><i class="ps-icon ps-icon-sm" data-lucide="file"></i>PCR content test</div></div>
+                <span class="ps-evidence-date">Accredited · Mar 2026</span>
+              </div>
+              <div class="ps-evidence-row">
+                <span class="ps-evidence-icon"><i class="ps-icon" data-lucide="circle-check"></i></span>
+                <div><div class="ps-evidence-title">Recycled content certifier</div><div class="ps-evidence-sub"><i class="ps-icon ps-icon-sm" data-lucide="file"></i>Scope certificate</div></div>
+                <span class="ps-evidence-date">Valid to Mar 2027</span>
+              </div>
+              <div class="ps-evidence-row">
+                <span class="ps-evidence-icon ps-evidence-icon-solid"><i class="ps-icon" data-lucide="users"></i></span>
+                <div><div class="ps-evidence-title">Your product team</div><div class="ps-evidence-sub"><i class="ps-icon ps-icon-sm" data-lucide="file"></i>Bottle spec sheet</div></div>
+                <span class="ps-evidence-date">v3 · kept up to date</span>
+              </div>
+            </div>
+            <p class="mk-sources-foot">4 sources for one claim</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<footer class="page-footer">
-  <div class="ps-flex ps-items-center ps-gap-12">
-    <img src="../assets/pocketseed-logo.png" alt="PocketSeed" />
-    <span>© 2026 PocketSeed</span>
-  </div>
-  <span class="ps-mono">hello@pocketseed.io</span>
-</footer>
-<script src="https://unpkg.com/lucide@latest"></script>
-<script>lucide.createIcons();</script>
+    <!-- Dark section -->
+    <section class="ps-section ps-bg-ink">
+      <div class="ps-container">
+        <h2 class="ps-web-title">See the whole claim landscape.</h2>
+        <p class="ps-web-lead" style="margin-top: 20px; max-width: 760px;">Claimlayer keeps a live map of every claim and everything it stands on. When the copy, the evidence or the rules move, you see what each change touches, who owns it and what's coming next.</p>
+        <div class="mk-panel">
+          <div class="mk-panel-main">
+            <span class="ps-label-mono">Corrowen · Example workspace · Today</span>
+            <h3>Product page edited</h3>
+            <p class="mk-quote">“Shell made from 100% recycled polyester.”</p>
+            <p>The Field Jacket page now says “100% recycled polyester”. The GRS certificate covers 64%.</p>
+            <div class="ps-flex ps-flex-wrap ps-gap-8"><span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span><span class="ps-risk">Misleading</span></div>
+            <p style="font-size: 14px;">1 claim · 2 channels · 1 product · 2 markets. Owner: Marketing. Safer wording suggested.</p>
+          </div>
+          <div class="mk-panel-side">
+            <span class="ps-label-mono">Coming up</span>
+            <ul class="mk-timeline">
+              <li><span class="dot"></span><span class="when">Today</span><span class="what">Product page edited</span></li>
+              <li><span class="dot need"></span><span class="when">Today</span><span class="what">Information request from a regulator</span></li>
+              <li><span class="dot need"></span><span class="when">3 Dec 2026</span><span class="what">GOTS scope certificate expires</span></li>
+              <li><span class="dot inc"></span><span class="when">1 Jan 2027</span><span class="what">2027 catalogue replaces the 2026 PDF</span></li>
+              <li><span class="dot"></span><span class="when">1 Jul 2027</span><span class="what">New EU textile product rules expected</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mk-moves">
+          <div class="mk-move"><i class="ps-icon ps-icon-lg" data-lucide="file-text"></i><h4>The copy moves</h4><p>Someone edits a product page or a listing. You see what changed and whether the evidence still covers it.</p></div>
+          <div class="mk-move"><i class="ps-icon ps-icon-lg" data-lucide="layers"></i><h4>The evidence moves</h4><p>A certificate is about to expire, or a newer report replaces an old one.</p></div>
+          <div class="mk-move"><i class="ps-icon ps-icon-lg" data-lucide="globe"></i><h4>The rules move</h4><p>A new regulation lands, linked to the claims it affects.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="ps-section">
+      <div class="ps-container">
+        <h2 class="ps-web-title" style="max-width: 13em; margin-bottom: 64px;">Less risk. Less back and forth. More you can say.</h2>
+        <span class="ps-eyebrow ps-eyebrow-plain mk-stats-label">The bar is rising</span>
+        <div class="mk-stats">
+          <div class="mk-stat"><span class="mk-stat-figure">57%</span><p>of the 247 businesses the ACCC reviewed made concerning environmental claims.</p><span class="mk-source">ACCC, March 2023</span></div>
+          <div class="mk-stat"><span class="mk-stat-figure">Sep 2026</span><p>The EU's tighter rules on environmental and generic claims started to apply.</p><span class="mk-source">Directive (EU) 2024/825</span></div>
+          <div class="mk-stat"><span class="mk-stat-figure">10%</span><p>of global turnover: the most the UK CMA can now fine a business for breaking consumer law.</p><span class="mk-source">DMCC Act 2024, in force April 2025</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="ps-section" style="border-top: 1px solid var(--ps-line);">
+      <div class="ps-container mk-faq">
+        <h2 class="ps-web-title">Questions</h2>
+        <div>
+          <details open>
+            <summary>Who makes the final call? <i class="ps-icon ps-icon-lg" data-lucide="plus"></i></summary>
+            <p>Your team does. Claimlayer shows the outcome and the reasoning for each part of a claim; a named person signs off the wording, and the record keeps who and when.</p>
+          </details>
+          <details>
+            <summary>What kinds of claims does it cover? <i class="ps-icon ps-icon-lg" data-lucide="plus"></i></summary>
+            <p>Environmental, product performance, ingredient and sourcing claims, wherever they're said: packaging, product pages, listings, ads and reports.</p>
+          </details>
+          <details>
+            <summary>Is our evidence private? <i class="ps-icon ps-icon-lg" data-lucide="plus"></i></summary>
+            <p>Yes. You choose what's public. Everything else stays in your workspace, and a response pack shares only what you put in it.</p>
+          </details>
+          <details>
+            <summary>How do we start? <i class="ps-icon ps-icon-lg" data-lucide="plus"></i></summary>
+            <p>Send us one product and the files behind it. You'll see what you say today, what the evidence supports and what needs attention.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="ps-section ps-bg-ink mk-close" id="close">
+      <div class="ps-container">
+        <h2 class="ps-web-display">Try it on one real product.</h2>
+        <p class="ps-web-lead">Send us one product and the files behind it. You'll see what you say today, what the evidence supports, what needs attention and what more you could say.</p>
+        <div class="mk-close-row">
+          <a class="ps-btn ps-btn-cta ps-btn-primary ps-btn-lg" href="#">Try it on one product <i class="ps-icon" data-lucide="arrow-right"></i></a>
+          <ul class="mk-checks">
+            <li><i class="ps-icon" data-lucide="check"></i>One product and the files behind it</li>
+            <li><i class="ps-icon" data-lucide="check"></i>Every claim checked against rules and evidence</li>
+            <li><i class="ps-icon" data-lucide="check"></i>Your evidence stays private</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mk-foot">
+    <div class="ps-container mk-foot-in">
+      <a class="ps-lockup" href="#" style="--ps-lockup-h: 20px;"><img src="../assets/claimlayer-fullmark.svg" alt="Claimlayer" /><span class="ps-lockup-by">by PocketSeed</span></a>
+      <nav aria-label="Footer"><a href="#">Privacy</a><a href="#">Blog</a><span>© 2026 PocketSeed</span></nav>
+    </div>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>if (window.lucide) lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });</script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+/* Claimlayer Design System (by PocketSeed), All-in-one entry · v2
+ *
+ * One link tag. Everything in.
+ *   <link rel="stylesheet" href="css/claimlayer.css">
+ *
+ * To load only what you need, import the parts directly instead.
+ * shadcn-bridge.css is NOT included: it is for Tailwind v4 + shadcn/ui
+ * projects only (see the README).
+ */
+
+@import url('./tokens.css');
+@import url('./base.css');
+@import url('./type.css');
+@import url('./components.css');
+@import url('./webapp.css');
+@import url('./claims.css');

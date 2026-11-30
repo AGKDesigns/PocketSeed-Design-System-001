@@ -3,210 +3,277 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Colors · PocketSeed Design System</title>
-<link rel="stylesheet" href="../css/pocketseed.css" />
+<title>Colors · Claimlayer Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/claimlayer-favicon.svg" />
+<link rel="stylesheet" href="../css/claimlayer.css" />
 <link rel="stylesheet" href="_specimen.css" />
 <style>
-  .swatch { aspect-ratio: 1.4 / 1; padding: 20px; border-radius: var(--ps-radius-lg); display: flex; flex-direction: column; justify-content: space-between; border: var(--ps-border); position: relative; overflow: hidden; }
-  .swatch .name { font-size: 14px; font-weight: 600; }
-  .swatch .var  { font-family: var(--ps-font-mono); font-size: 12px; opacity: 0.75; }
-  .swatch .hex  { font-family: var(--ps-font-mono); font-size: 13px; opacity: 0.85; }
-  .swatch.light .name, .swatch.light .var, .swatch.light .hex { color: var(--ps-paper); }
-  .palette-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
-  .accent-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-  .accent-demo .accent-card { padding: 24px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-lg); }
-  .accent-demo .accent-bar  { height: 8px; border-radius: var(--ps-radius-pill); background: var(--ps-accent); margin-bottom: 16px; }
-  .accent-demo .accent-pill { display: inline-flex; padding: 6px 12px; border-radius: var(--ps-radius-pill); background: color-mix(in oklch, var(--ps-accent) 12%, transparent); border: 1px solid color-mix(in oklch, var(--ps-accent) 35%, transparent); color: var(--ps-accent); font-size: 13px; font-weight: 500; }
+  /* Swatch: colour block on top, name / token / value underneath, so the
+   * label always sits on white and keeps its contrast. */
+  .palette-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; margin-top: 24px; }
+  .swatch { background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-md); overflow: hidden; display: flex; flex-direction: column; }
+  .swatch .chip { height: 96px; border-bottom: var(--ps-border-soft); }
+  .swatch .meta { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 3px; }
+  .swatch .name { font-size: 14px; font-weight: var(--ps-w-semibold); color: var(--ps-ink); }
+  .swatch .var, .swatch .hex { font-family: var(--ps-font-mono); font-size: 12px; color: var(--ps-muted); }
+  .swatch .use { font-size: 13px; color: var(--ps-ink-soft); line-height: 1.45; margin-top: 4px; }
+
+  /* Warm band demo */
+  .warm-demo { margin-top: 24px; padding: 32px; border-radius: var(--ps-radius-md); }
+  .warm-demo .ps-card { max-width: 420px; padding: 20px 22px; }
+
+  /* Dark surfaces */
+  .dark-demo { margin-top: 24px; padding: 32px; border-radius: var(--ps-radius-md); }
+  .dark-demo .layer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 20px; }
+  .dark-demo .layer { padding: 16px; background: var(--ps-on-ink-fill); border: 1px solid var(--ps-on-ink-line); border-radius: var(--ps-radius-md); }
+  .dark-demo .layer .t { font-size: 14px; font-weight: var(--ps-w-semibold); color: #ffffff; }
+  .dark-demo .layer .v { font-family: var(--ps-font-mono); font-size: 11px; color: var(--ps-on-ink-soft); margin-top: 6px; word-break: break-all; }
+  .panel-swatch { padding: 20px; background: var(--ps-ink-panel); border: 1px solid var(--ps-on-ink-line); border-radius: var(--ps-radius-md); }
+
+  /* Outcomes */
+  .outcome-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 24px; }
+  .outcome-card { background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-md); padding: 18px 18px 8px; }
+  .outcome-card .ps-claim { font-size: 17px; line-height: 1.4; margin: 14px 0 12px; }
+  .tok { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--ps-line-soft); }
+  .tok .c { width: 28px; height: 20px; border-radius: var(--ps-radius-xs); border: 1px solid var(--ps-line); }
+  .tok .n { font-family: var(--ps-font-mono); font-size: 11.5px; color: var(--ps-ink); line-height: 1.35; }
+  .tok .n span { display: block; color: var(--ps-muted); }
+  .outcome-card.ink { background: var(--ps-ink-panel); border-color: var(--ps-on-ink-line); }
+  .outcome-card.ink .tok { border-top-color: var(--ps-on-ink-line); }
+  .outcome-card.ink .tok .c { border-color: var(--ps-on-ink-line); }
+  .outcome-card.ink .tok .n { color: #ffffff; }
+  .outcome-card.ink .tok .n span { color: var(--ps-on-ink-soft); }
+
+  .risk-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .risk-row p { font-size: 14px; color: var(--ps-ink-soft); }
+
+  .accent-demo { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; }
+  .accent-demo .accent-card { padding: 20px 22px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-md); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .accent-demo h3 { font-family: var(--ps-font-heading); font-size: 20px; font-weight: var(--ps-w-semibold); letter-spacing: var(--ps-tracking-heading); }
+  .accent-demo .num { font-family: var(--ps-font-mono); font-size: 13px; color: var(--ps-accent); letter-spacing: 0.06em; }
 </style>
 </head>
 <body>
 <main class="spec-shell">
-  <a class="spec-back" href="../index.html">← Back to system</a>
+  <header class="spec-top">
+    <a class="ps-lockup" href="../index.html"><img src="../assets/claimlayer-fullmark.svg" alt="Claimlayer" /><span class="ps-lockup-by">by PocketSeed</span></a>
+    <a class="spec-back" href="../index.html">← Back to system</a>
+  </header>
   <div class="spec-title">
-    <span class="ps-eyebrow" style="font-size: 12px;">Seed 01 · Primitive</span>
+    <span class="ps-eyebrow">Seed 01 · Primitive</span>
     <h1 class="ps-web-title">Colors</h1>
-    <p class="ps-web-lead" style="max-width: 720px;">PocketSeed lives on warm paper, anchored by deep ink. Brand teal/blue/green do the talking. Use one accent at a time and let the rest stay quiet.</p>
+    <p class="ps-web-lead" style="max-width: 720px;">Near-black ink on a cool off-white. Links and focus are blue. Colour carries meaning, mostly the four claim outcomes, so the rest of the page stays quiet.</p>
   </div>
 
+  <!-- Neutrals -->
   <section class="spec-section">
-    <span class="spec-section-title">Foundation</span>
-    <h2>Ink, paper & line</h2>
-    <p class="spec-desc">Every surface in the system is one of these. <code class="ps-mono">--ps-paper</code> is the canvas, <code class="ps-mono">--ps-ink</code> is the dark counterpart, and the line tones are quiet enough to disappear at a glance.</p>
-    <div class="palette-row" style="margin-top: 24px;">
-      <div class="swatch" style="background: var(--ps-paper);">
-        <span class="name">Paper</span>
-        <span class="var">--ps-paper</span>
-        <span class="hex">#f7f4ec</span>
-      </div>
-      <div class="swatch" style="background: var(--ps-paper-warm);">
-        <span class="name">Paper warm</span>
-        <span class="var">--ps-paper-warm</span>
-        <span class="hex">#efeadd</span>
-      </div>
-      <div class="swatch" style="background: var(--ps-card); border: 1px solid var(--ps-line);">
-        <span class="name">Card</span>
-        <span class="var">--ps-card</span>
-        <span class="hex">#ffffff</span>
-      </div>
-      <div class="swatch light" style="background: var(--ps-ink);">
-        <span class="name">Ink</span>
-        <span class="var">--ps-ink</span>
-        <span class="hex">#1a2535</span>
-      </div>
-      <div class="swatch light" style="background: var(--ps-ink-soft);">
-        <span class="name">Ink soft</span>
-        <span class="var">--ps-ink-soft</span>
-        <span class="hex">#2d3a4d</span>
-      </div>
-      <div class="swatch" style="background: var(--ps-line);">
-        <span class="name">Line</span>
-        <span class="var">--ps-line</span>
-        <span class="hex">#e5e0d3</span>
-      </div>
-      <div class="swatch" style="background: var(--ps-line-soft);">
-        <span class="name">Line soft</span>
-        <span class="var">--ps-line-soft</span>
-        <span class="hex">#efeae0</span>
-      </div>
-      <div class="swatch light" style="background: var(--ps-muted); color: var(--ps-paper);">
-        <span class="name">Muted</span>
-        <span class="var">--ps-muted</span>
-        <span class="hex">#6b7280</span>
+    <span class="spec-section-title">Neutrals</span>
+    <h2>Ink, paper and line</h2>
+    <p class="spec-desc">Every surface and most text is one of these. <code class="ps-mono">--ps-paper</code> is the page, <code class="ps-mono">--ps-card</code> sits on it, and the line tones are quiet enough to disappear at a glance.</p>
+    <div class="palette-row">
+      <div class="swatch"><div class="chip" style="background: var(--ps-ink);"></div><div class="meta"><span class="name">Ink</span><span class="var">--ps-ink</span><span class="hex">#0b1220</span><span class="use">Headings, body text, primary buttons</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-ink-soft);"></div><div class="meta"><span class="name">Ink soft</span><span class="var">--ps-ink-soft</span><span class="hex">#364152</span><span class="use">Secondary text, lead paragraphs</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-muted);"></div><div class="meta"><span class="name">Muted</span><span class="var">--ps-muted</span><span class="hex">#677386</span><span class="use">Captions, meta, placeholder</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-muted-strong);"></div><div class="meta"><span class="name">Muted strong</span><span class="var">--ps-muted-strong</span><span class="hex">#5f6b7d</span><span class="use">Muted text on tinted fills. <code class="ps-mono">.ps-bg-tint</code>, <code class="ps-mono">.ps-bg-warm</code> and <code class="ps-mono">.ps-profile</code> switch to it by themselves.</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-faint);"></div><div class="meta"><span class="name">Faint</span><span class="var">--ps-faint</span><span class="hex">#98a2b3</span><span class="use">Disabled text and decorative rules only. Never text that must be read.</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-line);"></div><div class="meta"><span class="name">Line</span><span class="var">--ps-line</span><span class="hex">#e1e5eb</span><span class="use">Borders and dividers</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-line-soft);"></div><div class="meta"><span class="name">Line soft</span><span class="var">--ps-line-soft</span><span class="hex">#eceff3</span><span class="use">Dividers inside cards</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-paper);"></div><div class="meta"><span class="name">Paper</span><span class="var">--ps-paper</span><span class="hex">#f7f8fa</span><span class="use">The page</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-paper-warm);"></div><div class="meta"><span class="name">Chip grey</span><span class="var">--ps-paper-warm</span><span class="hex">#eef1f5</span><span class="use">Chips, hover, quiet fills. The v1 name is kept; the colour is now cool.</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-card);"></div><div class="meta"><span class="name">Card</span><span class="var">--ps-card</span><span class="hex">#ffffff</span><span class="use">Cards, panels, inputs</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-sidebar);"></div><div class="meta"><span class="name">Sidebar</span><span class="var">--ps-sidebar</span><span class="hex">#f8f8f6</span><span class="use">The app's side rail</span></div></div>
+    </div>
+  </section>
+
+  <!-- Warm band -->
+  <section class="spec-section">
+    <span class="spec-section-title">Warm band</span>
+    <h2>Cream, one band at most</h2>
+    <p class="spec-desc">The warm cream marks one band per page (claimlayer.io's "one layer across the whole organisation" section), the public profile's side menu and small inner bits. It is never the page itself. <code class="ps-mono">.ps-bg-warm</code> draws the band with its edge lines.</p>
+    <div class="palette-row">
+      <div class="swatch"><div class="chip" style="background: var(--ps-warm);"></div><div class="meta"><span class="name">Warm</span><span class="var">--ps-warm</span><span class="hex">#f5f3ee</span><span class="use">The band</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-warm-line);"></div><div class="meta"><span class="name">Warm line</span><span class="var">--ps-warm-line</span><span class="hex">#e8e4da</span><span class="use">The band's top and bottom edge, cards inside it</span></div></div>
+    </div>
+    <div class="warm-demo ps-bg-warm">
+      <span class="ps-eyebrow">Inside .ps-bg-warm</span>
+      <div class="ps-card" style="margin-top: 16px;">
+        <p class="ps-claim" style="font-size: 18px; line-height: 1.35;">Our bottle is made from 100% recycled glass.</p>
+        <div class="ps-claim-card-meta" style="margin-top: 10px;"><span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span> 1 of 9 people on this claim</div>
       </div>
     </div>
   </section>
 
+  <!-- Dark -->
+  <section class="spec-section">
+    <span class="spec-section-title">Dark surfaces</span>
+    <h2>Dark section and panel</h2>
+    <p class="spec-desc"><code class="ps-mono">.ps-bg-ink</code> paints <code class="ps-mono">--ps-bg-page</code> with a faint teal glow top right. Panels on it use <code class="ps-mono">--ps-ink-panel</code>. Text and lines on dark use the alpha layers below, so contrast stays right.</p>
+    <div class="palette-row">
+      <div class="swatch"><div class="chip" style="background: var(--ps-bg-page);"></div><div class="meta"><span class="name">Dark page</span><span class="var">--ps-bg-page</span><span class="hex">#0a0f17</span><span class="use">Dark section, dark slide</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-ink-panel);"></div><div class="meta"><span class="name">Ink panel</span><span class="var">--ps-ink-panel</span><span class="hex">#101826</span><span class="use">A panel on a dark section, <code class="ps-mono">.ps-card-ink</code></span></div></div>
+    </div>
+    <div class="dark-demo ps-bg-ink">
+      <span class="ps-eyebrow">On .ps-bg-ink</span>
+      <div class="layer-grid">
+        <div class="layer"><div class="t">on-ink-fill</div><div class="v">--ps-on-ink-fill<br />rgba(233, 238, 245, 0.04)</div></div>
+        <div class="layer"><div class="t">on-ink-line</div><div class="v">--ps-on-ink-line<br />rgba(233, 238, 245, 0.10)</div></div>
+        <div class="layer"><div class="t" style="color: var(--ps-on-ink-strong); font-weight: 500;">on-ink-strong text</div><div class="v">--ps-on-ink-strong<br />rgba(233, 238, 245, 0.85)</div></div>
+        <div class="layer"><div class="t" style="color: var(--ps-on-ink-soft); font-weight: 500;">on-ink-soft text</div><div class="v">--ps-on-ink-soft<br />#a7b2c3 · body on dark</div></div>
+        <div class="layer"><div class="t" style="color: var(--ps-on-ink-mute); font-weight: 500;">on-ink-mute text</div><div class="v">--ps-on-ink-mute<br />rgba(233, 238, 245, 0.45) · large or decorative only</div></div>
+        <div class="panel-swatch"><div class="t" style="font-size: 14px; font-weight: 600; color: #ffffff;">Ink panel</div><div class="v" style="font-family: var(--ps-font-mono); font-size: 11px; color: var(--ps-on-ink-soft); margin-top: 6px;">--ps-ink-panel · #101826</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand -->
   <section class="spec-section">
     <span class="spec-section-title">Brand</span>
-    <h2>Teal, blue, purple, green</h2>
-    <p class="spec-desc">Pulled directly from the logo gradient. Teal is the default accent. Reserve purple for hero gradients (it appears in <code class="ps-mono">--ps-grad-orb</code>); use green sparingly for "go / verified / impact" signals.</p>
-    <div class="palette-row" style="margin-top: 24px;">
-      <div class="swatch light" style="background: var(--ps-teal);">
-        <span class="name">Teal</span>
-        <span class="var">--ps-teal</span>
-        <span class="hex">#2dadc7</span>
-      </div>
-      <div class="swatch light" style="background: var(--ps-blue);">
-        <span class="name">Blue</span>
-        <span class="var">--ps-blue</span>
-        <span class="hex">#1f6f96</span>
-      </div>
-      <div class="swatch light" style="background: var(--ps-purple);">
-        <span class="name">Purple</span>
-        <span class="var">--ps-purple</span>
-        <span class="hex">#6a4ed8</span>
-      </div>
-      <div class="swatch light" style="background: var(--ps-green);">
-        <span class="name">Green</span>
-        <span class="var">--ps-green</span>
-        <span class="hex">#4caf50</span>
-      </div>
-      <div class="swatch light" style="background: var(--ps-green-deep);">
-        <span class="name">Green deep</span>
-        <span class="var">--ps-green-deep</span>
-        <span class="hex">#2f7a3a</span>
-      </div>
-      <div class="swatch light" style="background: var(--ps-leaf);">
-        <span class="name">Leaf</span>
-        <span class="var">--ps-leaf</span>
-        <span class="hex">#7ed957</span>
-      </div>
+    <h2>Blue, seed, teal, green</h2>
+    <p class="spec-desc">Blue is for links, focus rings and the evidence layer. Seed is the hover on primary buttons. Teal lights up dark surfaces. Green deep is "Supported" and the accent on light surfaces. Red, amber and slate carry the other outcomes, so don't use them for decoration.</p>
+    <div class="palette-row">
+      <div class="swatch"><div class="chip" style="background: var(--ps-blue);"></div><div class="meta"><span class="name">Blue</span><span class="var">--ps-blue · --ps-link</span><span class="hex">#1f6f96</span><span class="use">Links, focus rings, the evidence layer</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-seed);"></div><div class="meta"><span class="name">Seed</span><span class="var">--ps-seed</span><span class="hex">#17805c</span><span class="use">Hover on primary buttons and quiet links</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-teal);"></div><div class="meta"><span class="name">Teal</span><span class="var">--ps-teal</span><span class="hex">#2dadc7</span><span class="use">Accents on dark surfaces</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-teal-bright);"></div><div class="meta"><span class="name">Teal bright</span><span class="var">--ps-teal-bright</span><span class="hex">#3fc4b6</span><span class="use">Hover on dark, glow</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-green);"></div><div class="meta"><span class="name">Green</span><span class="var">--ps-green</span><span class="hex">#4caf50</span><span class="use">The vivid accent (<code class="ps-mono">--ps-accent-vivid</code>): dots and small marks</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-green-deep);"></div><div class="meta"><span class="name">Green deep</span><span class="var">--ps-green-deep</span><span class="hex">#1d8656</span><span class="use">"Supported", and the light-surface accent</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-leaf);"></div><div class="meta"><span class="name">Leaf</span><span class="var">--ps-leaf</span><span class="hex">#7ed957</span><span class="use">Vivid tone of <code class="ps-mono">.ps-accent-leaf</code>. Rare.</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-purple);"></div><div class="meta"><span class="name">Purple</span><span class="var">--ps-purple</span><span class="hex">#6a4ed8</span><span class="use">A chart or graph colour, not an accent</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-red);"></div><div class="meta"><span class="name">Red</span><span class="var">--ps-red</span><span class="hex">#bf3627</span><span class="use">"Needs evidence", errors, delete</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-amber);"></div><div class="meta"><span class="name">Amber</span><span class="var">--ps-amber</span><span class="hex">#a96200</span><span class="use">"Over-claim", warnings</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-slate);"></div><div class="meta"><span class="name">Slate</span><span class="var">--ps-slate</span><span class="hex">#536074</span><span class="use">"Inconclusive"</span></div></div>
     </div>
   </section>
 
+  <!-- Outcomes -->
   <section class="spec-section">
-    <span class="spec-section-title">Accents</span>
-    <h2>Switchable accents</h2>
-    <p class="spec-desc">Set <code class="ps-mono">--ps-accent</code> at the page or container level. Anything keyed off the accent (eyebrow, bullets, accent pills, focus rings, feature-card numerals) updates everywhere.</p>
-    <div class="accent-demo" style="margin-top: 24px;">
-      <div class="accent-card ps-accent-teal">
-        <div class="accent-bar"></div>
-        <div class="ps-eyebrow" style="font-size: 12px;">Eyebrow</div>
-        <h3 style="font-size: 22px; font-weight: 600; margin: 6px 0;">Teal (default)</h3>
-        <span class="accent-pill">Accent pill</span>
+    <span class="spec-section-title">Claim outcomes</span>
+    <h2>Four outcomes, one colour family each</h2>
+    <p class="spec-desc">Each part of a claim gets one outcome. Each outcome has a hue (<code class="ps-mono">-fg</code>, for dots, icons and large text), a darker text colour that keeps 4.5:1 on the tag and panel (<code class="ps-mono">-text</code>), a tag fill (<code class="ps-mono">-tag</code>), a pale panel (<code class="ps-mono">-bg</code>) and a highlighter (<code class="ps-mono">-mark</code>). Not checked borrows the neutral greys. The word always goes with the colour; the colour only repeats it.</p>
+    <div class="outcome-grid">
+      <div class="outcome-card">
+        <span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span>
+        <p class="ps-claim">Our bottle is made from <span class="ps-hl">100% recycled glass</span>.</p>
+        <div class="tok"><span class="c" style="background: var(--ps-ok-fg);"></span><span class="n">--ps-ok-fg · dot, icon, large text<span>#1d8656</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-ok-text);"></span><span class="n">--ps-ok-text · tag and panel text<span>#1d6b45</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-ok-tag);"></span><span class="n">--ps-ok-tag<span>#dff3e8</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-ok-bg);"></span><span class="n">--ps-ok-bg · panel<span>#f0f9f4</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-ok-mark);"></span><span class="n">--ps-ok-mark<span>rgba(46, 170, 110, 0.22)</span></span></div>
       </div>
-      <div class="accent-card ps-accent-blue">
-        <div class="accent-bar"></div>
-        <div class="ps-eyebrow" style="font-size: 12px;">Eyebrow</div>
-        <h3 style="font-size: 22px; font-weight: 600; margin: 6px 0;">Brand blue</h3>
-        <span class="accent-pill">Accent pill</span>
+      <div class="outcome-card">
+        <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span>
+        <p class="ps-claim">Shell made from <span class="ps-hl ps-hl-over">100% recycled polyester</span>.</p>
+        <div class="tok"><span class="c" style="background: var(--ps-over-fg);"></span><span class="n">--ps-over-fg · dot, icon, large text<span>#a96200</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-over-text);"></span><span class="n">--ps-over-text · tag and panel text<span>#7a4d00</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-over-tag);"></span><span class="n">--ps-over-tag<span>#fdeccb</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-over-bg);"></span><span class="n">--ps-over-bg · panel<span>#fff8ec</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-over-mark);"></span><span class="n">--ps-over-mark<span>rgba(240, 165, 40, 0.32)</span></span></div>
       </div>
-      <div class="accent-card ps-accent-green">
-        <div class="accent-bar"></div>
-        <div class="ps-eyebrow" style="font-size: 12px;">Eyebrow</div>
-        <h3 style="font-size: 22px; font-weight: 600; margin: 6px 0;">Forest green</h3>
-        <span class="accent-pill">Accent pill</span>
+      <div class="outcome-card">
+        <span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>Needs evidence</span>
+        <p class="ps-claim">Dyed with <span class="ps-hl ps-hl-need">plant-based colours</span>.</p>
+        <div class="tok"><span class="c" style="background: var(--ps-need-fg);"></span><span class="n">--ps-need-fg · dot, icon, large text<span>#bf3627</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-need-text);"></span><span class="n">--ps-need-text · tag and panel text<span>#9e2c20</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-need-tag);"></span><span class="n">--ps-need-tag<span>#fbe2de</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-need-bg);"></span><span class="n">--ps-need-bg · panel<span>#fdf2f0</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-need-mark);"></span><span class="n">--ps-need-mark<span>rgba(226, 80, 60, 0.22)</span></span></div>
       </div>
-      <div class="accent-card ps-accent-purple">
-        <div class="accent-bar"></div>
-        <div class="ps-eyebrow" style="font-size: 12px;">Eyebrow</div>
-        <h3 style="font-size: 22px; font-weight: 600; margin: 6px 0;">Purple</h3>
-        <span class="accent-pill">Accent pill</span>
+      <div class="outcome-card">
+        <span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>Inconclusive</span>
+        <p class="ps-claim">Hydrates for <span class="ps-hl ps-hl-inc">48 hours</span>.</p>
+        <div class="tok"><span class="c" style="background: var(--ps-inc-fg);"></span><span class="n">--ps-inc-fg · dot, icon, large text<span>#536074</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-inc-text);"></span><span class="n">--ps-inc-text · tag and panel text<span>#536074</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-inc-tag);"></span><span class="n">--ps-inc-tag<span>#e6eaf0</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-inc-bg);"></span><span class="n">--ps-inc-bg · panel<span>#f3f5f8</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-inc-mark);"></span><span class="n">--ps-inc-mark<span>rgba(96, 112, 136, 0.2)</span></span></div>
       </div>
-      <div class="accent-card ps-accent-ink">
-        <div class="accent-bar"></div>
-        <div class="ps-eyebrow" style="font-size: 12px;">Eyebrow</div>
-        <h3 style="font-size: 22px; font-weight: 600; margin: 6px 0;">Ink (mono)</h3>
-        <span class="accent-pill">Accent pill</span>
+      <div class="outcome-card">
+        <span class="ps-outcome ps-outcome-none"><span class="ps-dot-mini"></span>Not checked</span>
+        <p class="ps-claim">Made to last.</p>
+        <div class="tok"><span class="c" style="background: var(--ps-none-fg);"></span><span class="n">--ps-none-fg · dot<span>#677386</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-none-text);"></span><span class="n">--ps-none-text · tag text<span>#5f6b7d</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-none-tag);"></span><span class="n">--ps-none-tag<span>#eef1f5</span></span></div>
+        <div class="tok"><span class="c" style="background: var(--ps-inc-bg);"></span><span class="n">panel: --ps-inc-bg<span>no panel or mark of its own</span></span></div>
       </div>
     </div>
-  </section>
 
-  <section class="spec-section">
-    <span class="spec-section-title">On ink</span>
-    <h2>Alpha layers for dark surfaces</h2>
-    <p class="spec-desc">When you put a card on <code class="ps-mono">.ps-bg-ink</code>, use these tokens for body text, borders, and subtle fills so the contrast stays right.</p>
-    <div class="spec-frame dark" style="margin-top: 24px;">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
-        <div style="padding: 16px; background: var(--ps-on-ink-fill); border: 1px solid var(--ps-on-ink-line); border-radius: 10px;">
-          <div style="font-weight: 600; color: var(--ps-paper); font-size: 14px;">on-ink-fill</div>
-          <div class="ps-mono" style="font-size: 11px; color: var(--ps-on-ink-mute); margin-top: 4px;">rgba(247,244,236,0.04)</div>
+    <h2 style="margin-top: 48px; font-size: 24px;">The same four on a dark surface</h2>
+    <p class="spec-desc">On dark the <code class="ps-mono">-fg-ink</code> colour is bright enough for the words too. Inside <code class="ps-mono">.ps-bg-ink</code> or <code class="ps-mono">.ps-card-ink</code>, <code class="ps-mono">.ps-outcome-*</code> switches to these by itself.</p>
+    <div class="ps-bg-ink" style="margin-top: 20px; padding: 24px; border-radius: var(--ps-radius-md);">
+      <div class="outcome-grid" style="margin-top: 0;">
+        <div class="outcome-card ink">
+          <span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span>
+          <div class="tok" style="margin-top: 14px;"><span class="c" style="background: var(--ps-ok-fg-ink);"></span><span class="n">--ps-ok-fg-ink<span>#6fd08a</span></span></div>
+          <div class="tok"><span class="c" style="background: var(--ps-ok-tag-ink);"></span><span class="n">--ps-ok-tag-ink<span>rgba(111, 208, 138, 0.14)</span></span></div>
         </div>
-        <div style="padding: 16px; background: rgba(247,244,236,0.06); border: 1px solid var(--ps-on-ink-line); border-radius: 10px;">
-          <div style="font-weight: 600; color: var(--ps-paper); font-size: 14px;">on-ink-line</div>
-          <div class="ps-mono" style="font-size: 11px; color: var(--ps-on-ink-mute); margin-top: 4px;">rgba(247,244,236,0.12)</div>
+        <div class="outcome-card ink">
+          <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span>
+          <div class="tok" style="margin-top: 14px;"><span class="c" style="background: var(--ps-over-fg-ink);"></span><span class="n">--ps-over-fg-ink<span>#f2a93b</span></span></div>
+          <div class="tok"><span class="c" style="background: var(--ps-over-tag-ink);"></span><span class="n">--ps-over-tag-ink<span>rgba(242, 169, 59, 0.14)</span></span></div>
         </div>
-        <div style="padding: 16px; background: rgba(247,244,236,0.06); border: 1px solid var(--ps-on-ink-line); border-radius: 10px;">
-          <div style="color: var(--ps-on-ink-strong); font-size: 14px;">on-ink-strong text</div>
-          <div class="ps-mono" style="font-size: 11px; color: var(--ps-on-ink-mute); margin-top: 4px;">rgba(247,244,236,0.85)</div>
+        <div class="outcome-card ink">
+          <span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>Needs evidence</span>
+          <div class="tok" style="margin-top: 14px;"><span class="c" style="background: var(--ps-need-fg-ink);"></span><span class="n">--ps-need-fg-ink<span>#f26d5c</span></span></div>
+          <div class="tok"><span class="c" style="background: var(--ps-need-tag-ink);"></span><span class="n">--ps-need-tag-ink<span>rgba(242, 109, 92, 0.15)</span></span></div>
         </div>
-        <div style="padding: 16px; background: rgba(247,244,236,0.06); border: 1px solid var(--ps-on-ink-line); border-radius: 10px;">
-          <div style="color: var(--ps-on-ink-soft); font-size: 14px;">on-ink-soft text</div>
-          <div class="ps-mono" style="font-size: 11px; color: var(--ps-on-ink-mute); margin-top: 4px;">rgba(247,244,236,0.65)</div>
-        </div>
-        <div style="padding: 16px; background: rgba(247,244,236,0.06); border: 1px solid var(--ps-on-ink-line); border-radius: 10px;">
-          <div style="color: var(--ps-on-ink-mute); font-size: 14px;">on-ink-mute text</div>
-          <div class="ps-mono" style="font-size: 11px; color: var(--ps-on-ink-mute); margin-top: 4px;">rgba(247,244,236,0.45)</div>
+        <div class="outcome-card ink">
+          <span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>Inconclusive</span>
+          <div class="tok" style="margin-top: 14px;"><span class="c" style="background: var(--ps-inc-fg-ink);"></span><span class="n">--ps-inc-fg-ink<span>#aab5c5</span></span></div>
+          <div class="tok"><span class="c" style="background: var(--ps-inc-tag-ink);"></span><span class="n">--ps-inc-tag-ink<span>rgba(170, 181, 197, 0.14)</span></span></div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Risk flags -->
   <section class="spec-section">
-    <span class="spec-section-title">Gradients</span>
-    <h2>Brand gradients</h2>
-    <p class="spec-desc">Use sparingly, and only on marketing surfaces (landing pages, hero strips, deck title slides) where a touch of visual flare earns its keep. Never inside product UI, never behind body content, never as a "make this section interesting" reflex. The system reads as <em>quiet</em> by default; gradients are the exception.</p>
-    <div class="palette-row" style="margin-top: 24px;">
-      <div class="swatch light" style="background: var(--ps-grad-orb);">
-        <span class="name">Orb</span>
-        <span class="var">--ps-grad-orb</span>
-        <span class="hex">teal → blue → purple</span>
+    <span class="spec-section-title">Risk flags</span>
+    <h2>Outlined, never filled</h2>
+    <p class="spec-desc">Misleading and Legal risk sit beside an outcome tag, never instead of one. The outline keeps them from reading as a fifth outcome.</p>
+    <div class="palette-row">
+      <div class="swatch"><div class="chip" style="background: var(--ps-risk-fg);"></div><div class="meta"><span class="name">Risk</span><span class="var">--ps-risk-fg</span><span class="hex">#b23b31</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-card); box-shadow: inset 0 0 0 3px var(--ps-risk-line);"></div><div class="meta"><span class="name">Risk line</span><span class="var">--ps-risk-line</span><span class="hex">rgba(178, 59, 49, 0.35)</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-bg-page); box-shadow: inset 0 -40px 0 var(--ps-risk-fg-ink);"></div><div class="meta"><span class="name">Risk on dark</span><span class="var">--ps-risk-fg-ink</span><span class="hex">#f39184</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-bg-page); box-shadow: inset 0 0 0 3px var(--ps-risk-line-ink);"></div><div class="meta"><span class="name">Risk line on dark</span><span class="var">--ps-risk-line-ink</span><span class="hex">rgba(243, 145, 132, 0.4)</span></div></div>
+    </div>
+    <div class="spec-frame" style="margin-top: 16px;">
+      <div class="risk-row">
+        <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span>
+        <span class="ps-risk">Misleading</span>
+        <span class="ps-risk">Legal risk</span>
       </div>
-      <div class="swatch light" style="background: var(--ps-grad-leaf);">
-        <span class="name">Leaf</span>
-        <span class="var">--ps-grad-leaf</span>
-        <span class="hex">leaf → green → green-deep</span>
+    </div>
+    <div class="ps-bg-ink" style="margin-top: 12px; padding: 24px 32px; border-radius: var(--ps-radius-md);">
+      <div class="risk-row">
+        <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span>
+        <span class="ps-risk">Misleading</span>
+        <span class="ps-risk">Legal risk</span>
       </div>
-      <div class="swatch light" style="background: var(--ps-grad-teal-blue);">
-        <span class="name">Teal → Blue</span>
-        <span class="var">--ps-grad-teal-blue</span>
-        <span class="hex">135°</span>
-      </div>
-      <div class="swatch light" style="background: var(--ps-grad-teal-green);">
-        <span class="name">Teal → Green</span>
-        <span class="var">--ps-grad-teal-green</span>
-        <span class="hex">90°</span>
-      </div>
+    </div>
+  </section>
+
+  <!-- Accent -->
+  <section class="spec-section">
+    <span class="spec-section-title">Accent</span>
+    <h2>One accent, used sparingly</h2>
+    <p class="spec-desc"><code class="ps-mono">--ps-accent</code> is green deep on light surfaces and flips to teal on dark. It colours bullets, icons, accent pills and feature-card numbers. Headings and eyebrows stay ink, links stay blue. Swap it locally with an accent class when a section needs its own.</p>
+    <div class="accent-demo">
+      <div class="accent-card"><span class="num">01 · default</span><h3>Green deep</h3><span class="ps-pill ps-pill-accent"><span class="ps-dot-mini"></span>Accent pill</span></div>
+      <div class="accent-card ps-accent-seed"><span class="num">.ps-accent-seed</span><h3>Seed</h3><span class="ps-pill ps-pill-accent"><span class="ps-dot-mini"></span>Accent pill</span></div>
+      <div class="accent-card ps-accent-blue"><span class="num">.ps-accent-blue</span><h3>Blue</h3><span class="ps-pill ps-pill-accent"><span class="ps-dot-mini"></span>Accent pill</span></div>
+      <div class="accent-card ps-accent-ink"><span class="num">.ps-accent-ink</span><h3>Ink</h3><span class="ps-pill ps-pill-accent"><span class="ps-dot-mini"></span>Accent pill</span></div>
+      <div class="accent-card ps-card-ink" style="background: var(--ps-ink-panel); border-color: var(--ps-ink-panel); --ps-accent: var(--ps-teal); --ps-accent-vivid: var(--ps-teal);"><span class="num">on dark · automatic</span><h3 style="color: #ffffff;">Teal</h3><span class="ps-pill ps-pill-accent"><span class="ps-dot-mini"></span>Accent pill</span></div>
+    </div>
+  </section>
+
+  <!-- Glow -->
+  <section class="spec-section">
+    <span class="spec-section-title">Glow</span>
+    <h2>Gradients stay in the background</h2>
+    <p class="spec-desc">The one gradient in regular use is the faint teal glow that <code class="ps-mono">.ps-bg-ink</code> paints top right. No gradient blobs, no gradient text, nothing behind body copy. <code class="ps-mono">--ps-grad-orb</code> and <code class="ps-mono">--ps-grad-leaf</code> are kept only so old decks render.</p>
+    <div class="palette-row">
+      <div class="swatch"><div class="chip" style="background: var(--ps-glow-teal), var(--ps-bg-page);"></div><div class="meta"><span class="name">Teal glow</span><span class="var">--ps-glow-teal</span><span class="hex">rgba(63, 196, 182, 0.09)</span><span class="use">Behind every dark section</span></div></div>
+      <div class="swatch"><div class="chip" style="background: var(--ps-grad-teal-blue);"></div><div class="meta"><span class="name">Teal → blue</span><span class="var">--ps-grad-teal-blue</span><span class="hex">135°</span><span class="use">List-item icon discs only</span></div></div>
     </div>
   </section>
 </main>

@@ -3,172 +3,157 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PocketSeed Design System</title>
-<link rel="stylesheet" href="css/pocketseed.css" />
+<title>Claimlayer Design System</title>
+<link rel="icon" type="image/svg+xml" href="assets/claimlayer-favicon.svg" />
+<link rel="stylesheet" href="css/claimlayer.css" />
 <style>
-  body { background: var(--ps-paper); position: relative; }
-  /* Subtle hero grid — fades out vertically before reaching the specimens */
-  body::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 800px;
-    background:
-      linear-gradient(rgba(140, 120, 70, 0.05) 1px, transparent 1px) 0 0 / 45px 45px,
-      linear-gradient(90deg, rgba(140, 120, 70, 0.05) 1px, transparent 1px) 0 0 / 45px 45px;
-    -webkit-mask-image: linear-gradient(to bottom, black 0%, rgba(0,0,0,0.85) 30%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 0%, rgba(0,0,0,0.85) 30%, transparent 100%);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 80px 48px 120px; position: relative; z-index: 1; }
-  .hero { display: flex; flex-direction: column; gap: 24px; margin-bottom: 80px; }
-  .nav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  @media (max-width: 880px) { .nav-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .nav-grid { grid-template-columns: 1fr; } }
-  .seed-group { margin-bottom: 56px; }
-  .seed-group:last-child { margin-bottom: 0; }
-  .seed-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 6px; padding-top: 8px; border-top: 1px solid var(--ps-line); padding-top: 24px; }
-  .seed-group-head h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.012em; color: var(--ps-ink); }
-  .seed-group-head .count { font-family: var(--ps-font-mono); font-size: 11px; color: var(--ps-muted); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
-  .seed-group-desc { font-size: 15px; color: var(--ps-ink-soft); line-height: 1.55; margin-bottom: 24px; max-width: 640px; }
-  .seed-group:first-of-type .seed-group-head { border-top: 0; padding-top: 0; }
-  .nav-card { display: flex; flex-direction: column; gap: 12px; padding: 32px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-2xl); transition: transform var(--ps-dur-base) var(--ps-ease), box-shadow var(--ps-dur-base) var(--ps-ease); }
-  .nav-card:hover { transform: translateY(-2px); box-shadow: var(--ps-shadow-soft); }
-  .nav-card .num { color: var(--ps-accent); font-family: var(--ps-font-mono); font-size: 14px; letter-spacing: 0.06em; }
-  .nav-card h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.015em; }
-  .nav-card p { font-size: 16px; color: var(--ps-ink-soft); line-height: 1.5; }
-  .nav-card .arrow { margin-top: 8px; color: var(--ps-accent); font-size: 18px; }
+  /* Spec-site chrome only: the system itself lives in css/. */
+  .site-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--ps-paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ps-line); }
+  .site-head-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 70px; }
+  .site-nav { display: flex; align-items: center; gap: 28px; font-size: 14.5px; color: var(--ps-ink-soft); }
+  .site-nav a:hover { color: var(--ps-ink); }
 
-  .direction { margin-bottom: 80px; padding: 56px 48px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-3xl); display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
-  .direction .lhs { display: flex; flex-direction: column; gap: 12px; }
-  .direction .lhs h2 { font-size: 56px; font-weight: 700; letter-spacing: -0.025em; line-height: 1; text-wrap: balance; }
-  @media (max-width: 760px) { .direction .lhs h2 { font-size: 40px; } }
-  .direction .lhs h2 .ps-serif { color: var(--ps-accent); }
-  .direction .rhs { display: flex; flex-direction: column; gap: 16px; font-size: 16px; line-height: 1.6; color: var(--ps-ink-soft); }
+  .hero { padding: 96px 0 88px; display: flex; flex-direction: column; gap: 28px; }
+  .hero .ps-web-lead { max-width: 620px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+
+  .direction { display: grid; grid-template-columns: 1fr 1.35fr; gap: 64px; align-items: start; padding: 56px 0; border-top: 1px solid var(--ps-line); }
+  .direction .rhs { display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.6; color: var(--ps-ink-soft); }
   .direction .rhs strong { color: var(--ps-ink); font-weight: 600; }
-  .direction .rhs a.read-more { display: inline-flex; align-items: center; gap: 6px; color: var(--ps-accent); font-weight: 500; margin-top: 4px; border-bottom: 1px solid color-mix(in oklch, var(--ps-accent) 35%, transparent); align-self: flex-start; padding-bottom: 1px; }
-  @media (max-width: 760px) { .direction { grid-template-columns: 1fr; gap: 24px; padding: 40px 32px; } }
+  .read-more { font-weight: 500; color: var(--ps-link); align-self: flex-start; }
+  .read-more:hover { color: var(--ps-ink); }
 
-  /* Code block + copy button */
-  .code-block { position: relative; }
-  .code-block > pre { margin: 0; }
-  .copy-btn {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    padding: 5px 10px;
-    font-family: var(--ps-font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ps-muted);
-    background: var(--ps-card);
-    border: 1px solid var(--ps-line);
-    border-radius: var(--ps-radius-sm);
-    cursor: pointer;
-    transition: color var(--ps-dur-fast) var(--ps-ease),
-                border-color var(--ps-dur-fast) var(--ps-ease),
-                background var(--ps-dur-fast) var(--ps-ease);
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
+  .seeds-intro { padding: 96px 0 40px; }
+  .seeds-intro p { margin-top: 14px; max-width: 640px; }
+  .seed-group { padding: 32px 0 48px; border-top: 1px solid var(--ps-line); }
+  .seed-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+  .seed-group-head h3 { font-family: var(--ps-font-heading); font-size: 24px; font-weight: 600; letter-spacing: var(--ps-tracking-heading); }
+  .seed-group-desc { font-size: 15px; color: var(--ps-ink-soft); line-height: 1.55; margin-bottom: 24px; max-width: 640px; }
+  .nav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 960px) { .nav-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .nav-grid { grid-template-columns: 1fr; } }
+  .nav-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-md); transition: border-color var(--ps-dur-base) var(--ps-ease), box-shadow var(--ps-dur-base) var(--ps-ease); }
+  .nav-card:hover { border-color: var(--ps-faint); box-shadow: var(--ps-shadow-soft); }
+  .nav-card h4 { font-family: var(--ps-font-heading); font-size: 21px; font-weight: 600; letter-spacing: var(--ps-tracking-heading); }
+  .nav-card p { font-size: 14.5px; color: var(--ps-ink-soft); line-height: 1.5; }
+  .nav-card .go { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 500; color: var(--ps-link); display: inline-flex; align-items: center; gap: 6px; }
+
+  .use { padding: 96px 0; }
+  .use-card { background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-md); padding: 32px; }
+  .use-card + .use-card { margin-top: 20px; }
+  .use-card h3 { font-family: var(--ps-font-heading); font-size: 24px; font-weight: 600; letter-spacing: var(--ps-tracking-heading); margin-bottom: 10px; }
+  .use-card code { font-family: var(--ps-font-mono); font-size: 0.9em; }
+
+  .code-block { position: relative; margin-top: 14px; }
+  .code-block pre { margin: 0; padding: 18px 20px; padding-right: 84px; background: var(--ps-mute-bg); border: var(--ps-border); border-radius: var(--ps-radius-sm); font-family: var(--ps-font-mono); font-size: 12.5px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; word-break: break-word; color: var(--ps-ink); }
+  .copy-btn { position: absolute; top: 10px; right: 10px; z-index: 1; display: inline-flex; align-items: center; padding: 5px 10px; font-family: var(--ps-font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ps-ink-soft); background: var(--ps-card); border: 1px solid var(--ps-line); border-radius: var(--ps-radius-sm); cursor: pointer; }
   .copy-btn:hover { color: var(--ps-ink); border-color: var(--ps-ink); }
-  .copy-btn:active { transform: translateY(1px); }
-  .copy-btn.copied {
-    color: var(--ps-paper);
-    background: var(--ps-accent);
-    border-color: var(--ps-accent);
-  }
-  .copy-btn .icon { width: 11px; height: 11px; display: inline-block; }
+  .copy-btn.copied { color: #ffffff; background: var(--ps-ok-fg); border-color: var(--ps-ok-fg); }
 
-  footer { margin-top: 120px; padding-top: 40px; border-top: 1px solid var(--ps-line); display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--ps-muted); }
-  footer img { height: 20px; }
+  .site-foot { padding: 32px 0 56px; border-top: 1px solid var(--ps-line); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ps-muted); }
+
+  @media (max-width: 760px) {
+    .site-nav .hide-sm { display: none; }
+    .site-nav { gap: 18px; }
+    .ps-lockup-by { display: none; }
+    .hero { padding: 56px 0 48px; }
+    .direction { grid-template-columns: 1fr; gap: 20px; padding: 40px 0; }
+    .use-card { padding: 22px; }
+  }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="hero">
-    <img src="assets/pocketseed-logo.png" alt="PocketSeed" style="height: 32px; width: auto; align-self: flex-start;" />
-    <span class="ps-eyebrow" style="font-size: 14px;">Design System · v1</span>
-    <h1 class="ps-web-display">The visual language behind PocketSeed.</h1>
-    <p class="ps-web-lead" style="max-width: 720px;">Tokens, type, and components. Drop-in ready for any project, decks, web apps, marketing pages, internal tools.</p>
-    <div class="ps-flex ps-gap-12" style="margin-top: 16px;">
-      <a class="ps-btn ps-btn-cta ps-btn-primary" href="specimens/colors.html">Explore the system</a>
-      <a class="ps-btn ps-btn-cta ps-btn-ghost" href="#how-to-use">How to use →</a>
-    </div>
+<header class="site-head">
+  <div class="ps-container site-head-in">
+    <a class="ps-lockup" href="index.html">
+      <img src="assets/claimlayer-fullmark.svg" alt="Claimlayer" />
+      <span class="ps-lockup-by">by PocketSeed</span>
+    </a>
+    <nav class="site-nav" aria-label="Design system">
+      <a href="philosophy.html" class="hide-sm">Philosophy</a>
+      <a href="voice.html" class="hide-sm">Voice</a>
+      <a href="#seeds">Seeds</a>
+      <a href="#how-to-use">Use it</a>
+    </nav>
   </div>
+</header>
 
-  <section class="direction">
-    <div class="lhs">
-      <span class="ps-eyebrow" style="font-size: 12px;">Philosophy</span>
-      <h2>Designed to <span class="ps-serif">coexist.</span></h2>
-    </div>
-    <div class="rhs">
-      <p>Modern, friendly, light, inviting. <strong>Not loud.</strong> PocketSeed lives inside other brands, a retailer's product page, a consultancy's report, a brand's marketing, so the system has to fit beside them without changes, and never compete with the host's voice.</p>
-      <p>Think of it as a <strong>nutrition label on a package</strong>: a recognisable visual language for proof and data that works on a cereal box, a tofu tray, and a fancy pasta jar without changes. Strong because it's predictable. Restrained on purpose.</p>
-      <p>Content does the work. The system is the frame, never the picture. Cues toward sustainability and trustworthy-tech are quiet, no leafy nature scenes, no postcard imagery. We sit comfortably next to those topics; we don't describe them.</p>
-      <a class="read-more" href="philosophy.html">Read the full philosophy →</a>
+<main class="ps-container">
+  <section class="hero">
+    <span class="ps-eyebrow">Design system · v2</span>
+    <h1 class="ps-web-display">The look of every <span class="ps-hl">claim</span> we show.</h1>
+    <p class="ps-web-lead">Tokens, type, components and whole screens for Claimlayer: the app, a brand's public profile, claimlayer.io and the decks. One stylesheet, prefixed <code class="ps-mono">.ps-</code>, so it sits beside anything.</p>
+    <div class="hero-ctas">
+      <a class="ps-btn ps-btn-cta ps-btn-primary" href="#seeds">Explore the system <i class="ps-icon" data-lucide="arrow-right"></i></a>
+      <a class="ps-btn ps-btn-cta ps-btn-ghost" href="#how-to-use">How to use it</a>
     </div>
   </section>
 
   <section class="direction">
-    <div class="lhs">
-      <span class="ps-eyebrow" style="font-size: 12px;">Voice & tone</span>
-      <h2>Calm, intelligent, <span class="ps-serif">principled.</span></h2>
+    <div>
+      <span class="ps-eyebrow">Philosophy</span>
+      <h2 class="ps-web-title" style="margin-top: 16px;">The claim leads. The system stays out of its way.</h2>
     </div>
     <div class="rhs">
-      <p>We sound like the colleague who understands both the creative ambition and the regulatory reality, and helps you bridge the gap. <strong>Not corporate. Not preachy.</strong> We don't moralise. We don't shame. We help.</p>
-      <p>Confident, not aggressive. Structured, not bureaucratic. Modern, not trendy. Closest brand references: <strong>Stripe, Notion, Patagonia's environmental reporting</strong>. Not an audit firm, a regulator, or a compliance platform.</p>
-      <p>Four pillars run through everything: <strong>Guidance</strong>, we help teams navigate complexity. <strong>Intelligence</strong>, structured reasoning that surfaces what matters. <strong>Integrity</strong>, claims built to withstand scrutiny. <strong>Flow</strong>, replace chaotic email chains with composable evidence.</p>
-      <a class="read-more" href="voice.html">Read the full voice & tone →</a>
+      <p>A claim's own words are set in Newsreader, so wording reads as wording wherever it appears. Around it, the interface is plain: near-black ink on a cool off-white, thin lines, small corners, mono labels.</p>
+      <p>Colour carries meaning, not decoration. <strong>Four outcomes, one colour each</strong>, always with the word beside it. Risk flags are outlined so they never read as an outcome. Blue is for links and the evidence layer.</p>
+      <a class="read-more" href="philosophy.html">Read the philosophy →</a>
     </div>
   </section>
 
-  <h2 class="ps-web-section" style="margin-bottom: 8px;">Design Seeds</h2>
-  <p class="ps-web-body" style="color: var(--ps-ink-soft); margin-bottom: 40px; max-width: 640px;">Thirteen seeds across four families, primitives at the bottom of the stack, full templates at the top. Each one is a copy-paste reference for the next thing you build.</p>
+  <section class="direction">
+    <div>
+      <span class="ps-eyebrow">Voice and tone</span>
+      <h2 class="ps-web-title" style="margin-top: 16px;">Describe the situation. Offer the tools.</h2>
+    </div>
+    <div class="rhs">
+      <p>We write like a colleague who knows both the marketing and the rules. <strong>Plain words, no hype, no blame.</strong> "3 claims need evidence" rather than "Fix these now".</p>
+      <p>We say claim, evidence, sign-off, workspace, product, public profile and Product Passport, and we use the outcome names exactly as they appear on a tag.</p>
+      <a class="read-more" href="voice.html">Read voice and tone →</a>
+    </div>
+  </section>
+
+  <section id="seeds" class="seeds-intro">
+    <h2 class="ps-web-title">Design seeds</h2>
+    <p class="ps-web-body">Fourteen reference pages in four families, from the primitives up to whole screens. Each one is a copy-paste starting point.</p>
+  </section>
 
   <div class="seed-group">
     <div class="seed-group-head">
       <h3>Primitives</h3>
-      <span class="count">5 seeds · 01–05</span>
+      <span class="ps-label-mono">01–05</span>
     </div>
-    <p class="seed-group-desc">The atoms of the system, colors, type, icons, imagery, and language. Everything else composes out of these.</p>
+    <p class="seed-group-desc">Colour, type, icons, imagery and languages. Everything else is built from these.</p>
     <div class="nav-grid">
       <a class="nav-card" href="specimens/colors.html">
-        <span class="num">01 · PRIMITIVE</span>
-        <h3>Colors</h3>
-        <p>Ink, paper, brand teal/blue/green, accent presets, and on-ink alpha layers.</p>
-        <span class="arrow">→</span>
+        <span class="ps-label-mono">01 · Primitive</span>
+        <h4>Colors</h4>
+        <p>Ink and off-white, the four outcome colours, risk red, link blue, and the dark surface.</p>
+        <span class="go">Open →</span>
       </a>
       <a class="nav-card" href="specimens/typography.html">
-        <span class="num">02 · PRIMITIVE</span>
-        <h3>Typography</h3>
-        <p>Inter for UI, Playfair Display for editorial accents, JetBrains Mono for micro-type. Two ramps: slide and web.</p>
-        <span class="arrow">→</span>
+        <span class="ps-label-mono">02 · Primitive</span>
+        <h4>Typography</h4>
+        <p>Funnel Display for headings, Newsreader for a claim's wording, Inter for the interface, JetBrains Mono for labels.</p>
+        <span class="go">Open →</span>
       </a>
       <a class="nav-card" href="specimens/icons.html">
-        <span class="num">03 · PRIMITIVE</span>
-        <h3>Icons</h3>
-        <p>Lucide as the icon system. Small, sparing, always accent-coloured. Used in tags, cards, and buttons to add signal.</p>
-        <span class="arrow">→</span>
+        <span class="ps-label-mono">03 · Primitive</span>
+        <h4>Icons</h4>
+        <p>Lucide, small and sparing: in evidence rows, buttons and the side rail.</p>
+        <span class="go">Open →</span>
       </a>
       <a class="nav-card" href="specimens/imagery.html">
-        <span class="num">04 · PRIMITIVE</span>
-        <h3>Imagery</h3>
-        <p>Frames, grids, layered overlays. How photography sits in the system without overpowering it.</p>
-        <span class="arrow">→</span>
+        <span class="ps-label-mono">04 · Primitive</span>
+        <h4>Imagery</h4>
+        <p>Product pictures, frames and cards laid over an image, without taking over the page.</p>
+        <span class="go">Open →</span>
       </a>
       <a class="nav-card" href="specimens/language.html">
-        <span class="num">05 · PRIMITIVE</span>
-        <h3>Languages</h3>
-        <p>Layered font fallbacks for English, Japanese, Chinese, and Korean. The italic accent gracefully degrades in CJK.</p>
-        <span class="arrow">→</span>
+        <span class="ps-label-mono">05 · Primitive</span>
+        <h4>Languages</h4>
+        <p>Font fallbacks for English, Japanese, Chinese and Korean, and how headings and claims behave in each.</p>
+        <span class="go">Open →</span>
       </a>
     </div>
   </div>
@@ -176,21 +161,21 @@
   <div class="seed-group">
     <div class="seed-group-head">
       <h3>Components</h3>
-      <span class="count">2 seeds · 06–07</span>
+      <span class="ps-label-mono">06–07</span>
     </div>
-    <p class="seed-group-desc">The everyday building blocks, cards, pills, bullets, forms, alerts, the things you reach for whether you're building a deck or a product UI.</p>
+    <p class="seed-group-desc">The pieces you reach for on any screen: outcome tags, claim cards, evidence rows, buttons, forms.</p>
     <div class="nav-grid">
       <a class="nav-card" href="specimens/components.html">
-        <span class="num">06 · COMPONENTS</span>
-        <h3>Components</h3>
-        <p>Cards, pills, bullets, browser frame, ask-bar, buttons, stats. The everyday building blocks.</p>
-        <span class="arrow">→</span>
+        <span class="ps-label-mono">06 · Components</span>
+        <h4>Components</h4>
+        <p>Outcome tags, risk flags, claim cards, evidence rows, the lockup, cards, buttons and stats.</p>
+        <span class="go">Open →</span>
       </a>
       <a class="nav-card" href="specimens/forms.html">
-        <span class="num">07 · COMPONENTS</span>
-        <h3>Forms &amp; web app</h3>
-        <p>Inputs, selects, checkboxes, dropdowns, alerts, modals, avatars, tabs. The product UI starter kit.</p>
-        <span class="arrow">→</span>
+        <span class="ps-label-mono">07 · Components</span>
+        <h4>Forms and app UI</h4>
+        <p>Inputs, selects, checkboxes, menus, alerts, dialogs, avatars, tabs and tables.</p>
+        <span class="go">Open →</span>
       </a>
     </div>
   </div>
@@ -198,15 +183,15 @@
   <div class="seed-group">
     <div class="seed-group-head">
       <h3>Patterns</h3>
-      <span class="count">1 seed · 08</span>
+      <span class="ps-label-mono">08</span>
     </div>
-    <p class="seed-group-desc">How components compose into recurring page archetypes, slide chrome, hero treatments, on-ink callouts.</p>
+    <p class="seed-group-desc">How components combine into recurring sections.</p>
     <div class="nav-grid">
       <a class="nav-card" href="specimens/patterns.html">
-        <span class="num">08 · PATTERNS</span>
-        <h3>Patterns</h3>
-        <p>Slide chrome, hero treatments, feature grids, the dark "on ink" surface, quote callouts.</p>
-        <span class="arrow">→</span>
+        <span class="ps-label-mono">08 · Patterns</span>
+        <h4>Patterns</h4>
+        <p>Section rhythm, the outcome legend, the warm band, dark sections and slide chrome.</p>
+        <span class="go">Open →</span>
       </a>
     </div>
   </div>
@@ -214,139 +199,135 @@
   <div class="seed-group">
     <div class="seed-group-head">
       <h3>Templates</h3>
-      <span class="count">5 seeds · 09–13</span>
+      <span class="ps-label-mono">09–14</span>
     </div>
-    <p class="seed-group-desc">End-to-end pages, slide deck, marketing site, web app, public credential, and embeddable widgets. The fastest path from "we need a thing" to "we have a thing."</p>
+    <p class="seed-group-desc">Whole screens: a deck, claimlayer.io, the app, a brand's public profile, a Product Passport and the embed a brand puts on its own site.</p>
     <div class="nav-grid">
       <a class="nav-card" href="specimens/slide-template.html">
-        <span class="num">09 · TEMPLATE</span>
-        <h3>Slide template</h3>
-        <p>A 1920×1080 slide stage scaled to fit any container, copy-paste starting points for new decks.</p>
-        <span class="arrow">→</span>
+        <span class="ps-label-mono">09 · Template</span>
+        <h4>Slides</h4>
+        <p>1920×1080 slides: a light content slide, a dark pitch slide and a claim at slide scale.</p>
+        <span class="go">Open →</span>
       </a>
       <a class="nav-card" href="specimens/web-page.html">
-        <span class="num">10 · TEMPLATE</span>
-        <h3>Web page</h3>
-        <p>The same language applied to a marketing landing page, proves it scales beyond decks.</p>
-        <span class="arrow">→</span>
+        <span class="ps-label-mono">10 · Template</span>
+        <h4>Marketing page</h4>
+        <p>claimlayer.io's layout: hero, outcome legend, the warm band, a dark section, stats, questions and a closing call.</p>
+        <span class="go">Open →</span>
       </a>
       <a class="nav-card" href="specimens/web-app.html">
-        <span class="num">11 · TEMPLATE</span>
-        <h3>Web app</h3>
-        <p>A full Credentials list view with sidebar nav, search, view toggle, and credential cards. The product UI applied end-to-end.</p>
-        <span class="arrow">→</span>
+        <span class="ps-label-mono">11 · Template</span>
+        <h4>App</h4>
+        <p>The Claimlayer app: side rail, a workspace's claims with their outcomes and risk flags, and what needs attention.</p>
+        <span class="go">Open →</span>
+      </a>
+      <a class="nav-card" href="specimens/public-profile.html">
+        <span class="ps-label-mono">12 · Template</span>
+        <h4>Public profile</h4>
+        <p>A brand's public page: products, claims and the evidence on file, hosted and as a card over the brand's own site.</p>
+        <span class="go">Open →</span>
       </a>
       <a class="nav-card" href="specimens/web-app-credential.html">
-        <span class="num">12 · TEMPLATE</span>
-        <h3>Public credential</h3>
-        <p>The shareable Smart Credential page, hero, AI summary, assistant, signatures, and on-chain assets, the link a brand sends out as proof.</p>
-        <span class="arrow">→</span>
+        <span class="ps-label-mono">13 · Template</span>
+        <h4>Product Passport</h4>
+        <p>One product's public page: its picture, its claims, and the evidence on file behind them, counted by type.</p>
+        <span class="go">Open →</span>
       </a>
       <a class="nav-card" href="specimens/web-app-widget.html">
-        <span class="num">13 · TEMPLATE</span>
-        <h3>Credential widgets</h3>
-        <p>Embeddable proof: a compact one-line badge for lists and product cards, plus a stand-alone card with summary, stats, and CTA.</p>
-        <span class="arrow">→</span>
+        <span class="ps-label-mono">14 · Template</span>
+        <h4>Embeds</h4>
+        <p>What a brand puts on its own site: the tag on a claim, its card, the product line and the brand badge, light and dark.</p>
+        <span class="go">Open →</span>
       </a>
     </div>
   </div>
 
-  <section id="how-to-use" style="margin-top: 96px;">
-    <h2 class="ps-web-section" style="margin-bottom: 24px;">How to use</h2>
-    <div class="ps-card ps-card-bare" style="background: var(--ps-card);">
-      <h3 class="ps-web-subtitle" style="font-weight: 600; margin-bottom: 12px;">One line, no install</h3>
-      <p class="ps-web-body">The repo is public, <a href="https://www.jsdelivr.com/" style="color: var(--ps-accent); border-bottom: 1px solid color-mix(in oklch, var(--ps-accent) 35%, transparent);">jsDelivr</a> serves it as a CDN. Drop this in the <code class="ps-mono">&lt;head&gt;</code> of any page:</p>
-      <div class="code-block" style="margin-top: 16px;">
+  <section id="how-to-use" class="use">
+    <h2 class="ps-web-title" style="margin-bottom: 28px;">How to use it</h2>
+    <div class="use-card">
+      <h3>One line, no install</h3>
+      <p class="ps-web-body">jsDelivr serves the public repo as a CDN. Put this in the <code>&lt;head&gt;</code> of any page:</p>
+      <div class="code-block">
         <button class="copy-btn" type="button" aria-label="Copy snippet">Copy</button>
-        <pre class="ps-mono" style="padding: 20px; padding-right: 80px; background: var(--ps-paper); border: var(--ps-border); border-radius: var(--ps-radius-lg); font-size: 13px; overflow-x: auto; line-height: 1.5;">&lt;link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/AGKDesigns/PocketSeed-Design-System-001@v1/css/pocketseed.css"&gt;</pre>
+        <pre>&lt;link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/AGKDesigns/PocketSeed-Design-System-001@v2/css/claimlayer.css"&gt;</pre>
       </div>
-      <p class="ps-web-body" style="margin-top: 24px;">Then use the classes. Every component is prefixed <code class="ps-mono">.ps-</code> so it never clashes with whatever else is on the page.</p>
-      <p class="ps-web-small" style="margin-top: 16px; color: var(--ps-muted);">Pin to <code class="ps-mono">@v1</code> for the latest 1.x · <code class="ps-mono">@v1.0.0</code> for an exact version · <code class="ps-mono">@main</code> to follow the latest commit (will move). For copy / bundler / framework usage, see the <a href="README.md" style="color: var(--ps-ink);">README</a>.</p>
+      <p class="ps-web-body" style="margin-top: 20px;">Then use the classes. Every one starts with <code>.ps-</code>, so nothing clashes with the rest of the page. Marketing pages go inside <code>.ps-site</code> (tighter corners); a brand's public profile inside <code>.ps-profile</code>.</p>
+      <p class="ps-web-small" style="margin-top: 14px;"><code>@v2</code> follows the latest 2.x. <code>@v1</code> still serves the old PocketSeed look (<code>css/pocketseed.css</code>). <code>@main</code> follows the latest commit and will move. For bundlers and frameworks, see the <a href="README.md">README</a>.</p>
     </div>
 
-    <div class="ps-card ps-card-bare" style="background: var(--ps-card); margin-top: 24px;">
-      <h3 class="ps-web-subtitle" style="font-weight: 600; margin-bottom: 12px;">Using it with an AI</h3>
-      <p class="ps-web-body">Building something with Claude, ChatGPT, or any other code-generating model? Point it at the system. The repo is public, so the model can fetch the rules and components directly.</p>
-      <p class="ps-web-body" style="margin-top: 16px;"><strong>For a Claude project (claude.ai), Cursor, or any system-prompt setup</strong>, paste this into the project knowledge or custom instructions:</p>
-      <div class="code-block" style="margin-top: 12px;">
-        <button class="copy-btn" type="button" aria-label="Copy prompt">Copy</button>
-        <pre class="ps-mono" style="padding: 20px; padding-right: 80px; background: var(--ps-paper); border: var(--ps-border); border-radius: var(--ps-radius-lg); font-size: 12px; overflow-x: auto; line-height: 1.6; white-space: pre-wrap;">Use the PocketSeed Design System for all UI and copy.
+    <div class="use-card">
+      <h3>With a code assistant</h3>
+      <p class="ps-web-body">The repo is public, so an assistant can read the rules directly. For a project's instructions or knowledge, paste:</p>
+      <div class="code-block">
+        <button class="copy-btn" type="button" aria-label="Copy instructions">Copy</button>
+        <pre>Use the Claimlayer Design System (by PocketSeed) for all UI and copy.
 
-Visual rules, components, and patterns:
+Visual rules, components and patterns:
   https://github.com/AGKDesigns/PocketSeed-Design-System-001/blob/main/DESIGN.md
 
-Voice, tone, terminology, and UX copy:
+Voice, tone, vocabulary and UX copy:
   https://github.com/AGKDesigns/PocketSeed-Design-System-001/blob/main/VOICE.md
 
-Browseable spec site (every component, every pattern):
+Spec site (every component, every screen):
   https://pocketseed-design-system.pages.dev
 
-Adopt the system in any HTML page with one line:
+Add it to any HTML page with one line:
 
   &lt;link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/AGKDesigns/PocketSeed-Design-System-001@v1/css/pocketseed.css"&gt;
+        href="https://cdn.jsdelivr.net/gh/AGKDesigns/PocketSeed-Design-System-001@v2/css/claimlayer.css"&gt;
 
-Then use the .ps-* classes. Read DESIGN.md before writing code,
-and VOICE.md before writing any user-facing text.</pre>
+Then use the .ps-* classes. Read DESIGN.md before writing code
+and VOICE.md before writing any text a person will read.</pre>
       </div>
-      <p class="ps-web-body" style="margin-top: 20px;"><strong>For Claude Code in a project repo</strong>, drop a reference into <code class="ps-mono">CLAUDE.md</code>:</p>
-      <div class="code-block" style="margin-top: 12px;">
+      <p class="ps-web-body" style="margin-top: 20px;">In a repo, point <code>CLAUDE.md</code> at it:</p>
+      <div class="code-block">
         <button class="copy-btn" type="button" aria-label="Copy CLAUDE.md snippet">Copy</button>
-        <pre class="ps-mono" style="padding: 20px; padding-right: 80px; background: var(--ps-paper); border: var(--ps-border); border-radius: var(--ps-radius-lg); font-size: 12px; overflow-x: auto; line-height: 1.6; white-space: pre-wrap;">## Design system
+        <pre>## Design system
 
-This project uses the PocketSeed Design System.
+This project uses the Claimlayer Design System (by PocketSeed).
 
-- Visual rules → https://github.com/AGKDesigns/PocketSeed-Design-System-001/blob/main/DESIGN.md
-- Voice & copy → https://github.com/AGKDesigns/PocketSeed-Design-System-001/blob/main/VOICE.md
-- Components → use .ps-* classes from
-  https://cdn.jsdelivr.net/gh/AGKDesigns/PocketSeed-Design-System-001@v1/css/pocketseed.css
+- Visual rules: https://github.com/AGKDesigns/PocketSeed-Design-System-001/blob/main/DESIGN.md
+- Voice and copy: https://github.com/AGKDesigns/PocketSeed-Design-System-001/blob/main/VOICE.md
+- Components: the .ps-* classes from
+  https://cdn.jsdelivr.net/gh/AGKDesigns/PocketSeed-Design-System-001@v2/css/claimlayer.css
 
 Read DESIGN.md before writing UI, and VOICE.md before writing copy.</pre>
       </div>
-      <p class="ps-web-small" style="margin-top: 16px; color: var(--ps-muted);"><a href="DESIGN.md" style="color: var(--ps-ink);">DESIGN.md</a> is written specifically for AI agents, direction, accent rule, surface rules, component vocabulary, common mistakes, and copy-paste pattern recipes.</p>
     </div>
   </section>
 
-  <footer>
-    <div class="ps-flex ps-items-center ps-gap-12">
-      <img src="assets/pocketseed-logo.png" alt="PocketSeed" />
-      <span>Design System v1 · 2026</span>
-    </div>
-    <span class="ps-mono" style="font-size: 12px;">pocketseed.io</span>
+  <footer class="site-foot">
+    <a class="ps-lockup" href="https://claimlayer.io" style="--ps-lockup-h: 20px;">
+      <img src="assets/claimlayer-fullmark.svg" alt="Claimlayer" />
+      <span class="ps-lockup-by">by PocketSeed</span>
+    </a>
+    <span>Design System v2 · 2026 · <span class="ps-mono">claimlayer.io</span></span>
   </footer>
 </main>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script>
+  if (window.lucide) lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('.copy-btn');
     if (!btn) return;
     var pre = btn.parentElement.querySelector('pre');
     if (!pre) return;
     var text = pre.textContent.replace(/\s+$/, '');
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(showCopied).catch(fallback);
-    } else {
-      fallback();
-    }
-    function showCopied() {
-      var prev = btn.textContent;
+    function done() {
       btn.textContent = 'Copied';
       btn.classList.add('copied');
-      setTimeout(function () {
-        btn.textContent = prev;
-        btn.classList.remove('copied');
-      }, 1500);
+      setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
     }
     function fallback() {
       var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showCopied(); } catch (err) {}
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) {}
       document.body.removeChild(ta);
     }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fallback);
+    else fallback();
   });
 </script>
 </body>

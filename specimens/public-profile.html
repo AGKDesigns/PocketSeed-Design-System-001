@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Public profile · Claimlayer Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/claimlayer-favicon.svg" />
+<link rel="stylesheet" href="../css/claimlayer.css" />
+<style>
+  .spec-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 24px; background: var(--ps-bg-page); color: var(--ps-on-ink-soft); font-family: var(--ps-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .spec-bar a { color: #ffffff; }
+  .spec-divider { max-width: 1152px; margin: 0 auto; padding: 72px 16px 28px; }
+  .spec-divider p { margin-top: 10px; max-width: 640px; font-size: 15px; color: var(--ps-ink-soft); }
+
+  /* ── The hosted profile ───────────────────────────────── */
+  .pf-banner { max-width: 1152px; margin: 0 auto; padding: 40px 16px 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .pf-brand { display: flex; align-items: center; gap: 18px; min-width: 0; }
+  .pf-avatar { width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; background: var(--ps-ink); color: #ffffff; display: grid; place-items: center; font-family: var(--ps-font-heading); font-size: 26px; font-weight: 600; }
+  .pf-name { font-family: var(--ps-font-heading); font-size: 38px; font-weight: 600; letter-spacing: var(--ps-tracking-heading); line-height: 1.1; }
+  .pf-facts { margin-top: 4px; font-size: 14px; color: var(--ps-muted); }
+  .pf-facts a { color: var(--ps-link); font-weight: 600; }
+  .pf-powered { font-size: 14px; gap: 8px; }
+  .pf-powered .word { display: inline-flex; align-items: center; gap: 5px; font-family: var(--ps-font-heading); font-size: 17px; font-weight: 600; letter-spacing: -0.025em; color: var(--ps-ink); }
+  .pf-powered img { height: 20px; }
+
+  .pf-shell { max-width: 1152px; margin: -56px auto 0; padding: 0 16px 64px; }
+  .pf-shell .ps-profile-card { box-shadow: 0 8px 32px rgba(11, 18, 32, 0.08); }
+  .ps-profile-rail { padding: 28px 16px; gap: 4px; }
+  .ps-profile-rail a { font-size: 15px; padding: 10px 16px; }
+  .pf-status { margin-top: 28px; padding-left: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .pf-status .on { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #1d6b45; }
+  .pf-status .on::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ps-ok-fg); flex-shrink: 0; }
+  .pf-status .rev { font-size: 12px; color: var(--ps-muted); }
+
+  .pf-main { min-width: 0; padding: 40px 48px 56px; display: flex; flex-direction: column; gap: 40px; }
+  .pf-sec-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .pf-sec-head h2 { font-size: 17px; font-weight: 600; color: var(--ps-ink); }
+  .pf-sec-head a { font-size: 14px; font-weight: 600; color: var(--ps-link); white-space: nowrap; }
+  .pf-note { margin: -8px 0 12px; font-size: 14px; color: var(--ps-muted); }
+
+  .pf-products { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .pf-product { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 10px 10px 16px; background: var(--ps-profile-surface); border-radius: 12px; }
+  .pf-product .pic { aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--ps-card); display: grid; place-items: center; color: var(--ps-muted); }
+  .pf-product .pic .ps-icon { color: var(--ps-muted); }
+  .pf-product .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .pf-product .name { padding: 0 6px; font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .pf-product .count { padding: 0 6px; margin-top: -8px; font-size: 12px; color: var(--ps-muted); }
+
+  .pf-claims { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .pf-claim { display: flex; align-items: center; gap: 16px; padding: 14px 18px; color: var(--ps-ink); text-decoration: none; }
+  .pf-claim:hover { color: var(--ps-ink); background: var(--ps-paper-warm); }
+  .pf-claim .text { flex: 1; min-width: 0; font-size: 16px; line-height: 1.4; }
+  .pf-claim .products { display: block; margin-top: 4px; font-family: var(--ps-font-sans); font-size: 14px; color: var(--ps-muted); }
+  .pf-claim .meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pf-claim .docs { font-size: 12px; color: var(--ps-muted); white-space: nowrap; }
+  .pf-claim .ps-icon { color: var(--ps-muted); }
+  .ps-evidence-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ps-ok-fg); }
+
+  .pf-tiles { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .pf-tile { padding: 18px 20px; background: var(--ps-profile-surface); border-radius: 14px; }
+  .pf-tile .n { font-family: var(--ps-font-heading); font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+  .pf-tile .l { font-size: 12px; color: var(--ps-muted); }
+  .pf-intro { margin: -8px 0 16px; font-size: 14px; color: var(--ps-muted); }
+  .pf-disclaimer { margin-top: 16px; font-size: 11.5px; line-height: 1.5; color: var(--ps-muted); }
+
+  .pf-foot { max-width: 1152px; margin: 0 auto; padding: 0 16px 72px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: var(--ps-muted); }
+  .pf-foot .who { display: flex; align-items: center; gap: 6px; }
+  .pf-foot .who img { height: 20px; width: auto; }
+  .pf-foot .who a.cl { font-family: var(--ps-font-heading); font-size: 16px; font-weight: 600; letter-spacing: -0.025em; color: var(--ps-ink); }
+  .pf-foot .who a.ps { font-weight: 500; color: var(--ps-ink); }
+  .pf-foot nav { display: flex; gap: 16px; font-size: 13px; }
+  .pf-foot nav a:hover { color: var(--ps-ink); text-decoration: underline; }
+
+  /* ── The same card as a modal over a brand's own site ── */
+  .host { position: relative; max-width: 1152px; margin: 0 auto 96px; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-md); overflow: hidden; background: #ffffff; }
+  .host-bar { height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: var(--ps-mute-bg); border-bottom: 1px solid var(--ps-line); font-family: var(--ps-font-mono); font-size: 12px; color: var(--ps-muted); }
+  .host-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--ps-line); }
+  .host-bar span { margin-left: 10px; }
+  .host-site { padding: 28px 40px 150px; font-family: Georgia, serif; color: #2a2a2a; }
+  .host-site .logo { font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .host-site .hero { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .host-site .hero img { border-radius: 4px; }
+  .host-site h3 { font-size: 34px; font-weight: 400; }
+  .host-site p { margin-top: 12px; font-size: 16px; line-height: 1.6; }
+  .host-scrim { position: absolute; inset: 37px 0 0 0; background: var(--ps-overlay); display: flex; align-items: flex-start; justify-content: center; padding: 48px 24px; }
+  .host-scrim .ps-profile-card { width: 100%; max-width: 920px; grid-template-columns: 200px 1fr; position: relative; }
+  .host-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--ps-radius-sm); color: var(--ps-ink); }
+  .host-close .ps-icon { color: var(--ps-ink); }
+  .host-close:hover { background: var(--ps-profile-surface); }
+  .host-scrim .ps-profile-rail { padding: 22px 12px; }
+  .host-scrim .ps-profile-rail a { font-size: 14px; padding: 8px 12px; }
+  .host-scrim .pf-mini-brand { display: flex; align-items: center; gap: 10px; padding: 0 12px 16px; font-family: var(--ps-font-heading); font-weight: 600; font-size: 17px; letter-spacing: -0.02em; }
+  .host-scrim .pf-mini-brand .pf-avatar { width: 30px; height: 30px; border-radius: 8px; font-size: 14px; }
+  .host-scrim .ps-powered { margin-top: auto; padding: 20px 12px 0; }
+
+  .cp { min-width: 0; padding: 28px 36px 32px; display: flex; flex-direction: column; gap: 20px; }
+  .cp-back { font-size: 13px; font-weight: 600; color: var(--ps-muted); }
+  .cp .cp-quote { font-size: 30px; line-height: 1.25; color: var(--ps-ink); }
+  .cp-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--ps-muted); }
+  .cp h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .cp p { font-size: 15px; line-height: 1.6; color: var(--ps-ink-soft); }
+  .cp .ps-evidence-row { background: var(--ps-profile-surface); border: 0; }
+  .cp .ps-evidence-date { font-family: var(--ps-font-sans); font-size: 12.5px; color: var(--ps-link); font-weight: 500; }
+  .cp .ps-evidence-date.priv { color: var(--ps-muted); font-weight: 400; }
+
+  @media (max-width: 960px) {
+    .pf-products, .pf-tiles { grid-template-columns: repeat(2, 1fr); }
+    .host-scrim .ps-profile-card { grid-template-columns: 1fr; }
+    .host-scrim .ps-powered, .host-scrim .pf-mini-brand { display: none; }
+  }
+  @media (max-width: 760px) {
+    .spec-bar .spec-name { display: none; }
+    .pf-banner { padding: 28px 16px 20px; }
+    .pf-banner .ps-powered { display: none; }
+    .pf-avatar { width: 48px; height: 48px; border-radius: 12px; font-size: 20px; }
+    .pf-name { font-size: 28px; }
+    .pf-facts { font-size: 13px; }
+    .pf-shell { margin-top: 0; padding: 0; }
+    .pf-shell .ps-profile-card { border-radius: 0; box-shadow: none; }
+    .ps-profile-rail { padding: 8px 12px; gap: 4px; }
+    .ps-profile-rail a { flex-shrink: 0; font-size: 13px; padding: 7px 12px; }
+    .pf-status { display: none; }
+    .pf-main { padding: 20px 16px 40px; gap: 32px; }
+    .pf-claim { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .pf-phone-credit { display: flex; justify-content: center; padding: 18px 16px; background: var(--ps-profile-rail); }
+    .pf-foot { flex-direction: column; padding-top: 20px; }
+    .host-site { padding: 20px 16px 520px; }
+    .host-site .hero { grid-template-columns: 1fr; }
+    .host-scrim { padding: 16px 0 0; align-items: flex-end; }
+    .host-scrim .ps-profile-card { border-radius: var(--ps-radius-md) var(--ps-radius-md) 0 0; }
+    .cp { padding: 20px 16px 24px; }
+    .host-scrim .ps-profile-rail { padding-right: 52px; }
+    .host-close { top: 10px; right: 8px; }
+    .cp .cp-quote { font-size: 24px; }
+  }
+  @media (min-width: 761px) { .pf-phone-credit { display: none; } }
+</style>
+</head>
+<body>
+<div class="spec-bar"><span>12 · Template<span class="spec-name"> · Public profile</span></span><a href="../index.html">← Design system</a></div>
+
+<div class="ps-profile">
+  <!-- Banner: the brand, full width, on the page grey -->
+  <header class="pf-banner">
+    <div class="pf-brand">
+      <span class="pf-avatar" aria-hidden="true">T</span>
+      <div style="min-width: 0;">
+        <h1 class="pf-name">Tidewell</h1>
+        <p class="pf-facts">Skincare made in small batches  ·  Melbourne, Australia  ·  <a href="#">Website ↗</a></p>
+      </div>
+    </div>
+    <p class="ps-powered pf-powered">Powered by <span class="word"><img src="../assets/claimlayer-mark.svg" alt="" />Claimlayer</span></p>
+  </header>
+
+  <div class="pf-shell">
+    <div class="ps-profile-card">
+      <nav class="ps-profile-rail" aria-label="Brand profile">
+        <a href="#" aria-current="page">Overview</a>
+        <a href="#">Products</a>
+        <a href="#">Claims</a>
+        <a href="#">How this works</a>
+        <div class="pf-status">
+          <span class="on">6 claims with evidence on file</span>
+          <span class="rev">Last reviewed 20 Nov 2026</span>
+        </div>
+      </nav>
+
+      <main class="pf-main">
+        <section>
+          <div class="pf-sec-head"><h2>Products</h2><a href="#">View all 7 products →</a></div>
+          <ul class="pf-products">
+            <li><div class="pf-product"><div class="pic"><img src="../assets/images/Hydrationsyrum.png" alt="" /></div><p class="name">Aqua Serum</p><p class="count">3 claims</p></div></li>
+            <li><div class="pf-product"><div class="pic"><img src="../assets/images/hydrosyrum.png" alt="" /></div><p class="name">Aqua Body Serum</p><p class="count">2 claims</p></div></li>
+            <li><div class="pf-product"><div class="pic"><i class="ps-icon ps-icon-lg" data-lucide="package"></i></div><p class="name">Daily Gel Cleanser</p><p class="count">2 claims</p></div></li>
+            <li><div class="pf-product"><div class="pic"><i class="ps-icon ps-icon-lg" data-lucide="package"></i></div><p class="name">Serum Refill Pouch</p><p class="count">1 claim</p></div></li>
+          </ul>
+        </section>
+
+        <section>
+          <div class="pf-sec-head"><h2>General claims</h2></div>
+          <p class="pf-note">Claims about Tidewell as a business, so they cover every product.</p>
+          <ul class="pf-claims">
+            <li><a class="ps-profile-row pf-claim" href="#claim"><span class="text ps-claim">“Our bottle is made from 100% recycled glass.”</span><span class="meta"><span class="ps-evidence-tag"><span class="dot"></span>Evidence on file</span><span class="docs">4 documents</span><i class="ps-icon ps-icon-sm" data-lucide="arrow-right"></i></span></a></li>
+            <li><a class="ps-profile-row pf-claim" href="#"><span class="text ps-claim">“Every formula is made in our own Melbourne workshop.”</span><span class="meta"><span class="ps-evidence-tag"><span class="dot"></span>Evidence on file</span><span class="docs">1 document</span><i class="ps-icon ps-icon-sm" data-lucide="arrow-right"></i></span></a></li>
+          </ul>
+        </section>
+
+        <section>
+          <div class="pf-sec-head"><h2>Product-specific claims</h2><a href="#">View all 4 product claims →</a></div>
+          <ul class="pf-claims">
+            <li><a class="ps-profile-row pf-claim" href="#"><span class="text ps-claim">“Hydrates for 48 hours.”<span class="products">Aqua Serum, Aqua Body Serum</span></span><span class="meta"><span class="ps-evidence-tag"><span class="dot"></span>Evidence on file</span><span class="docs">1 document</span><i class="ps-icon ps-icon-sm" data-lucide="arrow-right"></i></span></a></li>
+            <li><a class="ps-profile-row pf-claim" href="#"><span class="text ps-claim">“Fragrance-free.”<span class="products">Daily Gel Cleanser</span></span><span class="meta"><span class="ps-evidence-tag"><span class="dot"></span>Evidence on file</span><span class="docs">2 documents</span><i class="ps-icon ps-icon-sm" data-lucide="arrow-right"></i></span></a></li>
+          </ul>
+        </section>
+
+        <section>
+          <div class="pf-sec-head" style="margin-bottom: 8px;"><h2>Evidence on file</h2></div>
+          <p class="pf-intro">The documents behind these claims. Documents Tidewell keeps private aren't counted.</p>
+          <ul class="pf-tiles">
+            <li class="pf-tile"><p class="n">12</p><p class="l">Documents in total</p></li>
+            <li class="pf-tile"><p class="n">3</p><p class="l">Lab test reports</p></li>
+            <li class="pf-tile"><p class="n">4</p><p class="l">Certificates</p></li>
+            <li class="pf-tile"><p class="n">5</p><p class="l">Declarations</p></li>
+          </ul>
+          <p class="pf-disclaimer">Tidewell provided the evidence and approved each claim. Lab tests, certifications and other evidence come from the organisations that issued them.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="pf-phone-credit"><p class="ps-powered">Powered by <img src="../assets/claimlayer-mark.svg" alt="" /> <strong style="color: var(--ps-ink); font-family: var(--ps-font-heading);">Claimlayer</strong></p></div>
+
+  <footer class="pf-foot">
+    <span class="who"><img src="../assets/claimlayer-mark.svg" alt="" /><a class="cl" href="https://claimlayer.io">Claimlayer</a><span>by</span><a class="ps" href="https://pocketseed.io">PocketSeed</a></span>
+    <nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Privacy choices</a></nav>
+  </footer>
+
+  <!-- ── Modal over a brand's own site ── -->
+  <div class="spec-divider" id="claim">
+    <span class="ps-eyebrow">On the brand's own site</span>
+    <h2 class="ps-web-section" style="margin-top: 12px;">The same card, as a modal</h2>
+    <p>A visitor opens a claim from the brand's page. The card is the profile's own (.ps-profile-card.ps-profile-modal), here on a claim: the wording, the tag, why the brand says it and the documents behind it. On a phone it becomes a bottom sheet.</p>
+  </div>
+
+  <div class="host">
+    <div class="host-bar"><i></i><i></i><i></i><span>tidewell.example/aqua-serum</span></div>
+    <div class="host-site" aria-hidden="true">
+      <div class="logo">Tidewell</div>
+      <div class="hero">
+        <img src="../assets/images/Hydrationsyrum.png" alt="" />
+        <div><h3>Aqua Serum, 30 ml</h3><p>A light serum for every skin type, in a recycled glass bottle.</p></div>
+      </div>
+    </div>
+    <div class="host-scrim">
+      <div class="ps-profile-card ps-profile-modal" role="dialog" aria-modal="true" aria-label="Supporting information">
+        <nav class="ps-profile-rail" aria-label="Brand profile">
+          <div class="pf-mini-brand"><span class="pf-avatar" aria-hidden="true">T</span>Tidewell</div>
+          <a href="#">Overview</a>
+          <a href="#">Products</a>
+          <a href="#" aria-current="page">Claims</a>
+          <a href="#">How this works</a>
+          <p class="ps-powered">Powered by <img src="../assets/claimlayer-mark.svg" alt="" /> Claimlayer</p>
+        </nav>
+        <div class="cp">
+          <a class="cp-back" href="#">← All claims</a>
+          <p class="ps-claim cp-quote">“Our bottle is made from 100% recycled glass.”</p>
+          <div class="cp-tags"><span class="ps-evidence-tag"><span class="dot"></span>Evidence on file</span><span>Signed off by Tidewell on 24 Feb 2026</span></div>
+          <div>
+            <h3>Why Tidewell says this</h3>
+            <p>Our glass supplier declares that every Aqua bottle is made from post-consumer recycled glass, and an independent lab tested a production batch for its recycled content.</p>
+          </div>
+          <div>
+            <h3>Documents behind this claim</h3>
+            <div class="ps-evidence-list">
+              <div class="ps-evidence-row"><span class="ps-evidence-icon"><i class="ps-icon" data-lucide="factory"></i></span><div><div class="ps-evidence-title">Supplier declaration</div><div class="ps-evidence-sub">Glass supplier · 15 Apr 2026</div></div><a class="ps-evidence-date" href="#">Open ↗</a></div>
+              <div class="ps-evidence-row"><span class="ps-evidence-icon"><i class="ps-icon" data-lucide="flask-conical"></i></span><div><div class="ps-evidence-title">Lab test report</div><div class="ps-evidence-sub">Independent lab · Mar 2026</div></div><a class="ps-evidence-date" href="#">Open ↗</a></div>
+              <div class="ps-evidence-row"><span class="ps-evidence-icon"><i class="ps-icon" data-lucide="circle-check"></i></span><div><div class="ps-evidence-title">Scope certificate</div><div class="ps-evidence-sub">Recycled content certifier · valid to Mar 2027</div></div><span class="ps-evidence-date priv">Available on request</span></div>
+            </div>
+          </div>
+        </div>
+        <button class="host-close" type="button" aria-label="Close"><i class="ps-icon" data-lucide="x"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>if (window.lucide) lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });</script>
+</body>
+</html>

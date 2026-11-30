@@ -1,14 +1,90 @@
-/* Shared layout for specimen pages, not part of the design system itself */
+/* Shared chrome for the specimen pages. Not part of the design system itself.
+ * v2 tokens only: no hex values here, so the pages follow tokens.css. */
 
-.spec-shell { max-width: 1200px; margin: 0 auto; padding: 64px 48px 120px; }
-.spec-back { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ps-muted); margin-bottom: 32px; }
+body { background: var(--ps-paper); }
+
+.spec-shell { max-width: 1200px; margin: 0 auto; padding: 32px 48px 120px; }
+
+/* Top bar: the lockup on the left, the way back on the right */
+.spec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--ps-line);
+  --ps-lockup-h: 24px;
+}
+.spec-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ps-font-mono);
+  font-size: 12px;
+  letter-spacing: var(--ps-tracking-label);
+  text-transform: uppercase;
+  color: var(--ps-muted);
+}
 .spec-back:hover { color: var(--ps-ink); }
-.spec-title { display: flex; flex-direction: column; gap: 12px; margin-bottom: 56px; padding-bottom: 32px; border-bottom: 1px solid var(--ps-line); }
-.spec-section { margin: 56px 0 24px; padding-top: 16px; }
-.spec-section-title { font-size: 14px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ps-muted); font-weight: 500; }
-.spec-section h2 { font-size: 32px; font-weight: 600; letter-spacing: -0.018em; margin-top: 4px; }
-.spec-section p.spec-desc { font-size: 16px; color: var(--ps-ink-soft); line-height: 1.55; max-width: 640px; margin-top: 8px; }
+.spec-top .spec-back { margin-bottom: 0; }
+
+.spec-title {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 56px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--ps-line);
+}
+
+.spec-section { margin: 72px 0 24px; padding-top: 16px; }
+/* Section kicker: the mono eyebrow, with the layers glyph */
+.spec-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--ps-font-mono);
+  font-size: 12px;
+  font-weight: var(--ps-w-regular);
+  letter-spacing: var(--ps-tracking-label);
+  text-transform: uppercase;
+  color: var(--ps-ink-soft);
+}
+.spec-section-title::before {
+  content: "";
+  flex-shrink: 0;
+  width: 1.5em;
+  height: 0.84em;
+  border-radius: 2px;
+  background: linear-gradient(currentColor 0 20%, transparent 20% 40%, currentColor 40% 60%, transparent 60% 80%, currentColor 80% 100%);
+  opacity: 0.8;
+}
+.spec-section h2 {
+  font-family: var(--ps-font-heading);
+  font-size: 34px;
+  font-weight: var(--ps-w-semibold);
+  letter-spacing: var(--ps-tracking-heading);
+  line-height: 1.1;
+  color: var(--ps-ink);
+  margin-top: 12px;
+  text-wrap: balance;
+}
+.spec-section p.spec-desc { font-size: 16px; color: var(--ps-ink-soft); line-height: 1.6; max-width: 680px; margin-top: 12px; }
+
 .spec-grid { display: grid; gap: 16px; }
-.spec-frame { padding: 32px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-lg); }
-.spec-frame.dark { background: var(--ps-ink); color: var(--ps-paper); border-color: var(--ps-ink); }
+.spec-frame { padding: 32px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-md); }
+.spec-frame.dark { background: var(--ps-bg-page); color: var(--ps-paper); border-color: var(--ps-bg-page); }
 .spec-code { font-family: var(--ps-font-mono); font-size: 12px; color: var(--ps-muted); margin-top: 12px; word-break: break-all; }
+.spec-label { font-family: var(--ps-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ps-muted); }
+code.ps-mono { font-size: 0.88em; color: var(--ps-ink); background: var(--ps-paper-warm); padding: 1px 5px; border-radius: var(--ps-radius-xs); }
+
+@media (max-width: 720px) {
+  .spec-shell { padding: 20px 16px 80px; }
+  .spec-top { margin-bottom: 32px; }
+  .spec-title { margin-bottom: 40px; padding-bottom: 28px; }
+  .spec-section { margin-top: 56px; }
+  .spec-section h2 { font-size: 28px; }
+  .spec-frame { padding: 20px; }
+}

@@ -1,41 +1,47 @@
-/* PocketSeed Design System, Typography
+/* Claimlayer Design System, Typography
  * Two ramps: ".ps-h-*" for slide-scale, ".ps-web-*" for everyday screens.
- * Pair with serif italic emphasis (.ps-serif) and mono micro-type (.ps-mono).
+ * Headings are Funnel Display (semibold, tracked tight). A claim's own wording
+ * is Newsreader (.ps-claim). Labels are JetBrains Mono uppercase (.ps-eyebrow,
+ * .ps-label-mono). Everything else is Inter.
  */
 
 /* ── Slide-scale ramp (1920×1080 stage) ────────────────────── */
 
 .ps-h-mega {
+  font-family: var(--ps-font-heading);
   font-size: var(--ps-fs-mega);
   line-height: 0.9;
-  font-weight: var(--ps-w-bold);
+  font-weight: var(--ps-w-semibold);
   letter-spacing: -0.045em;
   color: var(--ps-ink);
   font-feature-settings: var(--ps-features-tnum);
 }
 
 .ps-h-display {
+  font-family: var(--ps-font-heading);
   font-size: var(--ps-fs-display);
   line-height: 0.95;
-  font-weight: var(--ps-w-bold);
-  letter-spacing: -0.035em;
+  font-weight: var(--ps-w-semibold);
+  letter-spacing: var(--ps-tracking-display);
   color: var(--ps-ink);
 }
 
 .ps-h-title {
+  font-family: var(--ps-font-heading);
   font-size: var(--ps-fs-title);
   line-height: 1.02;
-  font-weight: var(--ps-w-bold);
-  letter-spacing: -0.025em;
+  font-weight: var(--ps-w-semibold);
+  letter-spacing: var(--ps-tracking-display);
   color: var(--ps-ink);
   text-wrap: balance;
 }
 
 .ps-h-section {
+  font-family: var(--ps-font-heading);
   font-size: var(--ps-fs-section);
   line-height: 1.05;
   font-weight: var(--ps-w-semibold);
-  letter-spacing: -0.018em;
+  letter-spacing: var(--ps-tracking-heading);
   color: var(--ps-ink);
   text-wrap: balance;
 }
@@ -75,39 +81,71 @@
   color: var(--ps-muted);
 }
 
-/* Eyebrow / kicker, sits above headlines */
+/* Eyebrow / kicker, sits above headlines. Mono, uppercase, ink, led by the
+ * three-bar "layers" glyph from the Claimlayer mark. Add .ps-eyebrow-plain to
+ * drop the glyph (inside cards, tables, tight spots). */
 .ps-eyebrow {
-  font-size: var(--ps-fs-eyebrow);
-  font-weight: var(--ps-w-medium);
-  color: var(--ps-accent);
-  letter-spacing: 0.12em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--ps-font-mono);
+  font-size: 12px;
+  font-weight: var(--ps-w-regular);
+  color: var(--ps-ink-soft);
+  letter-spacing: var(--ps-tracking-label);
   text-transform: uppercase;
   font-feature-settings: var(--ps-features-tnum);
 }
-
+.ps-eyebrow::before {
+  content: "";
+  flex-shrink: 0;
+  width: 1.5em;
+  height: 0.84em;
+  border-radius: 2px;
+  background: linear-gradient(currentColor 0 20%, transparent 20% 40%, currentColor 40% 60%, transparent 60% 80%, currentColor 80% 100%);
+  opacity: 0.8;
+}
+.ps-eyebrow.ps-eyebrow-plain::before { display: none; }
 .ps-eyebrow.ps-muted { color: var(--ps-muted); }
+/* Web size is 12px; slides scale it up */
+.ps-slide .ps-eyebrow, .ps-stage .ps-eyebrow { font-size: var(--ps-fs-eyebrow); }
+
+/* Mono label: a small uppercase caption (column heads, dates, meta lines) */
+.ps-label-mono {
+  font-family: var(--ps-font-mono);
+  font-size: 11px;
+  font-weight: var(--ps-w-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ps-muted);
+}
 
 /* ── Web-scale ramp (everyday product screens) ─────────────── */
 
 .ps-web-display {
+  font-family: var(--ps-font-heading);
   font-size: var(--ps-web-display);
-  line-height: 1.02;
-  font-weight: var(--ps-w-bold);
-  letter-spacing: -0.03em;
+  line-height: 0.98;
+  color: var(--ps-ink);
+  font-weight: var(--ps-w-semibold);
+  letter-spacing: var(--ps-tracking-display);
   text-wrap: balance;
 }
 .ps-web-title {
+  font-family: var(--ps-font-heading);
   font-size: var(--ps-web-title);
-  line-height: 1.05;
-  font-weight: var(--ps-w-bold);
-  letter-spacing: -0.02em;
+  line-height: 1.04;
+  color: var(--ps-ink);
+  font-weight: var(--ps-w-semibold);
+  letter-spacing: -0.032em;
   text-wrap: balance;
 }
 .ps-web-section {
+  font-family: var(--ps-font-heading);
   font-size: var(--ps-web-section);
   line-height: 1.15;
   font-weight: var(--ps-w-semibold);
-  letter-spacing: -0.015em;
+  letter-spacing: var(--ps-tracking-heading);
   text-wrap: balance;
 }
 .ps-web-subtitle {
@@ -119,7 +157,8 @@
 }
 .ps-web-lead {
   font-size: var(--ps-web-lead);
-  line-height: 1.45;
+  line-height: 1.55;
+  max-width: 560px;
   color: var(--ps-ink-soft);
   text-wrap: pretty;
 }
@@ -136,15 +175,40 @@
 
 /* ── Decorative type modifiers ─────────────────────────────── */
 
+/* A claim's own wording, quoted: Newsreader, upright, ink. Use it wherever
+ * the words a brand says appear (claim cards, the public profile, decks).
+ * Never for our own headings. */
+.ps-claim {
+  font-family: var(--ps-font-claim);
+  font-weight: var(--ps-w-regular);
+  font-style: normal;
+  letter-spacing: -0.005em;
+  color: var(--ps-ink);
+  text-wrap: pretty;
+}
+
+/* v1 editorial accent. Kept so old decks render; it is now Newsreader
+ * italic. New work: don't reach for it, use .ps-claim or .ps-hl. */
 .ps-serif {
   font-family: var(--ps-font-serif);
   font-style: italic;
-  /* Playfair Display has true italic at every weight, so we use 700 for an
-   * accent that holds its ground against the surrounding 600/700 sans
-   * headlines. No synthesis. */
-  font-weight: var(--ps-w-bold);
-  letter-spacing: -0.02em;
+  font-weight: var(--ps-w-regular);
+  letter-spacing: -0.01em;
 }
+
+/* Highlighter: the low band behind a word, as on claimlayer.io's hero
+ * ("every claim"). Default green; outcome modifiers colour it. One per
+ * headline, at most. */
+.ps-hl {
+  --ps-hl: var(--ps-ok-mark);
+  background-image: linear-gradient(transparent 52%, var(--ps-hl) 52%, var(--ps-hl) 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 2px;
+}
+.ps-hl-over { --ps-hl: var(--ps-over-mark); }
+.ps-hl-need { --ps-hl: var(--ps-need-mark); }
+.ps-hl-inc  { --ps-hl: var(--ps-inc-mark); }
 
 /* ── Per-language overrides ────────────────────────────────────
  * When the document (or a subtree) declares lang="ja|zh|ko", redefine
@@ -169,8 +233,8 @@
   --ps-font-sans: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }
 
-/* CJK scripts have no italic convention — and Playfair Display has no CJK
- * coverage anyway. Inside a localised passage, drop the italic + serif and
+/* CJK scripts have no italic convention, and Newsreader has no CJK
+ * coverage. Inside a localised passage, drop the italic + serif and
  * keep the accent colour as the emphasis cue (set inline at usage). */
 .ps-serif:lang(ja),
 .ps-serif:lang(zh),
@@ -180,6 +244,15 @@
   font-weight: var(--ps-w-bold);
   letter-spacing: 0;
 }
+
+/* Funnel Display is tracked tight for Latin; a CJK heading falls through to
+ * Noto Sans and tight tracking cramps it. */
+:lang(ja) :is(.ps-h-mega, .ps-h-display, .ps-h-title, .ps-h-section, .ps-web-display, .ps-web-title, .ps-web-section),
+:lang(zh) :is(.ps-h-mega, .ps-h-display, .ps-h-title, .ps-h-section, .ps-web-display, .ps-web-title, .ps-web-section),
+:lang(ko) :is(.ps-h-mega, .ps-h-display, .ps-h-title, .ps-h-section, .ps-web-display, .ps-web-title, .ps-web-section) {
+  letter-spacing: 0;
+}
+.ps-claim:lang(ja) { font-family: 'Noto Serif JP', var(--ps-font-claim); }
 
 .ps-mono {
   font-family: var(--ps-font-mono);
@@ -195,5 +268,7 @@
 .ps-text-accent  { color: var(--ps-accent); }
 .ps-text-teal    { color: var(--ps-teal); }
 .ps-text-green   { color: var(--ps-green-deep); }
+.ps-text-link    { color: var(--ps-link); }
+.ps-font-heading { font-family: var(--ps-font-heading); letter-spacing: var(--ps-tracking-heading); }
 .ps-uppercase    { text-transform: uppercase; }
 .ps-text-center  { text-align: center; }

@@ -3,23 +3,32 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Forms & Web App · PocketSeed Design System</title>
-<link rel="stylesheet" href="../css/pocketseed.css" />
+<title>Forms & Web App · Claimlayer Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/claimlayer-favicon.svg" />
+<link rel="stylesheet" href="../css/claimlayer.css" />
 <link rel="stylesheet" href="_specimen.css" />
 <style>
   .demo-grid { display: grid; gap: 16px; }
   .two-col { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-  .modal-host { position: relative; min-height: 360px; padding: 24px; background: var(--ps-paper-warm); border: var(--ps-border); border-radius: var(--ps-radius-lg); overflow: hidden; }
+  .demo-label { font-family: var(--ps-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ps-muted); }
+  .table-scroll { overflow-x: auto; }
+  /* On a phone the tab row scrolls sideways rather than wrapping */
+  .ps-tabs { overflow-x: auto; scrollbar-width: none; }
+  .ps-tab { white-space: nowrap; }
+  .modal-host { position: relative; min-height: 380px; padding: 24px; background: var(--ps-paper-warm); border: var(--ps-border); border-radius: var(--ps-radius-lg); overflow: hidden; }
   .modal-host .ps-modal-overlay { position: absolute; inset: 0; }
 </style>
 </head>
 <body>
 <main class="spec-shell">
-  <a class="spec-back" href="../index.html">← Back to system</a>
+  <header class="spec-top">
+    <a class="ps-lockup" href="../index.html"><img src="../assets/claimlayer-fullmark.svg" alt="Claimlayer" /><span class="ps-lockup-by">by PocketSeed</span></a>
+    <a class="spec-back" href="../index.html">← Back to system</a>
+  </header>
   <div class="spec-title">
-    <span class="ps-eyebrow" style="font-size: 12px;">Seed 07 · Components</span>
+    <span class="ps-eyebrow">Seed 07 · Components</span>
     <h1 class="ps-web-title">Forms & web app</h1>
-    <p class="ps-web-lead" style="max-width: 720px;">Inputs, selects, checkboxes, dropdowns, alerts, modals, avatars, tabs. The starter kit for any product UI built on the PocketSeed system.</p>
+    <p class="ps-web-lead" style="max-width: 720px;">Inputs, selects, checkboxes, dropdowns, alerts, modals, avatars, tabs. The starter kit for the Claimlayer app and anything built on the system. Square-ish 6px corners, hairline borders, blue focus rings.</p>
   </div>
 
   <section class="spec-section">
@@ -28,8 +37,8 @@
     <div class="spec-frame demo-grid two-col" style="margin-top: 24px;">
       <div class="ps-field">
         <label class="ps-label" for="ex-email">Email <span class="ps-label-hint">required</span></label>
-        <input class="ps-input" id="ex-email" type="email" placeholder="you@company.com" />
-        <span class="ps-helper">We never share your email.</span>
+        <input class="ps-input" id="ex-email" type="email" placeholder="you@corrowen.com" />
+        <span class="ps-helper">We use it to send sign-off requests.</span>
       </div>
       <div class="ps-field">
         <label class="ps-label" for="ex-pw">Password</label>
@@ -39,30 +48,30 @@
         <label class="ps-label" for="ex-search">Search</label>
         <div class="ps-input-group">
           <span class="ps-input-prefix">⌕</span>
-          <input class="ps-input" id="ex-search" type="search" placeholder="Search credentials, products…" />
+          <input class="ps-input" id="ex-search" type="search" placeholder="Search claims, products, evidence…" />
           <span class="ps-input-suffix ps-mono">⌘K</span>
         </div>
       </div>
       <div class="ps-field">
-        <label class="ps-label" for="ex-amt">Amount</label>
+        <label class="ps-label" for="ex-amt">Recycled content</label>
         <div class="ps-input-group">
-          <span class="ps-input-prefix">$</span>
-          <input class="ps-input" id="ex-amt" type="number" placeholder="0" />
-          <span class="ps-input-suffix">USD</span>
+          <span class="ps-input-prefix">Shell</span>
+          <input class="ps-input" id="ex-amt" type="number" value="64" />
+          <span class="ps-input-suffix">%</span>
         </div>
       </div>
       <div class="ps-field" style="grid-column: 1 / -1;">
-        <label class="ps-label" for="ex-bio">Tell us what you're building</label>
-        <textarea class="ps-textarea" id="ex-bio" placeholder="A few sentences is fine…"></textarea>
+        <label class="ps-label" for="ex-bio">Claim wording</label>
+        <textarea class="ps-textarea" id="ex-bio">Shell made from 100% recycled polyester.</textarea>
       </div>
       <div class="ps-field">
-        <label class="ps-label" for="ex-err">Field with error</label>
-        <input class="ps-input" id="ex-err" type="text" aria-invalid="true" value="ac.me" />
-        <span class="ps-helper ps-error">That doesn't look like a valid domain.</span>
+        <label class="ps-label" for="ex-err">Website</label>
+        <input class="ps-input" id="ex-err" type="text" aria-invalid="true" value="corrowen" />
+        <span class="ps-helper ps-error">That doesn't look like a web address.</span>
       </div>
       <div class="ps-field">
-        <label class="ps-label" for="ex-disabled">Disabled</label>
-        <input class="ps-input" id="ex-disabled" type="text" value="Read-only value" disabled />
+        <label class="ps-label" for="ex-disabled">Workspace</label>
+        <input class="ps-input" id="ex-disabled" type="text" value="Corrowen" disabled />
       </div>
     </div>
   </section>
@@ -72,19 +81,19 @@
     <h2>Native select with custom chevron</h2>
     <div class="spec-frame demo-grid two-col" style="margin-top: 24px;">
       <div class="ps-field">
-        <label class="ps-label" for="ex-sel">Plan</label>
+        <label class="ps-label" for="ex-sel">Channel</label>
         <select class="ps-select" id="ex-sel">
-          <option>Starter, $0/mo</option>
-          <option selected>Team, $49/mo</option>
-          <option>Business, $199/mo</option>
+          <option selected>Website · product pages</option>
+          <option>Packaging</option>
+          <option>Marketplace listing</option>
         </select>
       </div>
       <div class="ps-field">
-        <label class="ps-label" for="ex-region">Region</label>
+        <label class="ps-label" for="ex-region">Market</label>
         <select class="ps-select" id="ex-region">
-          <option>EU (Frankfurt)</option>
-          <option>US (Virginia)</option>
-          <option>AU (Sydney)</option>
+          <option>Australia</option>
+          <option>European Union</option>
+          <option>United Kingdom</option>
         </select>
       </div>
     </div>
@@ -95,54 +104,54 @@
     <h2>Checkboxes, radios, switches</h2>
     <div class="demo-grid two-col" style="margin-top: 24px;">
       <div class="spec-frame">
-        <div class="ps-mono" style="font-size: 12px; color: var(--ps-muted); margin-bottom: 12px;">.ps-check-row + .ps-checkbox</div>
+        <div class="demo-label" style="margin-bottom: 12px;">.ps-check-row + .ps-checkbox</div>
         <div style="display: flex; flex-direction: column; gap: 14px;">
           <label class="ps-check-row">
             <input class="ps-checkbox" type="checkbox" checked />
             <span class="ps-check-content">
-              <span class="ps-check-label">Send me product updates</span>
-              <span class="ps-check-helper">Roughly one email per month, no fluff.</span>
+              <span class="ps-check-label">Email me when an outcome changes</span>
+              <span class="ps-check-helper">One email per change, with what changed.</span>
             </span>
           </label>
           <label class="ps-check-row">
             <input class="ps-checkbox" type="checkbox" />
             <span class="ps-check-content">
-              <span class="ps-check-label">Notify my team about new credentials</span>
+              <span class="ps-check-label">Tell my team when new evidence arrives</span>
             </span>
           </label>
         </div>
       </div>
       <div class="spec-frame">
-        <div class="ps-mono" style="font-size: 12px; color: var(--ps-muted); margin-bottom: 12px;">.ps-check-row + .ps-radio</div>
+        <div class="demo-label" style="margin-bottom: 12px;">.ps-check-row + .ps-radio</div>
         <div style="display: flex; flex-direction: column; gap: 14px;">
           <label class="ps-check-row">
             <input class="ps-radio" type="radio" name="visibility" checked />
             <span class="ps-check-content">
-              <span class="ps-check-label">Public</span>
-              <span class="ps-check-helper">Anyone with the link can view.</span>
+              <span class="ps-check-label">On the public profile</span>
+              <span class="ps-check-helper">Anyone can see the claim and that evidence is on file.</span>
             </span>
           </label>
           <label class="ps-check-row">
             <input class="ps-radio" type="radio" name="visibility" />
             <span class="ps-check-content">
               <span class="ps-check-label">Private</span>
-              <span class="ps-check-helper">Only invited collaborators.</span>
+              <span class="ps-check-helper">Only people in this workspace.</span>
             </span>
           </label>
         </div>
       </div>
       <div class="spec-frame" style="grid-column: 1 / -1;">
-        <div class="ps-mono" style="font-size: 12px; color: var(--ps-muted); margin-bottom: 16px;">.ps-switch</div>
+        <div class="demo-label" style="margin-bottom: 16px;">.ps-switch</div>
         <div style="display: flex; flex-direction: column; gap: 12px;">
           <label class="ps-switch">
             <input type="checkbox" checked />
             <span class="ps-switch-track"></span>
-            <span style="font-size: 14px;">Auto-publish credentials when signed</span>
+            <span style="font-size: 14px;">Recheck claims when their evidence changes</span>
           </label>
           <label class="ps-switch">
             <input type="checkbox" />
             <span class="ps-switch-track"></span>
-            <span style="font-size: 14px;">Email me when a viewer asks the AI a question</span>
+            <span style="font-size: 14px;">Email me when a response pack is opened</span>
           </label>
         </div>
       </div>
@@ -157,9 +166,9 @@
       <details class="ps-dropdown">
         <summary class="ps-btn">Account ▾</summary>
         <div class="ps-menu">
-          <div class="ps-menu-label">Signed in as alex@pocketseed.io</div>
+          <div class="ps-menu-label">Signed in as you@corrowen.com</div>
           <button class="ps-menu-item">Profile <span class="ps-menu-shortcut">⌘P</span></button>
-          <button class="ps-menu-item">Team settings</button>
+          <button class="ps-menu-item">Workspace settings</button>
           <button class="ps-menu-item">Billing</button>
           <div class="ps-menu-divider"></div>
           <button class="ps-menu-item">Documentation ↗</button>
@@ -172,14 +181,14 @@
       <details class="ps-dropdown">
         <summary class="ps-btn ps-btn-ghost">Filter ▾</summary>
         <div class="ps-menu">
-          <button class="ps-menu-item">All credentials</button>
-          <button class="ps-menu-item">Verified only</button>
-          <button class="ps-menu-item">Drafts</button>
+          <button class="ps-menu-item">All claims</button>
+          <button class="ps-menu-item">Needs evidence</button>
+          <button class="ps-menu-item">Over-claim</button>
           <div class="ps-menu-divider"></div>
-          <div class="ps-menu-label">Tags</div>
-          <button class="ps-menu-item">Carbon</button>
-          <button class="ps-menu-item">Lab results</button>
-          <button class="ps-menu-item">Audit</button>
+          <div class="ps-menu-label">Channels</div>
+          <button class="ps-menu-item">Website</button>
+          <button class="ps-menu-item">Packaging</button>
+          <button class="ps-menu-item">Marketplace</button>
         </div>
       </details>
     </div>
@@ -192,29 +201,29 @@
       <div class="ps-alert ps-alert-info">
         <span class="ps-alert-icon"></span>
         <div class="ps-alert-body">
-          <div class="ps-alert-title">Heads up, your trial ends in 7 days</div>
-          Add a payment method to keep your credentials live and shareable.
+          <div class="ps-alert-title">3 claims need evidence</div>
+          All three are on the Field Jacket page.
         </div>
       </div>
       <div class="ps-alert ps-alert-success">
         <span class="ps-alert-icon"></span>
         <div class="ps-alert-body">
-          <div class="ps-alert-title">Credential signed</div>
-          The 2026 Carbon Footprint credential is now live at pocketseed.io/c/cf-2026-acme.
+          <div class="ps-alert-title">Signed off</div>
+          "Our bottle is made from 100% recycled glass" is on the public profile.
         </div>
       </div>
       <div class="ps-alert ps-alert-warn">
         <span class="ps-alert-icon"></span>
         <div class="ps-alert-body">
           <div class="ps-alert-title">Evidence expiring</div>
-          Lab Results · Batch 042 expires on 30 Jun 2026. Renew to keep the credential verifiable.
+          The GOTS scope certificate expires on 3 Dec 2026. Two claims rely on it.
         </div>
       </div>
       <div class="ps-alert ps-alert-error">
         <span class="ps-alert-icon"></span>
         <div class="ps-alert-body">
-          <div class="ps-alert-title">Couldn't publish</div>
-          Two evidence files failed to upload. Retry or remove them to continue.
+          <div class="ps-alert-title">Two files didn't upload</div>
+          glass.pdf and PCR content.pdf are still on your computer.
         </div>
       </div>
     </div>
@@ -228,16 +237,16 @@
       <div class="ps-modal-overlay">
         <div class="ps-modal-card">
           <header class="ps-modal-header">
-            <h3>Publish credential?</h3>
+            <h3>Publish to the public profile?</h3>
             <button class="ps-modal-close" aria-label="Close">✕</button>
           </header>
           <div class="ps-modal-body">
-            <p>Once published, this credential gets a permanent URL and can be shared publicly. The signed evidence cannot be modified after publishing, only revoked.</p>
+            <p>Anyone will see this claim and that evidence is on file. The documents stay private unless you add them to a response pack.</p>
             <div style="margin-top: 16px;">
               <label class="ps-check-row">
                 <input class="ps-checkbox" type="checkbox" />
                 <span class="ps-check-content">
-                  <span class="ps-check-label">Notify co-signers by email</span>
+                  <span class="ps-check-label">Tell the 9 people on this claim</span>
                 </span>
               </label>
             </div>
@@ -261,9 +270,9 @@
       <span class="ps-avatar" style="--ps-avatar-size: 64px;">AC</span>
       <div class="ps-avatar-stack">
         <span class="ps-avatar">AC</span>
-        <span class="ps-avatar" style="background: var(--ps-grad-leaf);">SM</span>
-        <span class="ps-avatar" style="background: linear-gradient(135deg, var(--ps-purple), var(--ps-blue));">JR</span>
-        <span class="ps-avatar" style="background: var(--ps-ink); color: var(--ps-paper);">+4</span>
+        <span class="ps-avatar" style="background: var(--ps-seed);">SM</span>
+        <span class="ps-avatar" style="background: var(--ps-blue);">JR</span>
+        <span class="ps-avatar" style="background: var(--ps-paper-warm); color: var(--ps-ink);">+6</span>
       </div>
     </div>
   </section>
@@ -271,34 +280,34 @@
   <section class="spec-section">
     <span class="spec-section-title">Tabs</span>
     <h2>Tabbed navigation</h2>
-    <p class="spec-desc">Plain text by default. Add a Lucide icon when the label benefits from a visual cue at a glance — admin-style sections, settings, dense navigation. Skip them for short, obvious labels.</p>
+    <p class="spec-desc">Plain text by default; the selected tab turns ink with an accent underline. Add a Lucide icon when the label benefits from a visual cue at a glance — admin-style sections, settings, dense navigation. Skip them for short, obvious labels.</p>
 
     <div class="spec-frame" style="margin-top: 24px;">
-      <div class="ps-mono" style="font-size: 12px; color: var(--ps-muted); margin-bottom: 14px;">Without icons · text only</div>
+      <div class="demo-label" style="margin-bottom: 14px;">Without icons · text only</div>
       <div class="ps-tabs" role="tablist">
         <button class="ps-tab" role="tab" aria-selected="true">Overview</button>
         <button class="ps-tab" role="tab" aria-selected="false">Evidence</button>
-        <button class="ps-tab" role="tab" aria-selected="false">Co-signers</button>
-        <button class="ps-tab" role="tab" aria-selected="false">Activity</button>
+        <button class="ps-tab" role="tab" aria-selected="false">Sign-off</button>
+        <button class="ps-tab" role="tab" aria-selected="false">History</button>
         <button class="ps-tab" role="tab" aria-selected="false">Settings</button>
       </div>
       <div style="padding: 20px 0 8px; color: var(--ps-ink-soft); font-size: 14px;">Tab panel content goes here.</div>
     </div>
 
     <div class="spec-frame" style="margin-top: 16px;">
-      <div class="ps-mono" style="font-size: 12px; color: var(--ps-muted); margin-bottom: 14px;">With icons · same labels, easier to scan</div>
+      <div class="demo-label" style="margin-bottom: 14px;">With icons · same labels, easier to scan</div>
       <div class="ps-tabs" role="tablist">
         <button class="ps-tab" role="tab" aria-selected="true">
           <i class="ps-icon" data-lucide="layout-grid"></i>Overview
         </button>
         <button class="ps-tab" role="tab" aria-selected="false">
-          <i class="ps-icon" data-lucide="file-check"></i>Evidence
+          <i class="ps-icon" data-lucide="paperclip"></i>Evidence
         </button>
         <button class="ps-tab" role="tab" aria-selected="false">
-          <i class="ps-icon" data-lucide="users"></i>Co-signers
+          <i class="ps-icon" data-lucide="pen-line"></i>Sign-off
         </button>
         <button class="ps-tab" role="tab" aria-selected="false">
-          <i class="ps-icon" data-lucide="activity"></i>Activity
+          <i class="ps-icon" data-lucide="history"></i>History
         </button>
         <button class="ps-tab" role="tab" aria-selected="false">
           <i class="ps-icon" data-lucide="settings"></i>Settings
@@ -311,48 +320,55 @@
   <section class="spec-section">
     <span class="spec-section-title">Table</span>
     <h2>Data table</h2>
-    <p class="spec-desc"><code class="ps-mono">.ps-table</code> is designed to live inside a white surface, a <code class="ps-mono">.ps-card</code>, a modal, an app pane, where the mono-uppercase header row reads as a column label rather than a heading. Header bg, hover, and selected states use the new neutral <code class="ps-mono">--ps-mute-*</code> tokens so the table never picks up a cream patch that clashes with the host card.</p>
+    <p class="spec-desc"><code class="ps-mono">.ps-table</code> is designed to live inside a white surface, a <code class="ps-mono">.ps-card</code>, a modal, an app pane, where the mono-uppercase header row reads as a column label rather than a heading. Header bg, hover, and selected states use the neutral <code class="ps-mono">--ps-mute-*</code> tokens so the table sits cleanly in the host card. Outcomes use outcome tags, never pills. On a phone, wrap the table so it scrolls sideways inside its card.</p>
     <div class="spec-frame" style="margin-top: 24px;">
-      <div class="ps-card" style="padding: 0; overflow: hidden;">
+      <div class="ps-card table-scroll" style="padding: 0;">
         <table class="ps-table">
           <thead>
             <tr>
-              <th>Credential</th>
-              <th>Status</th>
-              <th>Signers</th>
-              <th>Issued</th>
+              <th>Claim</th>
+              <th>Outcome</th>
+              <th>Product</th>
+              <th>Updated</th>
               <th></th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>2026 Carbon Footprint</td>
-              <td><span class="ps-pill ps-pill-accent ps-pill-sm"><span class="ps-dot-mini"></span>Verified</span></td>
-              <td>2</td>
-              <td>Mar 12 · 2026</td>
-              <td><button class="ps-btn ps-btn-ghost ps-btn-sm">Open ↗</button></td>
+              <td>Shell made from 100% recycled polyester</td>
+              <td><span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span></td>
+              <td>Field Jacket</td>
+              <td class="ps-mono">Today</td>
+              <td><button class="ps-btn ps-btn-ghost ps-btn-sm">Open</button></td>
             </tr>
             <tr data-state="selected">
-              <td>Lab Results · Batch 118</td>
-              <td><span class="ps-pill ps-pill-accent ps-pill-sm"><span class="ps-dot-mini"></span>Verified</span></td>
-              <td>1</td>
-              <td>Mar 02 · 2026</td>
-              <td><button class="ps-btn ps-btn-ghost ps-btn-sm">Open ↗</button></td>
+              <td>Our bottle is made from 100% recycled glass</td>
+              <td><span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span></td>
+              <td>Aqua Serum</td>
+              <td class="ps-mono">15 Apr 2026</td>
+              <td><button class="ps-btn ps-btn-ghost ps-btn-sm">Open</button></td>
             </tr>
             <tr>
-              <td>Scope 3 Supplier Audit</td>
-              <td><span class="ps-pill ps-pill-sm"><span class="ps-dot-mini" style="background: #c69f1d;"></span>Pending</span></td>
-              <td>4</td>
-              <td>·</td>
-              <td><button class="ps-btn ps-btn-ghost ps-btn-sm">Open ↗</button></td>
+              <td>Hydrates for 48 hours</td>
+              <td><span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>Inconclusive</span></td>
+              <td>Aqua Serum</td>
+              <td class="ps-mono">2 Mar 2026</td>
+              <td><button class="ps-btn ps-btn-ghost ps-btn-sm">Open</button></td>
+            </tr>
+            <tr>
+              <td>Dyed with plant-based colours</td>
+              <td><span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>Needs evidence</span></td>
+              <td>Field Jacket</td>
+              <td class="ps-mono">2 Mar 2026</td>
+              <td><button class="ps-btn ps-btn-ghost ps-btn-sm">Open</button></td>
             </tr>
           </tbody>
-        </table>
+</table>
       </div>
     </div>
   </section>
 </main>
-<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script>lucide.createIcons();</script>
 </body>
 </html>

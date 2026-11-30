@@ -3,273 +3,198 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Web app · PocketSeed Design System</title>
-<link rel="stylesheet" href="../css/pocketseed.css" />
+<title>App · Claimlayer Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/claimlayer-favicon.svg" />
+<link rel="stylesheet" href="../css/claimlayer.css" />
 <style>
-  /* Dark page frame, app floats inside it like the slide-template stage */
-  body {
-    background:
-      linear-gradient(rgba(247,244,236,0.06) 1px, transparent 1px) 0 0 / 45px 45px,
-      linear-gradient(90deg, rgba(247,244,236,0.06) 1px, transparent 1px) 0 0 / 45px 45px,
-      #0e1218;
-    margin: 0;
-    min-height: 100vh;
-    padding: 56px 32px 32px;
-    box-sizing: border-box;
+  .spec-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 24px; background: var(--ps-bg-page); color: var(--ps-on-ink-soft); font-family: var(--ps-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .spec-bar a { color: #ffffff; }
+
+  body { background: var(--ps-card); }
+  .app { display: grid; grid-template-columns: 248px 1fr; min-height: calc(100vh - 33px); }
+
+  /* Side rail: off-white, current item is a white card with a grey outline */
+  .rail { background: var(--ps-sidebar); border-right: 1px solid var(--ps-line); padding: 18px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .rail-brand { padding: 4px 10px 18px; }
+  .rail-ws { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-bottom: 14px; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-sm); background: var(--ps-card); font-size: 14px; font-weight: 500; }
+  .rail-ws .ws-mark { width: 24px; height: 24px; border-radius: 5px; background: var(--ps-ink); color: #ffffff; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+  .rail-ws .ps-icon { margin-left: auto; color: var(--ps-muted); }
+  .rail-label { padding: 14px 12px 6px; }
+  .rail a.item { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 1px solid transparent; border-radius: var(--ps-radius-sm); font-size: 14px; color: var(--ps-ink-soft); }
+  .rail a.item .ps-icon { color: var(--ps-muted); }
+  .rail a.item:hover { background: var(--ps-paper-warm); color: var(--ps-ink); }
+  .rail a.item[aria-current="page"] { background: var(--ps-card); border-color: var(--ps-line); color: var(--ps-ink); font-weight: 500; }
+  .rail a.item[aria-current="page"] .ps-icon { color: var(--ps-ink); }
+  .rail a.item .count { margin-left: auto; font-family: var(--ps-font-mono); font-size: 11px; color: var(--ps-muted); }
+  .rail-foot { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px; font-size: 13px; color: var(--ps-ink-soft); }
+
+  .main { min-width: 0; padding: 28px 40px 64px; }
+  .crumbs { font-size: 13px; color: var(--ps-muted); display: flex; gap: 6px; align-items: center; }
+  .crumbs a { color: var(--ps-link); }
+  .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 14px 0 24px; flex-wrap: wrap; }
+  .page-head h1 { font-family: var(--ps-font-heading); font-size: 34px; font-weight: 600; letter-spacing: var(--ps-tracking-heading); line-height: 1.1; }
+  .page-head p { margin-top: 6px; font-size: 15px; color: var(--ps-ink-soft); }
+  .page-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  .sum-card { padding: 16px 18px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-md); display: flex; flex-direction: column; gap: 10px; }
+  .sum-card .num { font-family: var(--ps-font-heading); font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+  .sum-card .ps-outcome { align-self: flex-start; }
+
+  .attention { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; margin-bottom: 24px; background: color-mix(in oklch, var(--ps-blue) 7%, var(--ps-card)); border: 1px solid color-mix(in oklch, var(--ps-blue) 25%, transparent); border-radius: var(--ps-radius-md); font-size: 14.5px; color: var(--ps-ink); }
+  .attention .ps-icon { color: var(--ps-blue); margin-top: 2px; flex-shrink: 0; }
+  .attention p { color: var(--ps-ink-soft); margin-top: 2px; }
+  .attention a { color: var(--ps-link); font-weight: 500; }
+
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .toolbar .ps-tabs { border-bottom: 0; }
+  .search { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border: var(--ps-border); border-radius: var(--ps-radius-sm); background: var(--ps-card); color: var(--ps-muted); font-size: 14px; min-width: 240px; }
+
+  .table-wrap { border: var(--ps-border); border-radius: var(--ps-radius-md); overflow: hidden; background: var(--ps-card); }
+  .ps-table td { vertical-align: top; }
+  .claim-cell { min-width: 300px; }
+  .claim-cell .ps-claim { font-size: 17px; line-height: 1.35; display: block; }
+  .claim-cell .sub { display: block; margin-top: 4px; font-size: 13px; color: var(--ps-muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .owner { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .owner .ps-avatar { width: 24px; height: 24px; font-size: 11px; }
+  .when { font-family: var(--ps-font-mono); font-size: 11.5px; color: var(--ps-muted); white-space: nowrap; }
+  .row-link { color: var(--ps-link); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+  .table-foot { display: flex; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--ps-line-soft); font-size: 13px; color: var(--ps-muted); }
+
+  /* Phone: the rail becomes a top bar, rows become stacked cards */
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; }
+    .rail { flex-direction: row; align-items: center; gap: 4px; overflow-x: auto; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--ps-line); }
+    .rail-brand, .rail-label, .rail-foot, .rail-ws, .rail a.item .count { display: none; }
+    .rail a.item { flex-shrink: 0; }
+    .main { padding: 20px 16px 48px; }
+    .summary { grid-template-columns: repeat(2, 1fr); }
   }
-  .meta { position: fixed; top: 16px; left: 32px; right: 32px; display: flex; justify-content: space-between; align-items: center; font-family: var(--ps-font-mono); font-size: 12px; color: rgba(247,244,236,0.6); pointer-events: none; z-index: 10; }
-  .meta a { pointer-events: auto; color: rgba(247,244,236,0.6); border: 1px solid rgba(247,244,236,0.2); padding: 6px 10px; border-radius: 6px; }
-  .meta a:hover { color: var(--ps-paper); }
-
-  /* App shell — floats inside the dark frame */
-  .app-shell { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 88px); background: var(--ps-paper); border-radius: var(--ps-radius-2xl); overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,0.45); }
-
-  /* Sidebar */
-  .app-sidebar { background: var(--ps-card); border-right: 1px solid var(--ps-line); display: flex; flex-direction: column; }
-  .app-sidebar-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 24px; border-bottom: 1px solid var(--ps-line-soft); }
-  .app-sidebar-head img { height: 22px; width: auto; }
-  .app-sidebar-head .collapse { width: 28px; height: 28px; border-radius: var(--ps-radius-sm); display: inline-flex; align-items: center; justify-content: center; color: var(--ps-muted); border: 0; background: transparent; cursor: pointer; }
-  .app-sidebar-head .collapse:hover { background: var(--ps-paper); color: var(--ps-ink); }
-
-  .app-nav { padding: 20px 12px; flex: 1; display: flex; flex-direction: column; gap: 24px; }
-  .app-nav-section { display: flex; flex-direction: column; gap: 2px; }
-  .app-nav-label { font-family: var(--ps-font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ps-muted); padding: 0 12px 8px; font-weight: 500; }
-  .app-nav-item { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: var(--ps-radius-md); font-size: 14px; font-weight: 500; color: var(--ps-ink-soft); cursor: pointer; transition: background var(--ps-dur-fast) var(--ps-ease), color var(--ps-dur-fast) var(--ps-ease); }
-  .app-nav-item:hover { background: var(--ps-paper); color: var(--ps-ink); }
-  .app-nav-item.active { background: color-mix(in oklch, var(--ps-accent-vivid) 18%, transparent); color: var(--ps-ink); }
-  .app-nav-item.active .ps-icon { color: var(--ps-accent); }
-  .app-nav-item .ps-icon { color: currentColor; --ps-icon-size: 16px; }
-
-  .app-sidebar-foot { padding: 12px; border-top: 1px solid var(--ps-line-soft); }
-  .user-profile { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--ps-radius-md); cursor: pointer; transition: background var(--ps-dur-fast) var(--ps-ease); }
-  .user-profile:hover { background: var(--ps-paper); }
-  .user-profile .ps-avatar { --ps-avatar-size: 28px; font-size: 11px; border: 0; }
-  .user-profile .email { flex: 1; font-size: 13px; color: var(--ps-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .user-profile .caret { color: var(--ps-muted); }
-
-  /* Main content */
-  .app-main { padding: 32px 40px 80px; max-width: 1280px; }
-  .app-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
-  .app-header h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; color: var(--ps-ink); line-height: 1.1; }
-
-  .app-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; gap: 16px; }
-  .app-toolbar .ps-input-group { max-width: 420px; flex: 1; background: var(--ps-card); }
-  .view-toggle { display: inline-flex; padding: 3px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-md); }
-  .view-toggle button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 30px; border: 0; background: transparent; border-radius: var(--ps-radius-sm); color: var(--ps-muted); cursor: pointer; transition: background var(--ps-dur-fast) var(--ps-ease), color var(--ps-dur-fast) var(--ps-ease); }
-  .view-toggle button:hover { color: var(--ps-ink); }
-  .view-toggle button.active { background: color-mix(in oklch, var(--ps-accent-vivid) 18%, transparent); color: var(--ps-accent); }
-
-  /* Credential grid */
-  .cred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-
-  .cred-card { background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-2xl); padding: 24px 26px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 32px -16px rgba(26, 37, 53, 0.18); transition: box-shadow var(--ps-dur-base) var(--ps-ease), transform var(--ps-dur-base) var(--ps-ease); }
-  .cred-card:hover { box-shadow: 0 18px 40px -18px rgba(26, 37, 53, 0.24); transform: translateY(-1px); }
-
-  /* Eyebrow + menu row at top of every credential card */
-  .cred-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .cred-eyebrow { font-family: var(--ps-font-mono); font-size: 11px; color: var(--ps-muted); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cred-menu { color: var(--ps-muted); width: 28px; height: 28px; border-radius: var(--ps-radius-sm); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-  .cred-menu:hover { background: var(--ps-paper); color: var(--ps-ink); }
-
-  .cred-title { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; color: var(--ps-ink); line-height: 1.25; }
-
-  .cred-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-
-  .cred-desc { font-size: 14px; line-height: 1.5; color: var(--ps-ink-soft); }
-
-  /* Provenance meta row: label + value × 3, divider above */
-  .cred-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 16px; border-top: 1px solid var(--ps-line-soft); margin-top: auto; }
-  .cred-meta-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .cred-meta-label { font-size: 12px; color: var(--ps-muted); display: inline-flex; align-items: center; gap: 6px; line-height: 1; }
-  .cred-meta-label .ps-icon { --ps-icon-size: 12px; color: var(--ps-muted); }
-  .cred-meta-value { font-size: 14px; font-weight: 600; color: var(--ps-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  .cred-card-foot { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding-top: 14px; }
-
-  /* Custom pill variants — one-off statuses for this app */
-  .pill-warn { background: #fdf0db; border-color: #f0d49b; color: #8a5a16; }
-  .pill-warn .ps-dot-mini { background: #c69f1d; }
-  .pill-error { background: #fdedea; border-color: #f3c4bc; color: #8a3022; }
-  .pill-error .ps-dot-mini { background: #c2382a; }
-  .pill-neutral { background: var(--ps-paper); color: var(--ps-ink-soft); }
-
-  @media (max-width: 1024px) {
-    .cred-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 720px) {
-    .app-shell { grid-template-columns: 1fr; }
-    .app-sidebar { display: none; }
-    .app-main { padding: 24px; }
+  @media (max-width: 700px) {
+    .spec-bar .spec-name { display: none; }
+    .page-head h1 { font-size: 28px; }
+    .search { min-width: 0; width: 100%; }
+    .ps-table thead { display: none; }
+    .ps-table, .ps-table tbody, .ps-table tr, .ps-table td { display: block; width: 100%; }
+    .ps-table tbody tr { padding: 14px 16px; border-bottom: 1px solid var(--ps-line-soft); }
+    .ps-table td { padding: 4px 0; border: 0; }
+    .claim-cell { min-width: 0; }
+    .ps-table tbody tr { display: grid; grid-template-columns: auto 1fr auto; column-gap: 12px; align-items: center; }
+    .ps-table td.claim-cell, .ps-table td[data-label="Outcome"] { grid-column: 1 / -1; }
+    .ps-table td[data-label="Outcome"] { padding-bottom: 6px; }
+    .ps-table td { width: auto; }
+    .toolbar .ps-tabs { overflow-x: auto; max-width: 100%; }
+    .toolbar .ps-tab { white-space: nowrap; }
   }
 </style>
 </head>
 <body>
+<div class="spec-bar"><span>11 · Template<span class="spec-name"> · App</span></span><a href="../index.html">← Design system</a></div>
 
-<div class="meta">
-  <a href="../index.html">← Back to system</a>
-  <span>WEB APP TEMPLATE · CREDENTIALS LIST</span>
-</div>
+<div class="app">
+  <nav class="rail" aria-label="Workspace">
+    <div class="rail-brand"><a class="ps-lockup" href="#" style="--ps-lockup-h: 22px;"><img src="../assets/claimlayer-fullmark.svg" alt="Claimlayer" /></a></div>
+    <div class="rail-ws"><span class="ws-mark">C</span>Corrowen<i class="ps-icon ps-icon-sm" data-lucide="chevrons-up-down"></i></div>
+    <a class="item" href="#"><i class="ps-icon" data-lucide="layout-grid"></i>Overview</a>
+    <a class="item" href="#" aria-current="page"><i class="ps-icon" data-lucide="quote"></i>Claims<span class="count">24</span></a>
+    <a class="item" href="#"><i class="ps-icon" data-lucide="package"></i>Products<span class="count">8</span></a>
+    <a class="item" href="#"><i class="ps-icon" data-lucide="folder-open"></i>Evidence<span class="count">41</span></a>
+    <a class="item" href="#"><i class="ps-icon" data-lucide="pen-line"></i>Sign-off<span class="count">2</span></a>
+    <span class="ps-label-mono rail-label">Share</span>
+    <a class="item" href="#"><i class="ps-icon" data-lucide="send"></i>Response packs</a>
+    <a class="item" href="#"><i class="ps-icon" data-lucide="globe"></i>Public profile</a>
+    <a class="item" href="#"><i class="ps-icon" data-lucide="settings"></i>Settings</a>
+    <div class="rail-foot"><span class="ps-avatar" style="width: 26px; height: 26px; font-size: 11px;">MA</span>Mia Andersen</div>
+  </nav>
 
-<div class="app-shell">
-
-  <!-- ─────────── Sidebar ─────────── -->
-  <aside class="app-sidebar">
-    <div class="app-sidebar-head">
-      <img src="../assets/pocketseed-logo.png" alt="PocketSeed" />
-      <button class="collapse" aria-label="Collapse sidebar"><i class="ps-icon" data-lucide="panel-left-close"></i></button>
-    </div>
-
-    <nav class="app-nav">
-      <div class="app-nav-section">
-        <span class="app-nav-label">Brand strategy</span>
-        <a href="#" class="app-nav-item"><i class="ps-icon" data-lucide="layout-grid"></i>Dashboard</a>
-        <a href="#" class="app-nav-item"><i class="ps-icon" data-lucide="package"></i>Products</a>
+  <main class="main">
+    <div class="crumbs"><a href="#">Corrowen</a><span>/</span><span>Claims</span></div>
+    <div class="page-head">
+      <div>
+        <h1>Claims</h1>
+        <p>24 claims across 8 products. 3 claims need evidence.</p>
       </div>
-
-      <div class="app-nav-section">
-        <span class="app-nav-label">Assurance & proof</span>
-        <a href="#" class="app-nav-item active"><i class="ps-icon" data-lucide="shield-check"></i>Credentials</a>
-        <a href="#" class="app-nav-item"><i class="ps-icon" data-lucide="file-check"></i>Evidence vault</a>
-        <a href="#" class="app-nav-item"><i class="ps-icon" data-lucide="sprout"></i>Campaigns</a>
-      </div>
-
-      <div class="app-nav-section" style="margin-top: auto;">
-        <span class="app-nav-label">System</span>
-        <a href="#" class="app-nav-item"><i class="ps-icon" data-lucide="circle-help"></i>Help & docs</a>
-        <a href="#" class="app-nav-item"><i class="ps-icon" data-lucide="settings"></i>Settings</a>
-      </div>
-    </nav>
-
-    <footer class="app-sidebar-foot">
-      <div class="user-profile">
-        <span class="ps-avatar">AL</span>
-        <span class="email">alex+test5@pocketseed.io</span>
-        <i class="ps-icon caret" data-lucide="chevron-up"></i>
-      </div>
-    </footer>
-  </aside>
-
-  <!-- ─────────── Main ─────────── -->
-  <main class="app-main">
-    <header class="app-header">
-      <h1>Credentials</h1>
-      <button class="ps-btn ps-btn-primary"><i class="ps-icon" data-lucide="plus"></i>New credential</button>
-    </header>
-
-    <div class="app-toolbar">
-      <div class="ps-input-group">
-        <span class="ps-input-prefix"><i class="ps-icon" data-lucide="search" style="--ps-icon-size: 14px; color: var(--ps-muted);"></i></span>
-        <input class="ps-input" type="search" placeholder="Search credentials" />
-      </div>
-      <div class="view-toggle">
-        <button class="active" aria-label="Grid view"><i class="ps-icon" data-lucide="layout-grid" style="--ps-icon-size: 14px;"></i></button>
-        <button aria-label="List view"><i class="ps-icon" data-lucide="list" style="--ps-icon-size: 14px;"></i></button>
+      <div class="page-actions">
+        <a class="ps-btn" href="#"><i class="ps-icon" data-lucide="upload"></i>Add evidence</a>
+        <a class="ps-btn ps-btn-primary" href="#"><i class="ps-icon" data-lucide="plus"></i>New claim</a>
       </div>
     </div>
 
-    <div class="cred-grid">
+    <div class="summary">
+      <div class="sum-card"><span class="num">17</span><span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span></div>
+      <div class="sum-card"><span class="num">2</span><span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span></div>
+      <div class="sum-card"><span class="num">3</span><span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>Needs evidence</span></div>
+      <div class="sum-card"><span class="num">2</span><span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>Inconclusive</span></div>
+    </div>
 
-      <!-- ─── 1: Glasgow processing facility ─── -->
-      <article class="cred-card">
-        <div class="cred-card-top">
-          <span class="cred-eyebrow">Credential · 2c8a4e91-a3b2</span>
-          <span class="cred-menu"><i class="ps-icon" data-lucide="more-horizontal" style="--ps-icon-size: 16px;"></i></span>
-        </div>
-        <h2 class="cred-title">Glasgow facility · 2026 operations</h2>
-        <div class="cred-pills">
-          <span class="ps-pill ps-pill-accent ps-pill-sm"><i class="ps-icon" data-lucide="check"></i>Issued</span>
-          <span class="ps-pill ps-pill-accent ps-pill-sm"><i class="ps-icon" data-lucide="link-2"></i>Anchored</span>
-          <span class="ps-pill ps-pill-sm pill-neutral"><i class="ps-icon" data-lucide="factory" style="color: var(--ps-muted);"></i>Operations</span>
-        </div>
-        <p class="cred-desc">Annual operations report for the Glasgow tier-1 processing facility. Bundles ISO 14001 / 9001 audits, quarterly energy and water records, waste-stream documentation, supplier compliance reviews, and H&S inspections.</p>
-        <div class="cred-meta">
-          <div class="cred-meta-item">
-            <span class="cred-meta-label"><i class="ps-icon" data-lucide="users"></i>Signed by</span>
-            <span class="cred-meta-value">4 parties</span>
-          </div>
-          <div class="cred-meta-item">
-            <span class="cred-meta-label"><i class="ps-icon" data-lucide="file-text"></i>Evidence</span>
-            <span class="cred-meta-value">28 documents</span>
-          </div>
-          <div class="cred-meta-item">
-            <span class="cred-meta-label"><i class="ps-icon" data-lucide="calendar"></i>Issued</span>
-            <span class="cred-meta-value">Apr 21 · 2026</span>
-          </div>
-        </div>
-        <div class="cred-card-foot">
-          <button class="ps-btn ps-btn-sm">Open<i class="ps-icon" data-lucide="arrow-up-right" style="--ps-icon-size: 13px;"></i></button>
-        </div>
-      </article>
+    <div class="attention" role="status">
+      <i class="ps-icon ps-icon-lg" data-lucide="calendar-clock"></i>
+      <div>
+        <strong>The GOTS scope certificate expires on 3 Dec 2026.</strong>
+        <p>Two claims on the Organic Tee rest on it. <a href="#">See the claims</a></p>
+      </div>
+    </div>
 
-      <!-- ─── 2: Aqua serum claims ─── -->
-      <article class="cred-card">
-        <div class="cred-card-top">
-          <span class="cred-eyebrow">Credential · ad0b5a76-ef18</span>
-          <span class="cred-menu"><i class="ps-icon" data-lucide="more-horizontal" style="--ps-icon-size: 16px;"></i></span>
-        </div>
-        <h2 class="cred-title">Aqua Hydration Body Serum claims</h2>
-        <div class="cred-pills">
-          <span class="ps-pill ps-pill-sm pill-warn"><i class="ps-icon" data-lucide="clock" style="color: #c69f1d;"></i>Pending</span>
-          <span class="ps-pill ps-pill-sm pill-warn"><i class="ps-icon" data-lucide="link-2" style="color: #c69f1d;"></i>Anchoring</span>
-          <span class="ps-pill ps-pill-sm pill-neutral"><i class="ps-icon" data-lucide="package" style="color: var(--ps-muted);"></i>Product</span>
-        </div>
-        <p class="cred-desc">Vegan, cruelty-free, recycled glass, made in UK. Backed by ingredient sourcing audit and Scottish supplier verification.</p>
-        <div class="cred-meta">
-          <div class="cred-meta-item">
-            <span class="cred-meta-label"><i class="ps-icon" data-lucide="users"></i>Signed by</span>
-            <span class="cred-meta-value">1 party</span>
-          </div>
-          <div class="cred-meta-item">
-            <span class="cred-meta-label"><i class="ps-icon" data-lucide="file-text"></i>Evidence</span>
-            <span class="cred-meta-value">9 documents</span>
-          </div>
-          <div class="cred-meta-item">
-            <span class="cred-meta-label"><i class="ps-icon" data-lucide="calendar"></i>Drafted</span>
-            <span class="cred-meta-value">Apr 16 · 2026</span>
-          </div>
-        </div>
-        <div class="cred-card-foot">
-          <button class="ps-btn ps-btn-sm">Open<i class="ps-icon" data-lucide="arrow-up-right" style="--ps-icon-size: 13px;"></i></button>
-        </div>
-      </article>
+    <div class="toolbar">
+      <div class="ps-tabs" role="tablist">
+        <a class="ps-tab ps-tab-active" role="tab" aria-selected="true" href="#">All</a>
+        <a class="ps-tab" role="tab" href="#">Published</a>
+        <a class="ps-tab" role="tab" href="#">Drafts</a>
+        <a class="ps-tab" role="tab" href="#">Awaiting sign-off</a>
+      </div>
+      <div class="search"><i class="ps-icon ps-icon-sm" data-lucide="search"></i>Search claims</div>
+    </div>
 
-      <!-- ─── 3: Sustainability report ─── -->
-      <article class="cred-card">
-        <div class="cred-card-top">
-          <span class="cred-eyebrow">Credential · a51ff841-4f23</span>
-          <span class="cred-menu"><i class="ps-icon" data-lucide="more-horizontal" style="--ps-icon-size: 16px;"></i></span>
-        </div>
-        <h2 class="cred-title">2026 Sustainability report</h2>
-        <div class="cred-pills">
-          <span class="ps-pill ps-pill-accent ps-pill-sm"><i class="ps-icon" data-lucide="check"></i>Issued</span>
-          <span class="ps-pill ps-pill-accent ps-pill-sm"><i class="ps-icon" data-lucide="link-2"></i>Anchored</span>
-          <span class="ps-pill ps-pill-sm pill-neutral"><i class="ps-icon" data-lucide="file-check" style="color: var(--ps-muted);"></i>Audit</span>
-        </div>
-        <p class="cred-desc">Annual sustainability disclosure, co-signed by the CEO and the lead carbon assessor at Carbon Green Services.</p>
-        <div class="cred-meta">
-          <div class="cred-meta-item">
-            <span class="cred-meta-label"><i class="ps-icon" data-lucide="users"></i>Signed by</span>
-            <span class="cred-meta-value">2 parties</span>
-          </div>
-          <div class="cred-meta-item">
-            <span class="cred-meta-label"><i class="ps-icon" data-lucide="file-text"></i>Evidence</span>
-            <span class="cred-meta-value">22 documents</span>
-          </div>
-          <div class="cred-meta-item">
-            <span class="cred-meta-label"><i class="ps-icon" data-lucide="calendar"></i>Issued</span>
-            <span class="cred-meta-value">Mar 26 · 2026</span>
-          </div>
-        </div>
-        <div class="cred-card-foot">
-          <button class="ps-btn ps-btn-sm">Open<i class="ps-icon" data-lucide="arrow-up-right" style="--ps-icon-size: 13px;"></i></button>
-        </div>
-      </article>
-
+    <div class="table-wrap">
+      <table class="ps-table">
+        <thead>
+          <tr><th>Claim</th><th>Outcome</th><th>Owner</th><th>Updated</th><th><span class="ps-label-mono" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Open</span></th></tr>
+        </thead>
+        <tbody>
+          <tr data-state="selected">
+            <td class="claim-cell"><span class="ps-claim">Shell made from 100% recycled polyester.</span><span class="sub">Field Jacket · Website, product listing · AU, UK</span></td>
+            <td data-label="Outcome"><div class="tags"><span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span><span class="ps-risk">Misleading</span></div><span class="sub" style="display:block;margin-top:6px;font-size:13px;color:var(--ps-ink-soft);">The GRS certificate covers 64%.</span></td>
+            <td data-label="Owner"><span class="owner"><span class="ps-avatar">MA</span>Marketing</span></td>
+            <td data-label="Updated"><span class="when">Today</span></td>
+            <td><a class="row-link" href="#">Open</a></td>
+          </tr>
+          <tr>
+            <td class="claim-cell"><span class="ps-claim">Our bottle is made from 100% recycled glass.</span><span class="sub">General claim · Packaging, website</span></td>
+            <td data-label="Outcome"><div class="tags"><span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span></div></td>
+            <td data-label="Owner"><span class="owner"><span class="ps-avatar">JL</span>Sustainability</span></td>
+            <td data-label="Updated"><span class="when">24 Feb 2026</span></td>
+            <td><a class="row-link" href="#">Open</a></td>
+          </tr>
+          <tr>
+            <td class="claim-cell"><span class="ps-claim">Made with organic cotton, grown without pesticides.</span><span class="sub">Organic Tee · Swing tag</span></td>
+            <td data-label="Outcome"><div class="tags"><span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>Needs evidence</span><span class="ps-risk">Legal risk</span></div></td>
+            <td data-label="Owner"><span class="owner"><span class="ps-avatar">RK</span>Product</span></td>
+            <td data-label="Updated"><span class="when">18 Nov 2026</span></td>
+            <td><a class="row-link" href="#">Open</a></td>
+          </tr>
+          <tr>
+            <td class="claim-cell"><span class="ps-claim">Dyed with 40% less water.</span><span class="sub">Field Jacket · Campaign</span></td>
+            <td data-label="Outcome"><div class="tags"><span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>Inconclusive</span></div><span class="sub" style="display:block;margin-top:6px;font-size:13px;color:var(--ps-ink-soft);">The mill's report is from 2022.</span></td>
+            <td data-label="Owner"><span class="owner"><span class="ps-avatar">MA</span>Marketing</span></td>
+            <td data-label="Updated"><span class="when">11 Nov 2026</span></td>
+            <td><a class="row-link" href="#">Open</a></td>
+          </tr>
+          <tr>
+            <td class="claim-cell"><span class="ps-claim">Repairs are free for the life of the jacket.</span><span class="sub">Field Jacket · Website</span></td>
+            <td data-label="Outcome"><div class="tags"><span class="ps-outcome ps-outcome-none"><span class="ps-dot-mini"></span>Not checked</span></div></td>
+            <td data-label="Owner"><span class="owner"><span class="ps-avatar">SB</span>Legal</span></td>
+            <td data-label="Updated"><span class="when">2 Nov 2026</span></td>
+            <td><a class="row-link" href="#">Open</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-foot"><span>5 of 24 claims</span><a class="ps-link" href="#">Show more</a></div>
     </div>
   </main>
 </div>
 
-<script src="https://unpkg.com/lucide@latest"></script>
-<script>lucide.createIcons();</script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>if (window.lucide) lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });</script>
 </body>
 </html>

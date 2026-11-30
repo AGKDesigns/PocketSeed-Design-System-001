@@ -3,232 +3,375 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Components · PocketSeed Design System</title>
-<link rel="stylesheet" href="../css/pocketseed.css" />
+<title>Components · Claimlayer Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/claimlayer-favicon.svg" />
+<link rel="stylesheet" href="../css/claimlayer.css" />
 <link rel="stylesheet" href="_specimen.css" />
 <style>
   .demo-grid { display: grid; gap: 24px; margin-top: 24px; }
-  .demo-grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); }
-  .demo-grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-  .demo-label { font-family: var(--ps-font-mono); font-size: 12px; color: var(--ps-muted); margin-bottom: 12px; }
+  .demo-grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+  .demo-grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .demo-label { font-family: var(--ps-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ps-muted); margin-bottom: 14px; }
+  .bg-ink-label { color: var(--ps-on-ink-soft); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .dark-frame { padding: 32px; border-radius: var(--ps-radius-md); }
+  .stack-12 { display: flex; flex-direction: column; gap: 12px; }
+  .lockup-row { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+  .marks img { height: 40px; width: auto; }
+  .ps-stat-value.head { font-family: var(--ps-font-heading); font-weight: var(--ps-w-semibold); letter-spacing: var(--ps-tracking-display); font-size: 48px; }
+  .stat-src { display: inline-block; margin-top: 10px; font-family: var(--ps-font-mono); font-size: 11.5px; color: var(--ps-ink-soft); border: var(--ps-border); border-radius: var(--ps-radius-xs); padding: 3px 8px; background: var(--ps-card); }
+  .ps-evidence-sub .ps-icon { color: var(--ps-muted); }
+  .ps-card-ink .ps-claim-card-meta { color: var(--ps-on-ink-soft); }
+  @media (max-width: 720px) { .dark-frame { padding: 20px; } }
 </style>
 </head>
 <body>
 <main class="spec-shell">
-  <a class="spec-back" href="../index.html">← Back to system</a>
+  <header class="spec-top">
+    <a class="ps-lockup" href="../index.html"><img src="../assets/claimlayer-fullmark.svg" alt="Claimlayer" /><span class="ps-lockup-by">by PocketSeed</span></a>
+    <a class="spec-back" href="../index.html">← Back to system</a>
+  </header>
   <div class="spec-title">
-    <span class="ps-eyebrow" style="font-size: 12px;">Seed 06 · Components</span>
+    <span class="ps-eyebrow">Seed 06 · Components</span>
     <h1 class="ps-web-title">Components</h1>
-    <p class="ps-web-lead" style="max-width: 720px;">The reusable building blocks. Every component is a class, drop the class on a div, render anything you need around it.</p>
+    <p class="ps-web-lead" style="max-width: 720px;">The building blocks. Every component is a class: drop it on an element and render what you need around it. The claim pieces come first, because they are what Claimlayer is about.</p>
   </div>
 
+  <!-- Outcome tags -->
   <section class="spec-section">
-    <span class="spec-section-title">Pills</span>
-    <h2>Tags, badges, status</h2>
-    <div class="spec-frame" style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
-      <span class="ps-pill">Default</span>
-      <span class="ps-pill ps-pill-solid">Solid</span>
-      <span class="ps-pill ps-pill-accent"><span class="ps-dot-mini"></span>Accent · Live</span>
-      <span class="ps-pill ps-pill-sm">Small</span>
-      <span class="ps-pill ps-pill-xs">Tiny</span>
-      <span class="ps-pill"><span class="ps-dot-mini" style="background: var(--ps-green);"></span>Verified</span>
-      <span class="ps-pill ps-accent-blue ps-pill-accent"><span class="ps-dot-mini"></span>Blue accent</span>
-      <span class="ps-pill ps-accent-green ps-pill-accent"><span class="ps-dot-mini"></span>Green accent</span>
+    <span class="spec-section-title">Outcome tags</span>
+    <h2>One outcome per claim part</h2>
+    <p class="spec-desc"><code class="ps-mono">.ps-outcome</code> plus one of <code class="ps-mono">-ok</code>, <code class="ps-mono">-over</code>, <code class="ps-mono">-need</code>, <code class="ps-mono">-inc</code>, <code class="ps-mono">-none</code>. Mono, uppercase, a dot, a pale fill. The word is the tag; the colour only repeats it. On a dark section they switch to their dark versions by themselves.</p>
+    <div class="spec-frame row" style="margin-top: 24px;">
+      <span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span>
+      <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span>
+      <span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>Needs evidence</span>
+      <span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>Inconclusive</span>
+      <span class="ps-outcome ps-outcome-none"><span class="ps-dot-mini"></span>Not checked</span>
     </div>
+    <div class="ps-bg-ink dark-frame row" style="margin-top: 12px;">
+      <span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span>
+      <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span>
+      <span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>Needs evidence</span>
+      <span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>Inconclusive</span>
+    </div>
+    <pre class="spec-code" style="white-space: pre-wrap;">&lt;span class="ps-outcome ps-outcome-over"&gt;&lt;span class="ps-dot-mini"&gt;&lt;/span&gt;Over-claim&lt;/span&gt;</pre>
 
-    <div class="spec-frame" style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
-      <div class="demo-label" style="width: 100%; margin-bottom: -4px;">With Lucide icon · auto-sizes against pill text, picks up the vivid tone in accent pills</div>
-      <span class="ps-pill ps-pill-accent"><i class="ps-icon" data-lucide="check"></i>Verified</span>
-      <span class="ps-pill"><i class="ps-icon" data-lucide="shield-check"></i>Tamper-proof</span>
-      <span class="ps-pill"><i class="ps-icon" data-lucide="sparkles"></i>AI-interactive</span>
-      <span class="ps-pill"><i class="ps-icon" data-lucide="link"></i>Public link</span>
-      <span class="ps-pill"><i class="ps-icon" data-lucide="users"></i>2 co-signers</span>
-      <span class="ps-pill ps-pill-sm"><i class="ps-icon" data-lucide="qr-code"></i>QR-ready</span>
+    <h2 style="margin-top: 40px; font-size: 24px;">Outcome panel</h2>
+    <p class="spec-desc"><code class="ps-mono">.ps-outcome-panel</code> is the pale tint behind a block that carries an outcome.</p>
+    <div class="demo-grid cols-2">
+      <div class="ps-outcome-panel ps-outcome-over">
+        <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span>
+        <p style="margin-top: 10px; font-size: 14px; line-height: 1.55; color: var(--ps-ink);">The words go further than the evidence. The GRS certificate covers 64% of the shell; the page says 100%.</p>
+      </div>
+      <div class="ps-outcome-panel ps-outcome-ok">
+        <span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span>
+        <p style="margin-top: 10px; font-size: 14px; line-height: 1.55; color: var(--ps-ink);">The glass supplier's declaration and the lab's content test both cover the whole bottle.</p>
+      </div>
     </div>
   </section>
 
+  <!-- Risk flags -->
+  <section class="spec-section">
+    <span class="spec-section-title">Risk flags</span>
+    <h2>Misleading, Legal risk</h2>
+    <p class="spec-desc"><code class="ps-mono">.ps-risk</code> is outlined in red and never filled, so it never reads as an outcome. It sits beside an outcome tag, never instead of one.</p>
+    <div class="spec-frame stack-12" style="margin-top: 24px;">
+      <div class="row"><span class="ps-risk">Misleading</span><span class="ps-web-body">A customer could reasonably take it the wrong way.</span></div>
+      <div class="row"><span class="ps-risk">Legal risk</span><span class="ps-web-body">It could breach the rules in a market where it's said.</span></div>
+    </div>
+    <div class="ps-bg-ink dark-frame row" style="margin-top: 12px;">
+      <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span>
+      <span class="ps-risk">Misleading</span>
+    </div>
+  </section>
+
+  <!-- Claim card -->
+  <section class="spec-section">
+    <span class="spec-section-title">Claim card</span>
+    <h2>The brand's words, the outcome, who's on it</h2>
+    <p class="spec-desc"><code class="ps-mono">.ps-claim-card</code>: the claim in Newsreader, its outcome and a meta line, with an optional foot for the latest step.</p>
+    <div class="demo-grid cols-2">
+      <article class="ps-claim-card">
+        <span class="ps-eyebrow">Claimlayer</span>
+        <p class="ps-claim ps-claim-card-text">Our bottle is made from 100% recycled glass.</p>
+        <div class="ps-claim-card-meta"><span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span> 1 of 9 people on this claim</div>
+        <div class="ps-claim-card-foot"><span class="ps-label-mono">12 Feb · Agency</span>Drafted the claim</div>
+      </article>
+      <article class="ps-claim-card">
+        <span class="ps-eyebrow ps-eyebrow-plain">Corrowen · Field Jacket</span>
+        <p class="ps-claim ps-claim-card-text">Shell made from 100% recycled polyester.</p>
+        <div class="ps-claim-card-meta"><span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span><span class="ps-risk">Misleading</span></div>
+        <div class="ps-claim-card-foot"><span class="ps-label-mono">Today · Marketing</span>Safer wording suggested: "Shell made with 64% recycled polyester."</div>
+      </article>
+    </div>
+    <div class="ps-bg-ink dark-frame" style="margin-top: 16px;">
+      <article class="ps-card ps-card-ink ps-card-tight" style="max-width: 460px; gap: 12px;">
+        <span class="ps-eyebrow ps-eyebrow-plain">Aqua Serum</span>
+        <p class="ps-claim ps-claim-card-text" style="color: #ffffff;">Hydrates for 48 hours.</p>
+        <div class="ps-claim-card-meta"><span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>Inconclusive</span> The study tested a different formula</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Evidence rows -->
+  <section class="spec-section">
+    <span class="spec-section-title">Evidence rows</span>
+    <h2>Who issued what, and when</h2>
+    <p class="spec-desc"><code class="ps-mono">.ps-evidence-row</code>: a round icon, the source and the document, a mono date. Stack them in <code class="ps-mono">.ps-evidence-list</code>. The outlined icon is an outside source; the solid one is your own team.</p>
+    <div class="spec-frame" style="margin-top: 24px; max-width: 560px;">
+      <div class="ps-evidence-list">
+        <div class="ps-evidence-row">
+          <span class="ps-evidence-icon"><i class="ps-icon" data-lucide="factory"></i></span>
+          <div><div class="ps-evidence-title">Glass supplier</div><div class="ps-evidence-sub"><i class="ps-icon ps-icon-sm" data-lucide="file-text"></i>Supplier declaration</div></div>
+          <span class="ps-evidence-date">Signed 15 Apr 2026</span>
+        </div>
+        <div class="ps-evidence-row">
+          <span class="ps-evidence-icon"><i class="ps-icon" data-lucide="flask-conical"></i></span>
+          <div><div class="ps-evidence-title">Independent lab</div><div class="ps-evidence-sub"><i class="ps-icon ps-icon-sm" data-lucide="file-text"></i>48-hour hydration study</div></div>
+          <span class="ps-evidence-date">Mar 2026</span>
+        </div>
+        <div class="ps-evidence-row">
+          <span class="ps-evidence-icon"><i class="ps-icon" data-lucide="circle-check"></i></span>
+          <div><div class="ps-evidence-title">Recycled content certifier</div><div class="ps-evidence-sub"><i class="ps-icon ps-icon-sm" data-lucide="file-text"></i>Scope certificate</div></div>
+          <span class="ps-evidence-date">Valid to Mar 2027</span>
+        </div>
+        <div class="ps-evidence-row">
+          <span class="ps-evidence-icon ps-evidence-icon-solid"><i class="ps-icon" data-lucide="users"></i></span>
+          <div><div class="ps-evidence-title">Your product team</div><div class="ps-evidence-sub"><i class="ps-icon ps-icon-sm" data-lucide="file-text"></i>Bottle spec sheet</div></div>
+          <span class="ps-evidence-date">v3</span>
+        </div>
+      </div>
+      <p class="ps-web-small" style="margin-top: 12px;">4 sources for one claim</p>
+    </div>
+  </section>
+
+  <!-- Legend -->
+  <section class="spec-section">
+    <span class="spec-section-title">Outcome legend</span>
+    <h2>Four outcomes, always with the reason</h2>
+    <p class="spec-desc"><code class="ps-mono">.ps-legend</code>: four columns with hairline dividers. Two columns under 900px, one under 560px.</p>
+    <div class="ps-legend" style="margin-top: 24px;">
+      <div class="ps-legend-item"><span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span><p>The evidence backs the words. If it backs more, you'll see that too.</p></div>
+      <div class="ps-legend-item"><span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span><p>The words go further than the evidence. You get safer wording.</p></div>
+      <div class="ps-legend-item"><span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>Needs evidence</span><p>Nothing on file backs this part yet.</p></div>
+      <div class="ps-legend-item"><span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>Inconclusive</span><p>There's evidence, but it doesn't settle it: out of date, partial or for another product.</p></div>
+    </div>
+  </section>
+
+  <!-- Lockup -->
+  <section class="spec-section">
+    <span class="spec-section-title">Logo</span>
+    <h2>Claimlayer | by PocketSeed</h2>
+    <p class="spec-desc"><code class="ps-mono">.ps-lockup</code>: the full mark as an SVG, then "by PocketSeed" as live text behind a hairline, so it can be translated. Set its height with <code class="ps-mono">--ps-lockup-h</code> (26px by default). On dark, use the white full mark; the rule and text switch by themselves.</p>
+    <div class="spec-frame lockup-row" style="margin-top: 24px;">
+      <a class="ps-lockup" href="#"><img src="../assets/claimlayer-fullmark.svg" alt="Claimlayer" /><span class="ps-lockup-by">by PocketSeed</span></a>
+      <a class="ps-lockup" href="#" style="--ps-lockup-h: 36px;"><img src="../assets/claimlayer-fullmark.svg" alt="Claimlayer" /><span class="ps-lockup-by">by PocketSeed</span></a>
+    </div>
+    <div class="ps-bg-ink dark-frame lockup-row" style="margin-top: 12px;">
+      <a class="ps-lockup" href="#"><img src="../assets/claimlayer-fullmark-white.svg" alt="Claimlayer" /><span class="ps-lockup-by">by PocketSeed</span></a>
+    </div>
+    <div class="demo-grid cols-3">
+      <div class="spec-frame marks"><div class="demo-label">claimlayer-mark.svg</div><img src="../assets/claimlayer-mark.svg" alt="Claimlayer mark" /></div>
+      <div class="spec-frame marks"><div class="demo-label">claimlayer-wordmark.svg</div><img src="../assets/claimlayer-wordmark.svg" alt="Claimlayer" style="height: 28px;" /></div>
+      <div class="spec-frame marks ps-bg-ink" style="background: var(--ps-glow-teal), var(--ps-bg-page); border-color: var(--ps-bg-page);"><div class="demo-label bg-ink-label">claimlayer-mark-white.svg</div><img src="../assets/claimlayer-mark-white.svg" alt="Claimlayer mark" /></div>
+    </div>
+  </section>
+
+  <!-- Buttons -->
   <section class="spec-section">
     <span class="spec-section-title">Buttons</span>
     <h2>App scale (default)</h2>
-    <p class="spec-desc">Compact, rounded-square. Use everywhere inside a product UI: forms, modals, toolbars, menus.</p>
-    <div class="spec-frame" style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+    <p class="spec-desc">Compact, 6px corners. Use everywhere inside the app: forms, dialogs, toolbars, menus.</p>
+    <div class="spec-frame row" style="margin-top: 24px;">
       <button class="ps-btn">Default</button>
       <button class="ps-btn ps-btn-primary">Primary</button>
       <button class="ps-btn ps-btn-accent">Accent</button>
       <button class="ps-btn ps-btn-ghost">Ghost</button>
-      <button class="ps-btn ps-btn-danger">Danger</button>
+      <button class="ps-btn ps-btn-danger">Delete</button>
       <button class="ps-btn ps-btn-sm">Small</button>
-      <button class="ps-btn ps-btn-icon" aria-label="More"><i class="ps-icon" data-lucide="more-horizontal"></i></button>
+      <button class="ps-btn ps-btn-icon" aria-label="More"><i class="ps-icon" data-lucide="ellipsis"></i></button>
       <button class="ps-btn" disabled>Disabled</button>
     </div>
-
-    <div class="spec-frame" style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-      <div class="demo-label" style="width: 100%; margin-bottom: -4px;">With icon · leading icon for actions, trailing arrow for "go forward" CTAs</div>
-      <button class="ps-btn ps-btn-primary"><i class="ps-icon" data-lucide="download"></i>Download credential</button>
-      <button class="ps-btn"><i class="ps-icon" data-lucide="link"></i>Copy share link</button>
-      <button class="ps-btn ps-btn-ghost"><i class="ps-icon" data-lucide="external-link"></i>Open in browser</button>
+    <div class="spec-frame row" style="margin-top: 12px;">
+      <div class="demo-label" style="width: 100%; margin-bottom: 0;">With icon · leading for an action, trailing arrow to go forward</div>
+      <button class="ps-btn ps-btn-primary"><i class="ps-icon" data-lucide="send"></i>Send response pack</button>
+      <button class="ps-btn"><i class="ps-icon" data-lucide="paperclip"></i>Add evidence</button>
+      <button class="ps-btn ps-btn-ghost"><i class="ps-icon" data-lucide="external-link"></i>Open public profile</button>
       <button class="ps-btn ps-btn-danger"><i class="ps-icon" data-lucide="trash-2"></i>Delete</button>
     </div>
 
-    <h2 style="margin-top: 40px;">CTA scale (marketing)</h2>
-    <p class="spec-desc">Add <code class="ps-mono">.ps-btn-cta</code> to any button to bump it to pill-shape, larger type, with a lift on hover. Use on landing pages and hero CTAs.</p>
-    <div class="spec-frame" style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
-      <a class="ps-btn ps-btn-cta ps-btn-primary" href="#">Get a demo<i class="ps-icon" data-lucide="arrow-right"></i></a>
-      <a class="ps-btn ps-btn-cta ps-btn-ghost" href="#"><i class="ps-icon" data-lucide="play"></i>See it in action</a>
-      <a class="ps-btn ps-btn-lg ps-btn-primary" href="#">Large primary<i class="ps-icon" data-lucide="arrow-right"></i></a>
+    <h2 style="margin-top: 48px;">CTA scale (claimlayer.io)</h2>
+    <p class="spec-desc">Add <code class="ps-mono">.ps-btn-cta</code>: 50px tall, 5px corners, ink with a soft shadow, seed green on hover. A quiet text CTA sits beside it. On a dark section the primary turns white and hovers teal. Not a pill.</p>
+    <div class="spec-frame row" style="margin-top: 24px; gap: 20px;">
+      <a class="ps-btn ps-btn-cta ps-btn-primary" href="#">Try it on one product<i class="ps-icon" data-lucide="arrow-right"></i></a>
+      <a class="ps-btn ps-btn-cta ps-btn-ghost" href="#">See how a claim is built</a>
+      <a class="ps-btn ps-btn-primary ps-btn-sm" href="#">Get a demo</a>
+    </div>
+    <div class="ps-bg-ink dark-frame row" style="margin-top: 12px; gap: 20px;">
+      <a class="ps-btn ps-btn-cta ps-btn-primary" href="#">Try it on one product<i class="ps-icon" data-lucide="arrow-right"></i></a>
+      <a class="ps-btn ps-btn-cta ps-btn-ghost" href="#" style="color: #ffffff;">See how a claim is built</a>
     </div>
   </section>
 
+  <!-- Pills -->
+  <section class="spec-section">
+    <span class="spec-section-title">Pills</span>
+    <h2>Chips and filters</h2>
+    <p class="spec-desc">Pills are for neutral chips: a channel, a market, a filter. A claim's outcome always uses an outcome tag, never a pill.</p>
+    <div class="spec-frame row" style="margin-top: 24px;">
+      <span class="ps-pill">Website</span>
+      <span class="ps-pill ps-pill-solid">Selected</span>
+      <span class="ps-pill ps-pill-accent"><span class="ps-dot-mini"></span>Live monitoring</span>
+      <span class="ps-pill ps-pill-sm">Small</span>
+      <span class="ps-pill ps-pill-xs">Tiny</span>
+      <span class="ps-pill"><i class="ps-icon" data-lucide="globe"></i>2 markets</span>
+      <span class="ps-pill"><i class="ps-icon" data-lucide="users"></i>9 people</span>
+      <span class="ps-pill"><i class="ps-icon" data-lucide="package"></i>1 product</span>
+    </div>
+    <div class="ps-bg-ink dark-frame row" style="margin-top: 12px;">
+      <span class="ps-pill">Website</span>
+      <span class="ps-pill ps-pill-accent"><span class="ps-dot-mini"></span>Live monitoring</span>
+      <span class="ps-pill"><i class="ps-icon" data-lucide="globe"></i>2 markets</span>
+    </div>
+  </section>
+
+  <!-- Cards -->
   <section class="spec-section">
     <span class="spec-section-title">Cards</span>
     <h2>Surface containers</h2>
     <div class="demo-grid cols-3">
       <div>
         <div class="ps-card">
-          <h3 style="font-size: 22px; font-weight: 600; margin-bottom: 8px;">Default card</h3>
-          <p class="ps-web-body">White surface, line border, generous padding. The workhorse.</p>
+          <h3 class="ps-font-heading" style="font-size: 22px; font-weight: 600; margin-bottom: 8px;">Default card</h3>
+          <p class="ps-web-body">White, a hairline border, 10px corners. The workhorse.</p>
         </div>
         <div class="ps-image-caption">.ps-card</div>
       </div>
       <div>
-        <div class="ps-card ps-card-tight">
-          <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">Tight card</h3>
-          <p class="ps-web-body">Smaller padding and radius for dense lists.</p>
+        <div class="ps-card ps-card-tight ps-card-float">
+          <h3 class="ps-font-heading" style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">Floating card</h3>
+          <p class="ps-web-body">A popover, or a card laid over an image.</p>
         </div>
-        <div class="ps-image-caption">.ps-card.ps-card-tight</div>
+        <div class="ps-image-caption">.ps-card.ps-card-tight.ps-card-float</div>
       </div>
       <div>
-        <div class="ps-card ps-card-bare">
-          <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">Bare card</h3>
-          <p class="ps-web-body">Border-only, transparent background. Use against busy surfaces.</p>
+        <div class="ps-card ps-card-ink">
+          <h3 class="ps-font-heading" style="font-size: 18px; font-weight: 600; margin-bottom: 6px; color: #ffffff;">Ink card</h3>
+          <p class="ps-body" style="font-size: 16px;">A single dark panel on a light page.</p>
         </div>
-        <div class="ps-image-caption">.ps-card.ps-card-bare</div>
+        <div class="ps-image-caption">.ps-card.ps-card-ink</div>
       </div>
     </div>
 
-    <div style="margin-top: 24px;">
-      <div class="demo-label">.ps-feature-card · three-up grid · Lucide icon at <code class="ps-mono">.ps-icon-xl</code> in place of the numerator</div>
-      <div class="demo-grid cols-3">
+    <div style="margin-top: 32px;">
+      <div class="demo-label">.ps-feature-card · three-up</div>
+      <div class="demo-grid cols-3" style="margin-top: 0;">
         <div class="ps-feature-card">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <i class="ps-icon ps-icon-xl" data-lucide="shield-check"></i>
-            <span class="ps-pill ps-pill-sm">Build trust</span>
-          </div>
-          <h3>Credentials</h3>
-          <p>Tamper-proof, digitally signed packages that back claims with evidence.</p>
+          <span class="ps-num">01 · Protects you</span>
+          <h3 class="ps-font-heading">Fewer claims you can't back.</h3>
+          <p>If you're challenged, you can show why you said it, the evidence behind it and who agreed.</p>
         </div>
-        <div class="ps-feature-card ps-accent-blue">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <i class="ps-icon ps-icon-xl" data-lucide="package"></i>
-            <span class="ps-pill ps-pill-sm">Show the work</span>
-          </div>
-          <h3>Products</h3>
-          <p>Verifiable product pages for every SKU, backed by evidence and insight.</p>
+        <div class="ps-feature-card">
+          <span class="ps-num">02 · Saves you money</span>
+          <h3 class="ps-font-heading">Fewer rounds, fewer reprints.</h3>
+          <p>Less chasing suppliers and answering the same question twice.</p>
         </div>
-        <div class="ps-feature-card ps-accent-green">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <i class="ps-icon ps-icon-xl" data-lucide="sprout"></i>
-            <span class="ps-pill ps-pill-sm">Activate impact</span>
-          </div>
-          <h3>Campaigns</h3>
-          <p>Real-world impact, attributed to real customer interactions, evidenced end-to-end.</p>
+        <div class="ps-feature-card">
+          <span class="ps-num">03 · Makes you money</span>
+          <h3 class="ps-font-heading">Use the work you paid for.</h3>
+          <p>The testing and sourcing you've already paid for becomes specific claims you can stand behind.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Bullets -->
   <section class="spec-section">
     <span class="spec-section-title">Bullets</span>
-    <h2>Quiet list pattern</h2>
+    <h2>Quiet list</h2>
     <div class="demo-grid cols-2">
       <div class="ps-card">
-        <span class="ps-eyebrow" style="font-size: 12px;">Light surface</span>
+        <span class="ps-eyebrow">Light surface</span>
         <ul class="ps-bullets" style="margin-top: 16px;">
-          <li>Tamper-proof and signed, so claims can't be quietly edited</li>
-          <li>Evidence travels with the claim, not in a Dropbox</li>
-          <li>AI chat lets recipients engage with the evidence</li>
-          <li>Share privately or publicly · embed anywhere</li>
+          <li>Full history: drafted, checked, evidenced, signed, published, rechecked</li>
+          <li>Response packs for regulators, retailers, partners and press</li>
+          <li>You choose what's public. Everything else stays private.</li>
         </ul>
       </div>
       <div class="ps-card ps-card-ink">
-        <span class="ps-eyebrow" style="font-size: 12px;">On ink</span>
+        <span class="ps-eyebrow" style="color: var(--ps-on-ink-soft);">On ink</span>
         <ul class="ps-bullets" style="margin-top: 16px;">
-          <li>Tamper-proof and signed, so claims can't be quietly edited</li>
-          <li>Evidence travels with the claim, not in a Dropbox</li>
-          <li>AI chat lets recipients engage with the evidence</li>
-          <li>Share privately or publicly · embed anywhere</li>
+          <li>Full history: drafted, checked, evidenced, signed, published, rechecked</li>
+          <li>Response packs for regulators, retailers, partners and press</li>
+          <li>You choose what's public. Everything else stays private.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="spec-section">
-    <span class="spec-section-title">Brand mark</span>
-    <h2>Mark & brandmark</h2>
-    <p class="spec-desc">The icon-only mark for compact contexts (favicons, app icons, hero accents, places where the wordmark would be too much). The full lockup pairs the mark with the wordmark as a single PNG.</p>
-    <div class="spec-frame" style="margin-top: 24px; display: flex; gap: 32px; align-items: center; flex-wrap: wrap;">
-      <img class="ps-mark" src="../assets/pocketseed-mark.png" alt="PocketSeed mark" style="--ps-mark-size: 24px;" />
-      <img class="ps-mark" src="../assets/pocketseed-mark.png" alt="PocketSeed mark" />
-      <img class="ps-mark" src="../assets/pocketseed-mark.png" alt="PocketSeed mark" style="--ps-mark-size: 64px;" />
-      <div class="ps-brandmark"><img src="../assets/pocketseed-logo.png" alt="PocketSeed" /></div>
-    </div>
-  </section>
-
+  <!-- Browser frame -->
   <section class="spec-section">
     <span class="spec-section-title">Browser frame</span>
-    <h2>Mockup containers</h2>
-    <p class="spec-desc">The browser frame is how we present credential and product pages in marketing material. URL is monospace, lights are warm-coded so they don't scream "macOS".</p>
+    <h2>Mockup container</h2>
+    <p class="spec-desc"><code class="ps-mono">.ps-browser</code> is how we show a public page in marketing material. The URL is mono; the lights are neutral so they don't shout "macOS". Here, a Product Passport with the one public tag, "Evidence on file".</p>
     <div class="ps-browser" style="max-width: 540px; margin-top: 24px;">
       <div class="ps-browser-bar">
-        <span class="ps-light" style="background: #e8a8a8;"></span>
-        <span class="ps-light" style="background: #e8d68a;"></span>
-        <span class="ps-light" style="background: #a8d6a0;"></span>
-        <span class="ps-url">pocketseed.io/c/cf-2026-acme</span>
+        <span class="ps-light"></span><span class="ps-light"></span><span class="ps-light"></span>
+        <span class="ps-url">corrowen.com/field-jacket</span>
       </div>
       <div style="padding: 24px; display: flex; flex-direction: column; gap: 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="ps-mono" style="font-size: 12px; color: var(--ps-muted);">CREDENTIAL · CF-2026-ACME</span>
-          <span class="ps-pill ps-pill-accent ps-pill-xs"><span class="ps-dot-mini"></span>Verified</span>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <span class="ps-label-mono">Product Passport</span>
+          <span class="ps-powered">Claimlayer</span>
         </div>
-        <div style="font-size: 22px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em;">2026 Carbon Footprint</div>
-        <p style="font-size: 14px; color: var(--ps-ink-soft); line-height: 1.5; margin: 0;">Acme's verified 2026 carbon footprint. Total emissions of <strong style="color: var(--ps-ink); font-weight: 600;">37,453 tCO₂e</strong> across Scope 1, 2 and 3.</p>
-        <hr class="ps-rule" />
-        <div class="ps-ask-bar">Ask a question about this credential…</div>
+        <div class="ps-font-heading" style="font-size: 26px; font-weight: 600; line-height: 1.1;">Field Jacket</div>
+        <div class="ps-profile-row" style="background: var(--ps-inc-bg); display: flex; flex-direction: column; gap: 10px; align-items: flex-start;">
+          <p class="ps-claim" style="font-size: 17px; line-height: 1.4;">Shell made with 64% recycled polyester.</p>
+          <span class="ps-evidence-tag"><i class="ps-icon ps-icon-sm" data-lucide="check" style="color: currentColor;"></i>Evidence on file</span>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- Stats -->
   <section class="spec-section">
     <span class="spec-section-title">Stats</span>
-    <h2>Tabular figures</h2>
+    <h2>Headline numbers</h2>
+    <p class="spec-desc">Big figures are Funnel Display with tabular digits; the source sits underneath in a mono chip.</p>
     <div class="ps-card" style="margin-top: 24px;">
-      <div class="ps-grid-3">
+      <div class="demo-grid cols-3" style="margin-top: 0;">
         <div class="ps-stat">
-          <span class="ps-stat-label">Tokens minted</span>
-          <span class="ps-stat-value">1,000</span>
+          <span class="ps-stat-value head">57%</span>
+          <span class="ps-web-body">of the 247 businesses the ACCC reviewed made concerning environmental claims.</span>
+          <span><span class="stat-src">ACCC, March 2023</span></span>
         </div>
         <div class="ps-stat">
-          <span class="ps-stat-label">Spent so far</span>
-          <span class="ps-stat-value ps-text-green">347</span>
+          <span class="ps-stat-value head">Sep 2026</span>
+          <span class="ps-web-body">The EU's tighter rules on environmental and generic claims started to apply.</span>
+          <span><span class="stat-src">Directive (EU) 2024/825</span></span>
         </div>
         <div class="ps-stat">
-          <span class="ps-stat-label">Conversion lift</span>
-          <span class="ps-stat-value ps-text-accent">+18%</span>
+          <span class="ps-stat-value head">10%</span>
+          <span class="ps-web-body">of global turnover: the most the UK CMA can now fine a business for breaking consumer law.</span>
+          <span><span class="stat-src">DMCC Act 2024</span></span>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Quote -->
   <section class="spec-section">
     <span class="spec-section-title">Quote</span>
     <h2>Pull-quote on ink</h2>
+    <p class="spec-desc"><code class="ps-mono">.ps-quote</code> is kept from v1 and now sets in Newsreader italic. Use it for something a person said, not for a claim (claims are upright, in <code class="ps-mono">.ps-claim</code>).</p>
     <div class="ps-quote" style="margin-top: 24px;">
       <span class="ps-quote-mark">"</span>
-      <p>You're used to ending a campaign with a PDF certificate. We give you a credential, a tamper-proof record you can plug into every report, every campaign, every claim, forever.</p>
+      <p>When the retailer asked about the jacket, the evidence and the sign-off were already there.</p>
     </div>
   </section>
 </main>
-<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script>lucide.createIcons();</script>
 </body>
 </html>

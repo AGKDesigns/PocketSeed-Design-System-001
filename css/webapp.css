@@ -1,4 +1,4 @@
-/* PocketSeed Design System, Web App Layer
+/* Claimlayer Design System, Web App Layer
  * Forms, menus, alerts, modals, avatars, tabs.
  * Optional. Pulled in by pocketseed.css; load after components.css.
  */
@@ -33,7 +33,7 @@
 
 .ps-helper.ps-error,
 [aria-invalid="true"] ~ .ps-helper {
-  color: #c2382a;
+  color: var(--ps-red);
 }
 
 /* ─── Inputs ────────────────────────────────────────────────── */
@@ -63,7 +63,7 @@
 
 .ps-input:hover,
 .ps-textarea:hover,
-.ps-select:hover { border-color: #d0c9b8; }
+.ps-select:hover { border-color: var(--ps-faint); }
 
 .ps-input:focus-visible,
 .ps-textarea:focus-visible,
@@ -84,7 +84,7 @@
 .ps-input[aria-invalid="true"],
 .ps-textarea[aria-invalid="true"],
 .ps-select[aria-invalid="true"] {
-  border-color: #c2382a;
+  border-color: var(--ps-red);
 }
 .ps-input[aria-invalid="true"]:focus-visible,
 .ps-textarea[aria-invalid="true"]:focus-visible,
@@ -340,7 +340,7 @@ details.ps-dropdown[open] > .ps-menu { display: flex; }
   background: var(--ps-card);
   border: var(--ps-border);
   border-radius: var(--ps-radius-lg);
-  box-shadow: 0 18px 40px -16px rgba(26, 37, 53, 0.22);
+  box-shadow: var(--ps-shadow-float);
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
@@ -373,7 +373,7 @@ details.ps-dropdown[open] > .ps-menu { display: flex; }
   color: var(--ps-muted);
 }
 
-.ps-menu-item.ps-menu-danger { color: #c2382a; }
+.ps-menu-item.ps-menu-danger { color: var(--ps-red); }
 .ps-menu-item.ps-menu-danger:hover { background: rgba(194, 56, 42, 0.08); }
 
 .ps-menu-divider {
@@ -435,24 +435,24 @@ details.ps-dropdown[open] > .ps-menu { display: flex; }
 .ps-alert.ps-alert-success .ps-alert-icon { background: var(--ps-green-deep); }
 
 .ps-alert.ps-alert-warn {
-  background: #faf3df;
-  border-color: #e8d68a;
+  background: var(--ps-over-bg);
+  border-color: #f8d496;
 }
-.ps-alert.ps-alert-warn .ps-alert-icon { background: #c69f1d; }
+.ps-alert.ps-alert-warn .ps-alert-icon { background: var(--ps-amber); }
 
 .ps-alert.ps-alert-error {
-  background: #fdedea;
+  background: var(--ps-need-bg);
   border-color: #f3c4bc;
 }
-.ps-alert.ps-alert-error .ps-alert-icon { background: #c2382a; }
-.ps-alert.ps-alert-error .ps-alert-title { color: #6e1f17; }
+.ps-alert.ps-alert-error .ps-alert-icon { background: var(--ps-red); }
+.ps-alert.ps-alert-error .ps-alert-title { color: #9e2c20; }
 
 /* ─── Modal / dialog ────────────────────────────────────────── */
 
 .ps-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(26, 37, 53, 0.5);
+  background: var(--ps-overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -468,7 +468,7 @@ details.ps-dropdown[open] > .ps-menu { display: flex; }
   border-radius: var(--ps-radius-2xl);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 40px 100px -40px rgba(26, 37, 53, 0.5);
+  box-shadow: var(--ps-shadow-modal);
   max-height: calc(100vh - 64px);
   overflow: hidden;
 }

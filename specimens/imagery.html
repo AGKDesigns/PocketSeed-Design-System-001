@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Imagery · PocketSeed Design System</title>
-<link rel="stylesheet" href="../css/pocketseed.css" />
+<title>Imagery · Claimlayer Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/claimlayer-favicon.svg" />
+<link rel="stylesheet" href="../css/claimlayer.css" />
 <link rel="stylesheet" href="_specimen.css" />
 <style>
   .demo-grid { display: grid; gap: 24px; margin-top: 24px; }
   .principles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
   .principle-card { padding: 20px 24px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-lg); }
   .principle-card .label { font-family: var(--ps-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ps-muted); display: block; margin-bottom: 6px; }
-  .principle-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .principle-card h4 { font-family: var(--ps-font-heading); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
   .principle-card p { font-size: 14px; line-height: 1.5; color: var(--ps-ink-soft); }
 
-  /* Compose-don't-diagram stage: product image + overlapping credential mockup.
-   * Flex layout with negative margin gives the credential a controlled overlap
+  /* Compose-don't-diagram stage: product image + overlapping response pack.
+   * Flex layout with negative margin gives the pack a controlled overlap
    * so the bottle stays visible. */
   .relate-stage { padding: 56px 40px; display: flex; align-items: center; justify-content: center; background: var(--ps-paper-warm); border-radius: var(--ps-radius-2xl); margin-top: 24px; min-height: 600px; }
   .relate-product { width: 480px; flex-shrink: 0; }
@@ -24,10 +25,14 @@
     flex-shrink: 0;
     margin-left: -160px;
     margin-top: 60px;
-    box-shadow: 0 30px 60px -25px rgba(26, 37, 53, 0.28);
+    box-shadow: var(--ps-shadow-card);
     position: relative;
     z-index: 2;
   }
+  .pack-row { display: grid; grid-template-columns: 16px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--ps-line-soft); }
+  .pack-row .ps-icon { color: var(--ps-muted); margin-top: 2px; }
+  .pack-row .t { font-size: 14px; color: var(--ps-ink); }
+  .pack-row .d { font-family: var(--ps-font-mono); font-size: 11px; color: var(--ps-muted); margin-top: 2px; }
   @media (max-width: 880px) {
     .principles { grid-template-columns: 1fr; }
     .relate-stage { flex-direction: column; padding: 24px; gap: 16px; min-height: auto; }
@@ -38,17 +43,20 @@
 </head>
 <body>
 <main class="spec-shell">
-  <a class="spec-back" href="../index.html">← Back to system</a>
+  <header class="spec-top">
+    <a class="ps-lockup" href="../index.html"><img src="../assets/claimlayer-fullmark.svg" alt="Claimlayer" /><span class="ps-lockup-by">by PocketSeed</span></a>
+    <a class="spec-back" href="../index.html">← Back to system</a>
+  </header>
   <div class="spec-title">
-    <span class="ps-eyebrow" style="font-size: 12px;">Seed 04 · Primitive</span>
+    <span class="ps-eyebrow">Seed 04 · Primitive</span>
     <h1 class="ps-web-title">Imagery</h1>
-    <p class="ps-web-lead" style="max-width: 720px;">Frames, grids, layered overlays, and graphic connectors. Imagery in PocketSeed is restrained and functional, never decorative for its own sake.</p>
+    <p class="ps-web-lead" style="max-width: 720px;">Frames, grids, layered overlays, and graphic connectors. Imagery in Claimlayer is restrained and functional: a real product, with the claim and its evidence laid over it.</p>
   </div>
 
   <section class="spec-section">
     <span class="spec-section-title">Principles</span>
     <h2>How imagery should feel</h2>
-    <p class="spec-desc">Like the rest of the system, the goal is quiet support. Photography is a tool that grounds the abstract (a credential, a claim) in the real (a product, a place). Use sparingly and treat consistently.</p>
+    <p class="spec-desc">Like the rest of the system, the goal is quiet support. Photography grounds the abstract (a claim, a document) in the real (a product, a place). Use sparingly and treat consistently.</p>
     <div class="principles">
       <div class="principle-card">
         <span class="label">Subject</span>
@@ -58,17 +66,17 @@
       <div class="principle-card">
         <span class="label">Treatment</span>
         <h4>Quiet, no filters</h4>
-        <p>No heavy color grading, no duotones, no washed-out filters. The colors should sit comfortably with the system's warm-paper / ink palette without competing.</p>
+        <p>No heavy color grading, no duotones, no washed-out filters. Daylight, natural materials, colours that sit comfortably beside the cool off-white and ink without competing.</p>
       </div>
       <div class="principle-card">
         <span class="label">Frame</span>
-        <h4>Rounded corners, never square-edged</h4>
-        <p>Always wrap photos in <code class="ps-mono">.ps-image-frame</code> so the radius and clipping are consistent. 14px radius matches cards and buttons.</p>
+        <h4>One frame, one radius</h4>
+        <p>Always wrap photos in <code class="ps-mono">.ps-image-frame</code> so the radius and clipping are consistent: <code class="ps-mono">--ps-radius-lg</code>, 14px in the app and 6px inside <code class="ps-mono">.ps-site</code>, where claimlayer.io runs tighter corners.</p>
       </div>
       <div class="principle-card">
         <span class="label">Avoid</span>
         <h4>The granola palette</h4>
-        <p>No leafy stock close-ups, no glowing planet earth, no abstract geometric "tech" gradients. Photography is anchored in the world, not symbolic of it.</p>
+        <p>No leafy stock close-ups, no glowing planet earth, no gradient blobs or abstract "tech" art. Photography is anchored in the world, not symbolic of it.</p>
       </div>
     </div>
   </section>
@@ -125,67 +133,42 @@
         <img src="../assets/images/hydrosyrum.png" alt="Aqua Hydration Body Serum on a windowsill" />
       </div>
       <div class="ps-image-overlay">
-        <span class="ps-pin" style="top: 18%; left: 50%;">Bamboo dropper</span>
-        <span class="ps-pin" style="top: 56%; left: 56%;">Recycled glass</span>
-        <span class="ps-pin ps-pin-ink" style="bottom: 18px; right: 18px;">3 verified credentials</span>
+        <span class="ps-pin" style="top: 18%; left: 50%;">Hydrates for 48 hours</span>
+        <span class="ps-pin" style="top: 56%; left: 56%;">100% recycled glass</span>
+        <span class="ps-pin ps-pin-ink" style="bottom: 18px; right: 18px;">2 claims · 7 sources</span>
       </div>
     </div>
-    <div class="ps-image-caption">.ps-pin · annotation pills with a vivid dot, anchored anywhere on the image</div>
+    <div class="ps-image-caption">.ps-pin · a claim pinned to the part of the product it's about, with a vivid dot</div>
   </section>
 
   <section class="spec-section">
     <span class="spec-section-title">Composition</span>
     <h2>Show how things relate</h2>
-    <p class="spec-desc">Layer a credential mockup over a product photo. The relationship reads from proximity and overlap, no connection lines required. Compose, don't diagram.</p>
+    <p class="spec-desc">Lay a response pack over the product photo. The relationship reads from proximity and overlap, no connection lines required. Compose, don't diagram.</p>
 
     <div class="relate-stage">
       <div class="ps-image-frame ps-image-square relate-product">
         <img src="../assets/images/Hydrationsyrum.png" alt="Aqua Hydration Body Serum" />
       </div>
 
-      <div class="ps-browser relate-cred">
-        <div class="ps-browser-bar">
-          <span class="ps-light" style="background: #e8a8a8;"></span>
-          <span class="ps-light" style="background: #e8d68a;"></span>
-          <span class="ps-light" style="background: #a8d6a0;"></span>
-          <span class="ps-url">pocketseed.io/p/aqua-serum</span>
+      <div class="ps-card ps-card-tight relate-cred" style="gap: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span class="ps-eyebrow ps-eyebrow-plain">Response pack</span>
+          <i class="ps-icon" data-lucide="send" style="color: var(--ps-muted);"></i>
         </div>
-        <div style="padding: 24px 26px; display: flex; flex-direction: column; gap: 14px;">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span class="ps-mono" style="font-size: 12px; color: var(--ps-muted);">PRODUCT · AQUA-50ML</span>
-            <span class="ps-pill ps-pill-accent ps-pill-sm"><span class="ps-dot-mini"></span>Verified</span>
-          </div>
-          <div style="font-size: 22px; font-weight: 600; line-height: 1.15; letter-spacing: -0.015em;">Aqua Hydration Body Serum</div>
-          <p style="font-size: 14px; line-height: 1.5; color: var(--ps-ink-soft); margin: 0;">
-            A weightless body serum with <strong style="color: var(--ps-ink); font-weight: 600;">hyaluronic acid and Scottish sea kelp</strong>. Vegan, cruelty-free, dermatologist-tested. Bottled in UK-sourced recycled glass with a bamboo dropper.
-          </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-            <span class="ps-pill ps-pill-sm">Vegan</span>
-            <span class="ps-pill ps-pill-sm">Cruelty-free</span>
-            <span class="ps-pill ps-pill-sm">Recycled glass</span>
-            <span class="ps-pill ps-pill-sm">Made in UK</span>
-          </div>
-          <hr class="ps-rule" />
-          <div style="display: flex; justify-content: space-between; font-size: 13px;">
-            <div>
-              <div style="color: var(--ps-muted); margin-bottom: 4px;">Credentials</div>
-              <div style="font-weight: 600;">4 linked</div>
-            </div>
-            <div>
-              <div style="color: var(--ps-muted); margin-bottom: 4px;">Evidence</div>
-              <div style="font-weight: 600;">9 documents</div>
-            </div>
-            <div>
-              <div style="color: var(--ps-muted); margin-bottom: 4px;">Updated</div>
-              <div style="font-weight: 600;">Apr 18 · 2026</div>
-            </div>
-          </div>
-          <div class="ps-ask-bar">Where was the kelp sourced?</div>
+        <p class="ps-claim" style="font-size: 20px; margin: 10px 0 14px;">“Our bottle is made from 100% recycled glass.”</p>
+        <div class="ps-evidence-list" style="gap: 0;">
+          <div class="pack-row"><i class="ps-icon ps-icon-sm" data-lucide="paperclip"></i><div><div class="t">Supplier declaration · glass.pdf</div><div class="d">Signed 15 Apr 2026</div></div></div>
+          <div class="pack-row"><i class="ps-icon ps-icon-sm" data-lucide="paperclip"></i><div><div class="t">Lab result · PCR content.pdf</div><div class="d">Accredited lab</div></div></div>
+          <div class="pack-row"><i class="ps-icon ps-icon-sm" data-lucide="paperclip"></i><div><div class="t">Scope certificate · 2026.pdf</div><div class="d">Valid to Mar 2027</div></div></div>
+          <div class="pack-row"><i class="ps-icon ps-icon-sm" data-lucide="paperclip"></i><div><div class="t">Reasoning and sign-off</div><div class="d">Legal · 24 Feb 2026</div></div></div>
         </div>
+        <div style="padding-top: 12px; font-size: 13px; color: var(--ps-ink-soft);">Sent to Retail partner · buying team</div>
+        <div class="ps-label-mono" style="color: var(--ps-ok-text); margin-top: 4px; text-transform: none; letter-spacing: 0.02em;">● Opened 4 times · last on 6 Nov</div>
       </div>
     </div>
 
-    <p class="ps-web-small" style="margin-top: 16px; color: var(--ps-muted); max-width: 720px;">The credential card uses <code class="ps-mono">.ps-browser</code> for the URL chrome and standard pill / rule / ask-bar primitives inside. Anchor it absolutely against an image frame using <code class="ps-mono">.ps-image-stack</code> or simple positioning.</p>
+    <p class="ps-web-small" style="margin-top: 16px; color: var(--ps-muted); max-width: 720px;">The response pack is a <code class="ps-mono">.ps-card</code> with a floating shadow, the claim in <code class="ps-mono">.ps-claim</code> and one row per document. Anchor it absolutely against an image frame using <code class="ps-mono">.ps-image-stack</code> or simple positioning.</p>
   </section>
 
   <section class="spec-section">
@@ -194,11 +177,13 @@
     <p class="spec-desc">Until we commission a real shoot, source imagery from these in priority order:</p>
     <ol style="margin-top: 16px; padding-left: 20px; font-size: 15px; line-height: 1.7; color: var(--ps-ink-soft);">
       <li><strong>Real customer products</strong> — with their permission, used in case studies and product mockups.</li>
-      <li><strong>The official PocketSeed shoot</strong> (<em>not yet commissioned</em>) — generic product, place, and process imagery owned by us.</li>
+      <li><strong>A Claimlayer shoot</strong> (<em>not yet commissioned</em>) — generic product, place, and process imagery owned by us.</li>
       <li><strong>Stock with editorial intent</strong> — Unsplash / Pexels / curated stock platforms, choosing images that look like they could have come from a real customer story.</li>
     </ol>
     <p class="ps-web-body" style="margin-top: 16px; color: var(--ps-ink-soft);">Always crop to the target ratio at source. Don't rely on <code class="ps-mono">object-fit: cover</code> to do compositional work — it's a fallback, not a strategy.</p>
   </section>
 </main>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>lucide.createIcons();</script>
 </body>
 </html>

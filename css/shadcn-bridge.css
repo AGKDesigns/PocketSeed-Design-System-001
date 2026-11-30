@@ -1,0 +1,199 @@
+/* Claimlayer Design System, shadcn/ui + Tailwind v4 bridge
+ *
+ * For a React project on Tailwind v4 and shadcn/ui (the Claimlayer app is
+ * one). Points shadcn's semantic tokens (--background, --primary, --sidebar,
+ * --status-*, …) at the Claimlayer tokens, so every shadcn component picks up
+ * the skin, and exposes them to Tailwind utilities (bg-status-success-tag,
+ * font-heading, text-link, …).
+ *
+ * Load after Tailwind and after tokens.css:
+ *   @import "tailwindcss";
+ *   @import "<path>/css/tokens.css";
+ *   @import "<path>/css/shadcn-bridge.css";
+ *
+ * Light only: Claimlayer has no dark theme for the app.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* ═════════════════════════════════════════════════════════
+   * Shadcn theme bridge — points legacy tokens at PS values
+   * so unmigrated components automatically inherit the skin.
+   * ═════════════════════════════════════════════════════════ */
+  --background: var(--ps-paper);
+  --foreground: var(--ps-ink);
+  --card: var(--ps-card);
+  --card-foreground: var(--ps-ink);
+  --popover: var(--ps-card);
+  --popover-foreground: var(--ps-ink);
+  --primary: var(--ps-ink);
+  --primary-foreground: var(--ps-card);
+  --primary-border: var(--ps-line);
+  --primary-border-gradient: linear-gradient(135deg, var(--ps-line) 0%, var(--ps-ink) 50%, var(--ps-line) 100%);
+  --secondary: var(--ps-paper-warm);
+  --secondary-foreground: var(--ps-ink);
+  --muted: var(--ps-paper-warm);
+  --muted-foreground: var(--ps-muted);
+  --accent: var(--ps-paper-warm);
+  --accent-foreground: var(--ps-ink);
+  --destructive: var(--ps-red);
+  --destructive-foreground: var(--ps-paper);
+  --border: var(--ps-line);
+  --input: var(--ps-line);
+  --ring: var(--ps-accent);
+
+  --chart-1: var(--ps-teal);
+  --chart-2: var(--ps-blue);
+  --chart-3: var(--ps-purple);
+  --chart-4: var(--ps-green);
+  --chart-5: var(--ps-green-deep);
+
+  /* Claim statuses: supported / needs evidence / over-claim / inconclusive.
+   * `--status-*` is the pale panel tint; `--status-*-tag` the stronger tag fill. */
+  --status-success: #f0f9f4;
+  --status-success-tag: #dff3e8;
+  --status-success-foreground: #1d6b45;
+  --status-success-accent: var(--ps-green-deep);
+  --status-warning: #fff8ec;
+  --status-warning-tag: #fdeccb;
+  --status-warning-foreground: #7a4d00;
+  --status-warning-accent: var(--ps-amber);
+  --status-warning-border: #f8d496;
+  --status-alert: #fdf2f0;
+  --status-alert-tag: #fbe2de;
+  --status-alert-foreground: #9e2c20;
+  --status-alert-accent: var(--ps-red);
+  --status-neutral: #f3f5f8;
+  --status-neutral-tag: #e6eaf0;
+  --status-neutral-foreground: var(--ps-slate);
+  --status-info: #f1f7fb;
+  --status-info-tag: #e7f2f8;
+  --status-info-foreground: #1f5f80;
+  --status-info-accent: var(--ps-blue);
+  --status-info-border: #c3dcea;
+
+  /* Off-white rail; the current item is a white card with a grey outline. */
+  --sidebar: var(--ps-sidebar);
+  --sidebar-foreground: var(--ps-ink-soft);
+  --sidebar-primary: var(--ps-card);
+  --sidebar-primary-foreground: var(--ps-ink);
+  --sidebar-accent: var(--ps-paper-warm);
+  --sidebar-accent-foreground: var(--ps-ink);
+  --sidebar-border: var(--ps-line);
+  --sidebar-ring: var(--ps-accent);
+  --overlay: rgba(11, 18, 32, 0.5);
+  --logo-foreground: var(--ps-ink);
+
+  --font-sans: var(--ps-font-sans);
+  --font-serif: var(--ps-font-serif);
+  --font-mono: var(--ps-font-mono);
+  --font-heading: var(--ps-font-heading);
+  --font-claim: var(--ps-font-claim);
+
+  --radius: 10px;
+
+  --shadow-2xs: 0px 1px 3px 0px rgba(11,18,32,0.04);
+  --shadow-xs:  0px 1px 3px 0px rgba(11,18,32,0.05);
+  --shadow-sm:  0px 1px 3px 0px rgba(11,18,32,0.06), 0px 1px 2px -1px rgba(11,18,32,0.06);
+  --shadow:     0px 1px 3px 0px rgba(11,18,32,0.06), 0px 1px 2px -1px rgba(11,18,32,0.06);
+  --shadow-md:  0px 4px 8px -2px rgba(11,18,32,0.08);
+  --shadow-lg:  0px 8px 16px -4px rgba(11,18,32,0.10);
+  --shadow-xl:  0px 16px 32px -8px rgba(11,18,32,0.12);
+  --shadow-2xl: var(--ps-shadow-card);
+
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-border: var(--primary-border);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-overlay: var(--overlay);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-status-success: var(--status-success);
+  --color-status-success-tag: var(--status-success-tag);
+  --color-status-success-foreground: var(--status-success-foreground);
+  --color-status-success-accent: var(--status-success-accent);
+  --color-status-warning: var(--status-warning);
+  --color-status-warning-tag: var(--status-warning-tag);
+  --color-status-warning-foreground: var(--status-warning-foreground);
+  --color-status-warning-accent: var(--status-warning-accent);
+  --color-status-warning-border: var(--status-warning-border);
+  --color-status-alert: var(--status-alert);
+  --color-status-alert-tag: var(--status-alert-tag);
+  --color-status-alert-foreground: var(--status-alert-foreground);
+  --color-status-alert-accent: var(--status-alert-accent);
+  --color-status-neutral: var(--status-neutral);
+  --color-status-neutral-tag: var(--status-neutral-tag);
+  --color-status-neutral-foreground: var(--status-neutral-foreground);
+  --color-status-info: var(--status-info);
+  --color-status-info-tag: var(--status-info-tag);
+  --color-status-info-foreground: var(--status-info-foreground);
+  --color-status-info-accent: var(--status-info-accent);
+  --color-status-info-border: var(--status-info-border);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+  --font-heading: var(--font-heading);
+  --font-claim: var(--font-claim);
+  --color-link: var(--ps-link);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+}
+
+/* Page headings are Funnel Display, tracked tight: every h1, and an h2 set at
+ * xl or larger. Card and section titles stay Inter. */
+@layer base {
+  h1, h2:where(.text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl) {
+    font-family: var(--ps-font-heading);
+    letter-spacing: var(--ps-tracking-heading);
+  }
+  :lang(ja) :is(h1, h2) { letter-spacing: 0; }
+}

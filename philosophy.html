@@ -3,168 +3,310 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Philosophy · PocketSeed Design System</title>
-<link rel="stylesheet" href="css/pocketseed.css" />
+<title>Philosophy · Claimlayer Design System</title>
+<meta name="description" content="Why the Claimlayer Design System looks the way it does: calm and precise, colour for meaning, four faces with one job each, and outcomes that always carry their word." />
+<link rel="icon" href="assets/claimlayer-favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/claimlayer.css" />
 <style>
+  /* Reading page. Tokens and classes only; layout is local to this page. */
   body { background: var(--ps-paper); }
-  .top-nav { max-width: 920px; margin: 0 auto; padding: 32px 32px 0; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ps-muted); }
-  .top-nav a { color: var(--ps-muted); transition: color var(--ps-dur-fast) var(--ps-ease); }
-  .top-nav a:hover { color: var(--ps-ink); }
 
-  article { max-width: 760px; margin: 0 auto; padding: 56px 32px 120px; }
-  article > * + * { margin-top: 24px; }
-  article > * + h2 { margin-top: 72px; }
-  article > * + h3 { margin-top: 40px; }
-  article > .pull + * { margin-top: 32px; }
+  .top { max-width: 720px; margin: 0 auto; padding: 32px 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .top .back { font-size: 13px; color: var(--ps-muted); white-space: nowrap; transition: color var(--ps-dur-fast) var(--ps-ease); }
+  .top .back:hover { color: var(--ps-ink); }
 
-  .hero { display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--ps-line); }
-  .hero h1 { font-size: 56px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; text-wrap: balance; }
-  .hero h1 .ps-serif { color: var(--ps-accent); }
-  .hero p { font-size: 22px; line-height: 1.45; color: var(--ps-ink-soft); text-wrap: pretty; max-width: 700px; }
+  .read { max-width: 720px; margin: 0 auto; padding: 72px 24px 128px; }
+  .read p, .read li { font-size: 17px; line-height: 1.65; color: var(--ps-ink-soft); text-wrap: pretty; }
+  .read strong { color: var(--ps-ink); font-weight: var(--ps-w-semibold); }
+  .read code { font-family: var(--ps-font-mono); font-size: 0.84em; color: var(--ps-ink); background: var(--ps-paper-warm); padding: 1px 5px; border-radius: var(--ps-radius-xs); white-space: nowrap; }
 
-  article h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
-  article h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-  article p { font-size: 17px; line-height: 1.65; color: var(--ps-ink-soft); }
-  article p strong { color: var(--ps-ink); font-weight: 600; }
+  .hero { display: flex; flex-direction: column; gap: 20px; padding-bottom: 56px; border-bottom: 1px solid var(--ps-line); }
+  .hero .ps-web-lead { max-width: 620px; }
 
-  .pull { padding: 28px 32px; background: var(--ps-card); border-left: 3px solid var(--ps-accent); border-radius: 0 var(--ps-radius-lg) var(--ps-radius-lg) 0; }
-  .pull p { font-family: var(--ps-font-serif); font-style: italic; font-size: 22px; line-height: 1.4; color: var(--ps-ink); margin: 0; }
+  .sec { padding-top: 72px; }
+  .sec-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  .sec-head h2 { font-family: var(--ps-font-heading); font-size: 32px; line-height: 1.1; font-weight: var(--ps-w-semibold); letter-spacing: var(--ps-tracking-heading); color: var(--ps-ink); text-wrap: balance; }
+  .sec > p + p, .sec > p + .rules, .sec > .rules + p { margin-top: 20px; }
 
-  .principles { display: flex; flex-direction: column; gap: 0; margin-top: 32px; }
-  .principle { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 24px 0; border-top: 1px solid var(--ps-line); align-items: baseline; }
-  .principle:last-child { border-bottom: 1px solid var(--ps-line); }
-  .principle .num { font-family: var(--ps-font-mono); font-size: 13px; color: var(--ps-accent); letter-spacing: 0.06em; padding-top: 4px; }
-  .principle h3 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
-  .principle p { font-size: 16px; line-height: 1.55; }
+  /* Numbered principles / rules: mono number in muted, hairlines between */
+  .rules { list-style: none; border-top: 1px solid var(--ps-line); }
+  .rules > li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--ps-line); }
+  .rules .num { font-family: var(--ps-font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--ps-muted); padding-top: 5px; }
+  .rules h3 { font-size: 17px; line-height: 1.4; font-weight: var(--ps-w-semibold); color: var(--ps-ink); margin-bottom: 4px; }
+  .rules p { font-size: 16px; line-height: 1.6; }
+  .rules .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
-  .test-card { padding: 28px 32px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-2xl); }
-  .test-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
-  .test-card p { font-size: 15px; line-height: 1.6; }
+  /* A claim, quoted: Newsreader between two hairlines */
+  .quote { margin: 40px 0; padding: 28px 0; border-top: 1px solid var(--ps-line); border-bottom: 1px solid var(--ps-line); }
+  .quote .ps-claim { font-size: 24px; line-height: 1.4; color: var(--ps-ink); }
+  .quote .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font-size: 14px; line-height: 1.5; color: var(--ps-ink-soft); }
+  .quote .ps-eyebrow { margin-bottom: 14px; color: var(--ps-muted); }
 
-  .end-mark { display: block; margin-top: 64px; text-align: center; font-family: var(--ps-font-mono); font-size: 12px; letter-spacing: 0.16em; color: var(--ps-muted); text-transform: uppercase; }
+  /* Tables sit in a white card */
+  .tbl { margin-top: 28px; background: var(--ps-card); border: var(--ps-border); border-radius: var(--ps-radius-md); overflow: hidden; }
+  .tbl .ps-table td { vertical-align: top; line-height: 1.5; color: var(--ps-ink-soft); }
+  .tbl .ps-table td:first-child { color: var(--ps-ink); }
+  .tbl .ps-table tbody tr:hover { background: transparent; }
+  .tbl-note { margin-top: 16px; font-size: 15px !important; }
 
-  /* Tighter mobile reading */
+  .swatch { display: inline-block; width: 14px; height: 14px; border-radius: var(--ps-radius-xs); border: 1px solid var(--ps-line); vertical-align: -2px; margin-right: 8px; }
+  .sw-paper { background: var(--ps-paper); }
+  .sw-card { background: var(--ps-card); }
+  .sw-tint { background: var(--ps-paper-warm); }
+  .sw-warm { background: var(--ps-warm); border-color: var(--ps-warm-line); }
+  .sw-ink { background: var(--ps-bg-page); border-color: var(--ps-bg-page); }
+  .hex { font-family: var(--ps-font-mono); font-size: 12.5px; color: var(--ps-muted); }
+
+  .face-sample { display: block; font-size: 22px; line-height: 1.2; color: var(--ps-ink); margin-bottom: 4px; }
+  .fs-heading { font-family: var(--ps-font-heading); font-weight: var(--ps-w-semibold); letter-spacing: var(--ps-tracking-heading); }
+  .fs-claim { font-family: var(--ps-font-claim); }
+  .fs-sans { font-family: var(--ps-font-sans); font-weight: var(--ps-w-medium); font-size: 19px; }
+  .fs-mono { font-family: var(--ps-font-mono); font-size: 14px; letter-spacing: var(--ps-tracking-label); text-transform: uppercase; padding-top: 4px; }
+
+  .notes { list-style: none; margin-top: 24px; }
+  .notes > li { position: relative; padding-left: 20px; }
+  .notes > li + li { margin-top: 12px; }
+  .notes > li::before { content: ""; position: absolute; left: 2px; top: 0.78em; width: 8px; height: 1px; background: var(--ps-faint); }
+
+  /* Common mistakes: compact two-column list */
+  .test { margin-top: 28px; list-style: none; counter-reset: m; border-top: 1px solid var(--ps-line); }
+  .test > li { counter-increment: m; display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--ps-line-soft); font-size: 16px; line-height: 1.55; }
+  .test > li::before { content: counter(m, decimal-leading-zero); font-family: var(--ps-font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--ps-muted); padding-top: 3px; }
+
+  .end { margin-top: 72px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--ps-muted); }
+
   @media (max-width: 600px) {
-    .hero h1 { font-size: 40px; }
-    .hero p { font-size: 19px; }
-    article h2 { font-size: 24px; }
-    article p { font-size: 16px; }
-    .principle { grid-template-columns: 40px 1fr; gap: 12px; }
+    .read { padding-top: 48px; padding-bottom: 96px; }
+    .read p, .read li { font-size: 16px; }
+    .sec { padding-top: 56px; }
+    .sec-head h2 { font-size: 26px; }
+    .rules > li, .test > li { grid-template-columns: 32px 1fr; gap: 10px; }
+    .quote .ps-claim { font-size: 21px; }
+    .top .ps-lockup-by { display: none; }
+
+    /* Tables stack into rows on a phone */
+    .tbl .ps-table thead { display: none; }
+    .tbl .ps-table, .tbl .ps-table tbody, .tbl .ps-table tr, .tbl .ps-table td { display: block; width: 100%; }
+    .tbl .ps-table tr { padding: 12px 16px; border-bottom: 1px solid var(--ps-line-soft); }
+    .tbl .ps-table tbody tr:last-child { border-bottom: 0; }
+    .tbl .ps-table td { padding: 2px 0; border: 0; }
   }
 </style>
 </head>
 <body>
-<nav class="top-nav">
-  <a href="index.html">← Back to system</a>
-  <span class="ps-mono" style="font-size: 11px; letter-spacing: 0.08em;">PHILOSOPHY</span>
+
+<nav class="top" aria-label="Site">
+  <a class="ps-lockup" href="index.html" style="--ps-lockup-h: 22px;">
+    <img src="assets/claimlayer-fullmark.svg" alt="Claimlayer" />
+    <span class="ps-lockup-by">by PocketSeed</span>
+  </a>
+  <a class="back" href="index.html">← Back to system</a>
 </nav>
 
-<article>
+<main class="read">
+
   <header class="hero">
-    <span class="ps-eyebrow" style="font-size: 13px;">Why this looks the way it does</span>
-    <h1>Designed to <span class="ps-serif">coexist.</span></h1>
-    <p>The PocketSeed visual system is modern, friendly, light, and inviting. It's deliberately quiet, because PocketSeed lives inside other brands. The work it has to do is structural: present proof clearly, fit anywhere, never compete with the host.</p>
+    <span class="ps-eyebrow">Philosophy</span>
+    <h1 class="ps-web-title">An instrument, not a <span class="ps-hl">campaign</span>.</h1>
+    <p class="ps-web-lead">Claimlayer runs across an organisation, linking every claim a brand makes to the products, evidence and people behind it. The system has to make that feel calm and precise.</p>
   </header>
 
-  <h2>The constraint</h2>
-  <p>PocketSeed isn't a destination. A retailer doesn't send their customer to <em>our</em> page; they embed our credential on <em>their</em> product page. A consultancy doesn't ship their client a PocketSeed report; they hand over a deck whose evidence layer happens to be ours. A brand running an impact campaign doesn't redirect to a PocketSeed splash; the campaign sits inside their own funnel.</p>
-  <p>That means everything we make has to <strong>coexist</strong>. Every page, card, credential, deck, dashboard. If our visuals overpower the host, we've made the host's brand feel weaker, and a brand that feels weaker won't put us in front of their customers.</p>
-
-  <div class="pull">
-    <p>Our visual language has to be strong enough to be recognisable, and quiet enough to disappear into someone else's surface without a fight.</p>
-  </div>
-
-  <h2>The nutrition label analogy</h2>
-  <p>The cleanest reference for what we're building is the <strong>nutrition label on a packaged-food product</strong>.</p>
-  <p>The nutrition label is everywhere, cereal boxes, tofu trays, fancy pasta jars, drugstore vitamins. It works because it has a recognisable visual language: clean type, organised data, restrained color, predictable structure. You know what it is at a glance, on any package, without it ever competing with the brand of the food itself.</p>
-  <p>It's strong <strong>because</strong> it's predictable. It's trustworthy <strong>because</strong> it doesn't try to charm you. The food's brand can be loud or muted, hand-painted or industrial; the nutrition label sits there, unbothered, doing its job.</p>
-  <p>That's the bar PocketSeed sits to. We're the trust layer. We don't need a hero shot. We need to render proof legibly on every surface our customers send us into.</p>
-
-  <h2>What this rules out</h2>
-  <p>The direction implies as much by what we <em>don't</em> do as what we do.</p>
-  <p><strong>Not a travel site.</strong> No sweeping landscape photography, no ambient warm tones, no destination energy.</p>
-  <p><strong>Not a nature project.</strong> No leafy gradients, no wood-grain textures, no granola palette. We're sustainability-adjacent in subject matter, not in aesthetic.</p>
-  <p><strong>Not a hero brand campaign.</strong> No look-at-us moments. No giant brand hero with a swooshing tagline. The brand mark is small in the corner, never the centerpiece.</p>
-  <p><strong>Not a "data dashboard."</strong> No grid of glowing chart widgets, no pretend-deep-tech aesthetic. We carry data, but the data is the protagonist, not the chrome around it.</p>
-
-  <h2>The principles</h2>
-
-  <div class="principles">
-    <div class="principle">
-      <span class="num">01</span>
-      <div>
-        <h3>Content is the protagonist</h3>
-        <p>The data, the credential, the product, the impact, those are what readers came for. The system is the frame, never the picture. Strip until only the meaning remains, then strip a little more.</p>
-      </div>
+  <!-- 0 · Philosophy -->
+  <section class="sec" id="principles">
+    <div class="sec-head">
+      <span class="ps-eyebrow ps-eyebrow-plain ps-muted">00 · Principles</span>
+      <h2>Six ideas behind every choice</h2>
     </div>
-    <div class="principle">
-      <span class="num">02</span>
-      <div>
-        <h3>Cues, not statements</h3>
-        <p>The palette leans into sustainability and trustworthy-tech: forest green on light, teal on dark, ink, warm paper. The cues are quiet. We sit comfortably next to those topics; we don't describe them.</p>
-      </div>
+    <ol class="rules">
+      <li><span class="num">01</span><div>
+        <h3>Quiet by default, colour for meaning.</h3>
+        <p>Near-black ink on a cool off-white. Colour appears when it says something: an outcome, a link, a risk. Decoration in colour dilutes the colours that matter.</p>
+        <div class="tags">
+          <span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span>
+          <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span>
+          <span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>Needs evidence</span>
+          <span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>Inconclusive</span>
+        </div>
+      </div></li>
+      <li><span class="num">02</span><div>
+        <h3>The brand's words are the protagonist.</h3>
+        <p>When we quote what a brand says, it's set in Newsreader, the only serif in the system. Everything that is ours (headings, labels, interface) stays sans and mono. A reader can always tell the brand's words from ours.</p>
+      </div></li>
+      <li><span class="num">03</span><div>
+        <h3>Show the reasoning.</h3>
+        <p>Every outcome comes with its reason; every claim shows the evidence it stands on. Layouts lay claims next to their sources, not behind clicks.</p>
+      </div></li>
+      <li><span class="num">04</span><div>
+        <h3>Layers, not diagrams.</h3>
+        <p>The mark is three stacked layers. Pages show relationships by stacking and overlapping (a claim card laid over a product photo, a layer stack of sources → evidence → product → claim) rather than with arrows.</p>
+      </div></li>
+      <li><span class="num">05</span><div>
+        <h3>Fits beside other brands.</h3>
+        <p>The public profile and the embeds live on brands' own sites. They must sit there without fighting the host: white cards, no outlines on rows, small type, one green tag.</p>
+      </div></li>
+      <li><span class="num">06</span><div>
+        <h3>Strong because it's plain.</h3>
+        <p>Big tight headings, generous space, hairline rules. If a choice feels expressive or "branded", it probably isn't Claimlayer.</p>
+      </div></li>
+    </ol>
+
+    <figure class="quote">
+      <span class="ps-eyebrow ps-eyebrow-plain">A brand's words, set as a claim</span>
+      <p class="ps-claim">Our bottle is made from 100% recycled glass.</p>
+      <figcaption class="meta"><span class="ps-evidence-tag">Evidence on file</span> Newsreader for what the brand says; everything around it is ours.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 1 · Colour -->
+  <section class="sec" id="colour">
+    <div class="sec-head">
+      <span class="ps-eyebrow ps-eyebrow-plain ps-muted">01 · Colour</span>
+      <h2>Ink and paper do almost everything</h2>
     </div>
-    <div class="principle">
-      <span class="num">03</span>
-      <div>
-        <h3>One accent at a time</h3>
-        <p>Color is structural, not decorative. Pick one accent for a surface and let everything else stay quiet. White space, type, and rhythm carry more weight than a second tint ever will.</p>
-      </div>
+    <ol class="rules">
+      <li><span class="num">01</span><div>
+        <h3>Ink and paper do almost everything.</h3>
+        <p><code>--ps-ink</code> text on <code>--ps-paper</code> pages and <code>--ps-card</code> cards. <code>--ps-ink-soft</code> for leads and secondary text, <code>--ps-muted</code> for meta.</p>
+      </div></li>
+      <li><span class="num">02</span><div>
+        <h3>Outcomes own their colours.</h3>
+        <p>Green, amber, red and slate mean Supported, Over-claim, Needs evidence and Inconclusive. Don't use them for anything else: no green "Success!" banner that isn't about evidence, no red decoration. Use the outcome token families (<code>--ps-ok-*</code>, <code>--ps-over-*</code>, <code>--ps-need-*</code>, <code>--ps-inc-*</code>), never the raw brand hues.</p>
+      </div></li>
+      <li><span class="num">03</span><div>
+        <h3>Links are blue.</h3>
+        <p><code>--ps-link</code>, <a href="#colour">underlined in running text</a>. Focus rings are blue.</p>
+      </div></li>
+      <li><span class="num">04</span><div>
+        <h3>Primary actions are ink, not green.</h3>
+        <p>On claimlayer.io a primary CTA turns seed green on hover; on a dark section it's white and turns teal-bright.</p>
+      </div></li>
+      <li><span class="num">05</span><div>
+        <h3>The accent is a light touch.</h3>
+        <p><code>--ps-accent</code> (green on light, teal on dark, auto-switching) is for the odd icon, a dot, a stat. Eyebrows are ink, not accent.</p>
+      </div></li>
+      <li><span class="num">06</span><div>
+        <h3>One warm band per page.</h3>
+        <p><code>--ps-warm</code> cream is a pause in a long page (claimlayer.io's "One layer across the whole organisation"). Never the page background.</p>
+      </div></li>
+      <li><span class="num">07</span><div>
+        <h3>Dark sections carry weight.</h3>
+        <p><code>.ps-bg-ink</code>: near-black with a faint teal glow, white headings, <code>#a7b2c3</code> body. Outcome tags and risk flags switch to their <code>-ink</code> versions automatically inside it.</p>
+      </div></li>
+    </ol>
+
+    <div class="tbl">
+      <table class="ps-table">
+        <thead><tr><th>Surface</th><th>Class</th><th>Background</th></tr></thead>
+        <tbody>
+          <tr><td><span class="swatch sw-paper"></span>Page</td><td><code>.ps-bg-paper</code></td><td class="hex">#f7f8fa</td></tr>
+          <tr><td><span class="swatch sw-card"></span>Card</td><td><code>.ps-bg-card</code> / <code>.ps-card</code></td><td class="hex">#ffffff</td></tr>
+          <tr><td><span class="swatch sw-tint"></span>Quiet fill</td><td><code>.ps-bg-tint</code></td><td class="hex">#eef1f5</td></tr>
+          <tr><td><span class="swatch sw-warm"></span>Warm band</td><td><code>.ps-bg-warm</code></td><td class="hex">#f5f3ee, edged #e8e4da</td></tr>
+          <tr><td><span class="swatch sw-ink"></span>Dark section</td><td><code>.ps-bg-ink</code></td><td class="hex">#0a0f17 + teal glow</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="principle">
-      <span class="num">04</span>
-      <div>
-        <h3>Three voices in type</h3>
-        <p>Inter for clarity, Playfair Display italic for one editorial moment per surface, JetBrains Mono for micro-type. That's the kit. Resist the urge to add a fourth. Restraint here is the whole point.</p>
-      </div>
+    <p class="tbl-note">Inside a white card, use the cool mid-greys for table heads, hover and selected rows (<code>--ps-mute-bg</code>, <code>--ps-mute-bg-2</code>, <code>--ps-mute-line</code>).</p>
+  </section>
+
+  <!-- 2 · Type -->
+  <section class="sec" id="type">
+    <div class="sec-head">
+      <span class="ps-eyebrow ps-eyebrow-plain ps-muted">02 · Type</span>
+      <h2>Four faces, one job each</h2>
     </div>
-    <div class="principle">
-      <span class="num">05</span>
-      <div>
-        <h3>Tool, not theme</h3>
-        <p>It should feel like an instrument you reach for to communicate proof, not a vibe, not a style, not a hero look. The same surfaces should sit naturally on a CPG retailer's portal <em>and</em> on a B2B consultancy's deck.</p>
-      </div>
+    <p>Don't add a fifth.</p>
+
+    <div class="tbl">
+      <table class="ps-table">
+        <thead><tr><th>Face</th><th>Token</th><th>Job</th></tr></thead>
+        <tbody>
+          <tr><td><span class="face-sample fs-heading">Funnel Display 600</span></td><td><code>--ps-font-heading</code></td><td>Page headings, display, headline numbers. Tight tracking</td></tr>
+          <tr><td><span class="face-sample fs-claim">Newsreader</span></td><td><code>--ps-font-claim</code></td><td>A claim's own wording. Upright. Nothing else</td></tr>
+          <tr><td><span class="face-sample fs-sans">Inter</span></td><td><code>--ps-font-sans</code></td><td>All interface text, body, card titles</td></tr>
+          <tr><td><span class="face-sample fs-mono">JetBrains Mono</span></td><td><code>--ps-font-mono</code></td><td>Labels: eyebrows, outcome tags, risk flags, dates, IDs, column heads</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="principle">
-      <span class="num">06</span>
-      <div>
-        <h3>Strong because it's simple</h3>
-        <p>Clean is the brand. Every component is built so it can disappear into a host context if it needs to, and step forward only when called on. Familiar shapes, predictable behavior, no surprises.</p>
-      </div>
+
+    <ul class="notes">
+      <li><strong>Headings:</strong> <code>.ps-web-display</code> (fluid 46 → 104), <code>.ps-web-title</code> (fluid 34 → 54), <code>.ps-web-section</code> (36); slide scale <code>.ps-h-*</code>. Card and section titles inside a page stay Inter semibold, not Funnel.</li>
+      <li><strong>Eyebrow:</strong> <code>.ps-eyebrow</code> is mono uppercase, tracked, ink-soft, led by a three-bar glyph (the layers of the mark). <code>.ps-eyebrow-plain</code> drops the glyph inside cards.</li>
+      <li><strong>Claim wording:</strong> <code>.ps-claim</code>. If a heading quotes a claim, it's a claim, not a heading: Newsreader.</li>
+      <li><strong>Highlighter:</strong> <code>.ps-hl</code> puts a low green band behind a word (claimlayer.io's "<span class="ps-hl">claim</span> your brand makes"). One per headline, at most. <code>.ps-hl-over</code> / <code>-need</code> / <code>-inc</code> mark a word in an outcome colour when annotating a claim.</li>
+      <li><strong>Japanese:</strong> Funnel Display and Newsreader have no CJK; it falls through to Noto Sans JP / Noto Serif JP, and heading tracking resets to 0 under <code>:lang(ja)</code>.</li>
+      <li><strong>Retired:</strong> Playfair Display and the "serif italic accent word" habit from v1. <code>.ps-serif</code> still works (it's Newsreader italic now) so old decks render; don't use it in new work.</li>
+    </ul>
+  </section>
+
+  <!-- 5 · Outcomes and risk -->
+  <section class="sec" id="outcomes">
+    <div class="sec-head">
+      <span class="ps-eyebrow ps-eyebrow-plain ps-muted">03 · Outcomes and risk</span>
+      <h2>A claim is read in parts</h2>
     </div>
-    <div class="principle">
-      <span class="num">07</span>
-      <div>
-        <h3>Agnostic by design</h3>
-        <p>Personalization is on the roadmap. For now, the system has no theme switcher, no "client mode", no skinning. That's deliberate. A label that adapts to every package is just clutter.</p>
-      </div>
+    <p>Each part gets one outcome, and the reason is always written down.</p>
+
+    <div class="tbl">
+      <table class="ps-table">
+        <thead><tr><th>Outcome</th><th>Class</th><th>Means</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ps-outcome ps-outcome-ok"><span class="ps-dot-mini"></span>Supported</span></td><td><code>.ps-outcome-ok</code></td><td>The evidence backs the words</td></tr>
+          <tr><td><span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span></td><td><code>.ps-outcome-over</code></td><td>The words go further than the evidence</td></tr>
+          <tr><td><span class="ps-outcome ps-outcome-need"><span class="ps-dot-mini"></span>Needs evidence</span></td><td><code>.ps-outcome-need</code></td><td>Nothing on file backs this part yet</td></tr>
+          <tr><td><span class="ps-outcome ps-outcome-inc"><span class="ps-dot-mini"></span>Inconclusive</span></td><td><code>.ps-outcome-inc</code></td><td>There's evidence, but it doesn't settle it</td></tr>
+          <tr><td><span class="ps-outcome ps-outcome-none"><span class="ps-dot-mini"></span>Not checked</span></td><td><code>.ps-outcome-none</code></td><td>Not read yet</td></tr>
+        </tbody>
+      </table>
     </div>
-  </div>
 
-  <h2>Tests we use</h2>
-  <p>If a design choice you're about to make feels expressive, decorative, or self-consciously "branded", run it past one of these.</p>
+    <figure class="quote">
+      <span class="ps-eyebrow ps-eyebrow-plain">Corrowen · Field Jacket</span>
+      <p class="ps-claim">Shell made from 100% recycled polyester.</p>
+      <figcaption class="meta">
+        <span class="ps-outcome ps-outcome-over"><span class="ps-dot-mini"></span>Over-claim</span>
+        <span class="ps-risk">Misleading</span>
+        The GRS certificate covers 64%.
+      </figcaption>
+    </figure>
 
-  <h3>The nutrition-label test</h3>
-  <div class="test-card">
-    <p><strong>Would this still feel right pasted onto five different packages?</strong> Imagine the same visual treatment on a cereal box, a luxury beauty product, a B2B SaaS dashboard, a consulting report, and an impact campaign landing page. If it works on all five without changes, it passes. If it'd start a fight with any of them, dial it back.</p>
-  </div>
+    <ul class="notes">
+      <li>The tag always carries the <strong>word</strong>; colour repeats it, never replaces it (colour-blind readers, print, screen readers).</li>
+      <li><strong>Risk flags</strong> (<code>.ps-risk</code>: <span class="ps-risk">Misleading</span> <span class="ps-risk">Legal risk</span>) are outlined, never filled, and sit <strong>beside</strong> an outcome, never instead of one.</li>
+      <li>A block about one outcome can sit on its pale panel (<code>.ps-outcome-panel.ps-outcome-need</code>).</li>
+      <li><strong>Publicly there's one tag:</strong> <span class="ps-evidence-tag">Evidence on file</span> (<code>.ps-evidence-tag</code>). The public never sees outcomes or risk flags.</li>
+    </ul>
+  </section>
 
-  <h3>The third-party test</h3>
-  <div class="test-card">
-    <p><strong>Does this read as us, or as the host?</strong> When a credential is embedded on someone else's product page, our role is "credible third party". Like a legal disclosure or a payment gateway logo, we're recognisable but not trying to be the brand on the page. If our element is upstaging the host, it's wrong.</p>
-  </div>
+  <!-- 10 · Common mistakes, as a test -->
+  <section class="sec" id="test">
+    <div class="sec-head">
+      <span class="ps-eyebrow ps-eyebrow-plain ps-muted">04 · The test</span>
+      <h2>Common mistakes</h2>
+    </div>
+    <p>Check new work against these before it ships.</p>
+    <ol class="test">
+      <li><span><strong>Hardcoding hex.</strong> Use the token. Outcome colours especially: <code>var(--ps-over-fg)</code>, not <code>#a96200</code>.</span></li>
+      <li><span><strong>Colour without the word.</strong> An outcome shown by colour alone. Always the label.</span></li>
+      <li><span><strong>Using an outcome colour for decoration.</strong> Green buttons, red headings, amber borders.</span></li>
+      <li><span><strong>Funnel Display for a claim, or Newsreader for our heading.</strong> Claim wording is Newsreader; our headings are Funnel.</span></li>
+      <li><span><strong>Pill CTAs, 20px card corners, warm cream pages, Playfair italics.</strong> v1 habits.</span></li>
+      <li><span><strong>Green eyebrows.</strong> Eyebrows are ink mono with the glyph.</span></li>
+      <li><span><strong><code>.ps-btn-cta</code> inside the app.</strong> Too big for forms and dialogs; use <code>.ps-btn</code>.</span></li>
+      <li><span><strong>Mixing slide and web ramps.</strong></span></li>
+      <li><span><strong>Outlines on public profile rows.</strong> Rows are tinted, not boxed.</span></li>
+      <li><span><strong>Showing outcomes or risk flags publicly.</strong> The public sees "Evidence on file" only.</span></li>
+      <li><span><strong>More than one highlight per headline, or highlight + bold + colour on one word.</strong> Pick one.</span></li>
+      <li><span><strong><code>&lt;br&gt;</code> in headlines.</strong> They balance themselves (<code>text-wrap: balance</code>).</span></li>
+      <li><span><strong>The PocketSeed logo on Claimlayer surfaces.</strong> Use the Claimlayer lockup; "by PocketSeed" is text beside it.</span></li>
+    </ol>
+  </section>
 
-  <h3>The instrument test</h3>
-  <div class="test-card">
-    <p><strong>Does this feel like a tool, or like a vibe?</strong> Tools are functional, predictable, and trusted because they get out of your way. Vibes are expressive and fashionable. We're the former. If a piece of UI feels more like a mood board than a calculator, redesign it.</p>
-  </div>
+  <footer class="end">
+    <a class="back ps-link" href="voice.html">Next: Voice and vocabulary →</a>
+    <a class="back" href="index.html">← Back to system</a>
+  </footer>
 
-  <h2>Where this might evolve</h2>
-  <p>Personalization will land. Brands will want to nudge the system toward their own palette, type, and voice without losing the recognisable structure. We're building toward that, slot a brand color into <code class="ps-mono">--ps-accent</code>, adjust spacing scale, swap a font, and the rest of the system stays intact. The agnostic core makes that future cheap. Trying to be expressive now would have made it expensive.</p>
-
-  <p>Until then, restraint is the brand.</p>
-
-  <span class="end-mark">· end ·</span>
-</article>
+</main>
 </body>
 </html>
